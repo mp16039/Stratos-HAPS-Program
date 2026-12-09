@@ -28,7 +28,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:transparent;color:
 nav button.act{background:rgba(255,194,75,.15);border-color:var(--sun);color:#fff}
 .hinfo{margin-left:auto;font-size:13px;color:#cfd8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}nav{flex-wrap:nowrap!important}.brand{white-space:nowrap;flex:none}.hdrb{flex:none;white-space:nowrap}
 @media(max-width:1050px){.brand{font-size:16px}nav button{padding:6px 8px}.hinfo{display:none}.hdrb{margin-left:auto}}
-.view{display:none}.view.act{display:block;height:calc(100vh - 58px)}#v-missions.act,#v-academy.act{overflow:auto}
+.view{display:none}.view.act{display:block;height:calc(100vh - 58px)}#v-academy.act{overflow:auto}#v-missions.act{overflow:hidden;position:relative}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2a3a68;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
 body.flying nav button:not(.act){opacity:.3;cursor:not-allowed}
 .hdrb{min-height:32px;padding:4px 10px;background:rgba(255,255,255,.06)}
@@ -43,7 +43,18 @@ body.flying nav button:not(.act){opacity:.3;cursor:not-allowed}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:20px}
 .hero h1{font-size:clamp(32px,4.4vw,52px);text-wrap:balance}.hero p{max-width:62ch;color:var(--mut);font-size:16px}
 .hero canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.heroBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mPage{position:relative;height:100%;display:flex;flex-direction:column;padding:20px max(3vw,14px) 14px;background:linear-gradient(90deg,rgba(5,9,26,.88),rgba(5,9,26,.45) 48%,rgba(5,9,26,0) 75%),linear-gradient(0deg,rgba(5,9,26,.92) 0,rgba(5,9,26,.55) 42%,rgba(5,9,26,0) 62%)}
+.mPage .hero{display:block;flex:1;min-height:0;max-width:680px;margin:0}.mPage .hero p{text-shadow:0 1px 3px #000}
+.galHead{display:flex;align-items:center;gap:10px;margin:8px 0}.galHead h2{font-size:24px;margin:0}.galHead button{min-height:36px;width:40px;padding:0;font-size:20px}
+.gal{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 4px;cursor:grab;overscroll-behavior-x:contain;touch-action:pan-x}
+.gal::-webkit-scrollbar{display:none}.gal.drag{cursor:grabbing;scroll-snap-type:none}.gal.drag .mcard{pointer-events:none}
+.gal .mcard{flex:0 0 clamp(235px,21vw,290px);scroll-snap-align:start;background:rgba(14,21,48,.8);backdrop-filter:blur(6px);user-select:none}
+.gal .mcard .small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gal .mcard h3{font-size:19px}
+.mPage .hero{overflow:hidden}
+@media(max-height:920px){.mPage .hero h1{font-size:clamp(28px,3.4vw,44px)}.mPage .hero p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}}
+@media(max-height:840px){.mPage .hero .tags{display:none}.gal .mprev{aspect-ratio:2/1}.mPage .hero p{-webkit-line-clamp:2}}
+@media(max-height:640px){.mPage .hero p,.mPage .hero .tags{display:none}.gal .mcard .small{-webkit-line-clamp:2}}
 .mcard{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:7px;cursor:pointer}
 .mcard:hover{border-color:var(--sun)}.mprev{width:100%;aspect-ratio:4/3;border-radius:8px;border:1px solid var(--line);background:#16203a;display:block}.mcard:hover .mprev{border-color:rgba(255,194,75,.6)}.mcard h3{font-size:22px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
@@ -153,8 +164,12 @@ body[data-scr=gcs] #timeBar{z-index:7;background:#0c1430}
 .gHead{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid #1d2747;min-height:54px}
 .gHead .gt{display:flex;flex-direction:column;line-height:1.25}.gHead .gt b{font:700 14px "Saira Semi Condensed";letter-spacing:.08em}
 #gLink{font:500 11.5px Inter;color:#8fa0cc}.gsp{flex:1}
-.gGrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr) minmax(250px,330px);grid-template-rows:minmax(0,1fr);gap:8px;padding:8px}
-.gCol{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}.gCol.gMid{overflow:hidden}
+.gGrid{flex:1 0 auto;min-height:600px;display:grid;grid-template-columns:minmax(215px,270px) minmax(0,1fr) minmax(260px,320px);grid-template-areas:'a b c';grid-template-rows:auto;gap:8px;padding:8px}
+.gCol{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}.gColA{grid-area:a}.gMid{grid-area:b}.gColC{grid-area:c}
+#gcs{overflow-y:auto}
+/* the cautions list and the task list take the space that is left in their column, and scroll only if they run long */
+#casBox,#taskBox{flex:1 1 0;min-height:70px;overflow-y:auto}
+.gRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important}#fcBox{overflow:hidden}
 .gMap{flex:1;min-height:0;display:flex;flex-direction:column}.mapWrap{flex:1;min-height:120px;position:relative}.mapWrap canvas{position:absolute;inset:0;width:100%!important;height:100%;object-fit:contain}
 #pfd{aspect-ratio:520/420;height:auto}
 .gBox{background:#0c1430;border:1px solid #1d2747;border-radius:8px;padding:8px}
@@ -166,7 +181,21 @@ body[data-scr=gcs] #timeBar{z-index:7;background:#0c1430}
 .gbh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}.gbh h3{margin:0}
 .gbh button{min-height:28px;padding:3px 9px;font-size:12px}
 .tmTab{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums;font-size:12.5px}.tmTab span{color:#9aa9cf}
-.gBox .log{height:240px}
+.feedBox{flex:1;min-height:200px;display:flex;flex-direction:column}
+.feed{flex:1;min-height:0;position:relative;overflow:hidden;contain:size;display:flex;flex-direction:column;gap:4px}
+#feedOv{right:10px;top:52px;bottom:64px;width:330px;display:flex;flex-direction:column;padding:8px 8px 6px;background:rgba(8,13,32,.38);border:1px solid rgba(255,255,255,.12);border-radius:12px;backdrop-filter:blur(5px);z-index:3}
+#feedOv h3{margin:0;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:#b9c6ea}#feedOv h3 small{text-transform:none;letter-spacing:0;font-weight:400;color:#8fa0cc}
+#feedOv .feedSeg{margin:0 0 6px}#feedOv .feedSeg button{min-height:28px;font-size:12px;padding:2px 6px}
+#feedOv .feed{overflow-y:auto;contain:none;padding-right:2px}#feedOv .ev{background:rgba(10,16,38,.5)}#feedOv .lg{text-shadow:0 1px 2px #000}
+#feedOv.min{bottom:auto}#feedOv.min .feed,#feedOv.min .feedSeg,#feedOv.min #evAck{display:none}
+body[data-scr=gcs] #feedOv{display:none}body:not(.feedMin) #alertCard{right:352px}
+.ev.p1{border-color:var(--bad)}.ev.p1 b{color:#ff8f8f}.ev.p2{border-color:var(--warn)}.ev.p2 b{color:var(--warn)}.ev.p3{border-color:#6fe3ff}.ev.p3 b{color:#6fe3ff}
+#podHud .podInfo{right:auto!important;left:50%;transform:translateX(-50%)}
+@media(max-width:1000px){#feedOv{width:260px}body:not(.feedMin) #alertCard{right:282px}}
+.lg{display:grid;grid-template-columns:auto 1fr;gap:0 8px;padding:2px 7px;font-size:12px;color:#c5cfee;border-left:3px solid transparent}.lg .tm{font:11px ui-monospace,Consolas,monospace;color:#6f7fa8;white-space:nowrap;padding-top:1px}
+.lg.gd{color:#a6f0c4}.lg.al{color:#ffb4ba}.lg.edu{color:#bfe9ff}
+button.na{opacity:.28;pointer-events:none;filter:grayscale(1)}
+#bSnd.off{opacity:.55}
 .cas{border-left:3px solid;padding:5px 8px;margin-bottom:5px;border-radius:4px;background:rgba(255,255,255,.035)}
 .cas b{display:block;font:700 11.5px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.04em}
 .cas p{margin:2px 0 0;font-size:12px;color:#c5cfee}
@@ -225,8 +254,26 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
 @media(max-width:900px){.monGrid{grid-template-columns:minmax(0,1fr)}#ticker{width:auto}#afBanner{max-width:none}}
 .pend{outline:2px dashed var(--sun);outline-offset:2px}
 @media(max-width:1100px){#hgBar,#hgHint{left:290px;right:10px}#hgRep{top:auto;height:46%}#hgBar{right:350px}#flGnc{max-height:calc(100% - 210px)}}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* event board */
+
+.ev{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;padding:5px 7px;border-left:3px solid #55617f;border-radius:4px;background:rgba(255,255,255,.035);font-size:12px}
+.ev.w{border-color:var(--bad)}.ev.c{border-color:var(--warn)}.ev.g{border-color:var(--good)}.ev.new{background:rgba(255,194,75,.08)}
+.ev .tm{font:11px ui-monospace,Consolas,monospace;color:#8fa0cc;white-space:nowrap}.ev b{font-size:12px}.ev.w b{color:#ff8f8f}.ev.c b{color:var(--warn)}.ev.g b{color:var(--good)}
+.ev .st{grid-column:2;font-size:11.5px;color:#9aa9cf}.ev .evp{grid-column:2;color:#c5cfee}.ev .evb2{grid-column:2}.ev .evb2 .sm{margin:3px 4px 0 0}
+.gbh button.on{background:var(--hta);color:#00202a}
+/* mission tasks */
+.task{margin:5px 0}.task .th{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}.task .hint{font-size:11px;line-height:1.35;color:#8fa0cc;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.task.done .hint,.task.go .hint{display:none}
+/* payload camera */
+#podHud{inset:0;pointer-events:none}
+#podHud .podX{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px 0 0 -45px;border:1.5px solid rgba(255,255,255,.75);border-radius:2px}
+#podHud .podX:before,#podHud .podX:after{content:'';position:absolute;background:rgba(255,255,255,.75)}#podHud .podX:before{left:50%;top:-30px;bottom:-30px;width:1.5px}#podHud .podX:after{top:50%;left:-30px;right:-30px;height:1.5px}
+#podHud .podTop{position:absolute;left:50%;top:56px;transform:translateX(-50%);display:flex;gap:3px;pointer-events:auto;padding:4px}
+#podHud .podTop button{min-height:30px;padding:3px 10px;font-size:12px}
+#podHud .podInfo{position:absolute;right:10px;bottom:64px;width:300px;font:12px/1.5 ui-monospace,Consolas,monospace;pointer-events:auto}
+#podHud .podNo{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 26px ui-monospace,Consolas,monospace;color:#ff5f6d;text-shadow:0 0 8px #000}
+#podNoise{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:overlay;opacity:.55;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -240,20 +287,19 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
     <button data-v="academy">Academy</button>
   </nav>
   <div class="hinfo" id="hinfo">Pick a mission to begin</div>
-  <button class="hdrb" id="bFull" title="Full screen">⛶ Full screen</button>
+  <button class="hdrb" id="bSnd" title="Sound for alerts, uplinks and mission events">🔊 Sound</button><button class="hdrb" id="bFull" title="Full screen" style="margin-left:6px">⛶ Full screen</button>
 </header>
 
-<section class="view act" id="v-missions"><div class="wrap">
+<section class="view act" id="v-missions"><canvas id="heroCv" class="heroBg" width="720" height="400" aria-label="Balloon, airship and solar wing in the stratosphere"></canvas><div class="mPage">
   <div class="hero">
     <div>
       <h1>Build platforms that live in the stratosphere</h1>
       <p>Snap modular blocks together in a 3D assembly bay, prove the design makes physical sense, then truck it to the airfield. Read the forecast like a launch meteorologist: a featherweight solar wing that survives the calm stratosphere can fold in one afternoon thermal. Once it's up, its onboard GNC computer flies the route you plot.</p>
       <div class="tags"><span class="tag" style="color:var(--lta)">Lighter-than-air: balloons &amp; airships</span><span class="tag" style="color:var(--hta)">Heavier-than-air: solar wings</span><span class="tag">ISA atmosphere · solar geometry · gust loads · stability</span></div>
     </div>
-    <canvas id="heroCv" width="720" height="400" aria-label="Balloon, airship and solar wing in the stratosphere"></canvas>
   </div>
-  <h2 style="font-size:28px;margin:6px 0 12px">Mission board</h2>
-  <div class="mgrid" id="mgrid"></div>
+  <div class="galHead"><h2>Mission board</h2><span class="small mut" id="galN"></span><span class="gsp"></span><button id="galL" aria-label="Previous missions">‹</button><button id="galR" aria-label="More missions">›</button></div>
+  <div class="gal" id="mgrid"></div>
 </div></section>
 
 <section class="view" id="v-hangar"><div class="stage" id="hgStage">
@@ -314,7 +360,10 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
     <div class="meter thin"><i id="fObjBar" style="width:0;background:var(--sun)"></i></div>
     <div class="inst" id="inst"></div>
     <div id="gustBox" style="margin-top:6px"></div>
+    <div id="evHud" class="small" style="margin-top:4px"></div>
   </div>
+  <canvas id="podNoise" width="320" height="200" hidden></canvas>
+  <div class="ov" id="podHud" hidden><div class="podX"></div><div class="podTop glass" id="podModes"></div><div class="podInfo glass" id="podInfo"></div><div class="podNo" id="podNo" hidden>NO VIDEO</div></div>
   <div class="ov" id="timeBar">
     <button id="bMenu" title="Menu (Esc)" aria-label="Menu">☰</button><button id="bPause" title="Pause (Space)">Pause</button>
     <button id="wDn" title="Slower ( [ )" aria-label="Slower">«</button><span id="warpV">1×</span><button id="wUp" title="Faster ( ] )" aria-label="Faster">»</button><button id="bSlowF" title="Auto slow-down: which alerts drop time to real time">⚑</button>
@@ -323,19 +372,22 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
   <div class="ov glass" id="miniBox" title="Open the ground station (G)"><canvas id="mini" width="400" height="300" aria-label="Mini-map"></canvas></div>
   <button class="ov mc" id="mcBtn" hidden></button>
   <div class="ov glass" id="alertCard" hidden></div>
+  <div class="ov" id="feedOv"><div class="gbh"><h3>Events &amp; log <small id="evbN"></small></h3><span style="display:flex;gap:4px"><button id="evAck">Mark all read</button><button id="feedMin" title="Hide the panel" aria-label="Hide events and log">–</button></span></div>
+    <div class="seg feedSeg"><button data-evf="all" class="on">All</button><button data-evf="ev">Events</button><button data-evf="log">Log</button><button data-evf="open">Unread</button></div>
+    <div class="feed" id="evb"></div></div>
   <div class="ov" id="viewBar">
-    <span class="vtag" title="A simulation camera: no real operator has this view">Outside view</span>
-    <button data-cam="chase" class="on">Chase<kbd>1</kbd></button><button data-cam="high">High orbit<kbd>2</kbd></button><button data-cam="free">Free view<kbd>3</kbd></button>
+    <span class="vtag" id="vtag" title="A simulation camera: no real operator has this view">Outside view</span>
+    <button data-cam="chase" class="on">Chase<kbd>1</kbd></button><button data-cam="high">High orbit<kbd>2</kbd></button><button data-cam="free">Free view<kbd>3</kbd></button><button data-cam="pod" title="What the payload camera sees: this video is downlinked to the ground station">Payload cam<kbd>4</kbd></button>
     <span class="sep"></span>
     <button data-scr="gcs">Ground station<kbd>G</kbd></button>
   </div>
   <div id="gcs" hidden>
-    <div class="gHead"><div class="gt"><b>GROUND CONTROL STATION</b><span id="gLink"></span></div><span class="gsp"></span><button class="mc" id="gMC" title="Acknowledge cautions">MASTER CAUTION</button><button data-scr="out">Outside view<kbd>V</kbd></button></div>
+    <div class="gHead"><div class="gt"><b>GROUND CONTROL STATION</b><span id="gLink"></span></div><span class="gsp"></span><button data-scr="out" id="gEv" title="Events &amp; log are on the outside view">Events &amp; log</button><button data-cam="pod" title="Payload video downlink">Payload video<kbd>4</kbd></button><button class="mc" id="gMC" title="Acknowledge cautions">MASTER CAUTION</button><button data-scr="out">Outside view<kbd>V</kbd></button></div>
     <div class="gGrid">
-      <div class="gCol">
+      <div class="gCol gColA">
         <div class="gBox"><h3>Primary flight display <small>· from telemetry</small></h3><canvas id="pfd" width="520" height="420" aria-label="Primary flight display"></canvas></div>
         <div class="gBox"><h3>Telemetry</h3><div class="tmTab" id="tmTab"></div></div>
-        <div class="gBox"><h3>Flight computer</h3><div id="lamps" style="margin-bottom:6px"></div><div id="gncRead" class="small" style="line-height:1.65;font-variant-numeric:tabular-nums"></div></div>
+        <div class="gBox" id="casBox"><h3>Cautions &amp; warnings</h3><div id="cas"></div></div>
       </div>
       <div class="gCol gMid">
         <div class="gBox gMap"><div class="gbh"><h3>Mission plan <small id="planSt"></small></h3><span style="display:flex;gap:5px"><button data-pl="loop">Loop: off</button><button data-pl="undo">Undo</button><button data-pl="clr">Clear</button></span></div>
@@ -344,10 +396,10 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
         <div class="gRow">
           <div class="gBox"><h3>Winds aloft <small>· forecast model at the vehicle</small></h3><canvas id="wCv" aria-label="Winds aloft"></canvas></div>
           <div class="gBox"><h3>Energy forecast <small>· battery until the next sunrise</small></h3><canvas id="eCv" aria-label="Energy forecast"></canvas></div>
+          <div class="gBox" id="fcBox"><h3>Flight computer</h3><div id="lamps" style="margin-bottom:6px"></div><div id="gncRead" class="small" style="line-height:1.6;font-variant-numeric:tabular-nums"></div></div>
         </div>
       </div>
-      <div class="gCol">
-        <div class="gBox"><h3>Cautions &amp; warnings</h3><div id="cas"></div></div>
+      <div class="gCol gColC">
         <div class="gBox"><h3>Commands <span class="small mut" id="pendN" style="text-transform:none;letter-spacing:0"></span></h3>
           <div class="small mut">Guidance mode</div>
           <div class="seg" style="margin:4px 0 8px"><button data-ap="route">Fly route</button><button data-ap="hold">Hold here</button><button data-ap="orbit">Orbit WP</button></div><button data-ap="rtb" style="width:100%;margin:-2px 0 8px">⤓ Return to base &amp; land</button>
@@ -359,7 +411,7 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
           <div id="pendList" class="small"></div>
           <div style="display:flex;gap:6px;margin-top:8px"><button class="pri" id="bUplink" style="flex:1">Send to vehicle</button><button id="bRevert">Discard</button></div>
           <div class="small mut" id="upStat" style="margin-top:4px">Plan edits and commands are staged here, then uploaded and acknowledged.</div></div>
-        <div class="gBox"><h3>Log</h3><div class="log" id="log"></div></div>
+        <div class="gBox" id="taskBox" hidden><h3>Mission tasks</h3><div id="tasks"></div></div>
       </div>
     </div>
   </div>
@@ -411,6 +463,12 @@ function isa(h){h=clamp(h,0,32000);let T,p;
   else{T=216.65+.001*(h-20000);p=5474.89*Math.pow(T/216.65,-34.1632)}
   return{T,p,rho:p/(R_AIR*T)}}
 function liftPerM3(h){const a=isa(h);return a.p/(R_AIR*a.T)-a.p/(R_HE*a.T)}
+// Lighter-than-air launch: the team fills the envelope with enough helium to lift the whole system plus ~12 % "free lift".
+// At the ground that gas is a small bubble at the top of the envelope; it expands as the pressure falls until the envelope is full.
+const FLF=.12;
+function envFillK(o,alt){const a=isa(alt),a0=isa(0),Vg=o.V0*(a0.p/a.p)*(a.T/a0.T);return Math.cbrt(clamp(Vg/o.vol,.02,1))}
+// ascent rate: free lift balances drag on the bubble, ½ρv²·Cd·A = free lift · g  →  v = √(2·FL·g / (ρ·Cd·A))
+function ascRate(o,alt){const a=isa(alt),r=Math.cbrt(3*o.vol/(4*Math.PI))*envFillK(o,alt),A=Math.PI*r*r;return clamp(Math.sqrt(2*FLF*o.mass*G/(a.rho*.5*A)),1.5,8)}
 function floatAlt(vol,mass){if(liftPerM3(0)*vol<=mass)return 0;let lo=0,hi=30000;for(let k=0;k<40;k++){const m=(lo+hi)/2;if(liftPerM3(m)*vol>mass)lo=m;else hi=m}return Math.min(lo,24000)}
 function sun(lat,doy,hour){const d=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+doy)/365),L=lat*Math.PI/180,H=(hour-12)*15*Math.PI/180;
   const sinEl=Math.sin(L)*Math.sin(d)+Math.cos(L)*Math.cos(d)*Math.cos(H),c=-Math.tan(L)*Math.tan(d),h0=c>=1?0:c<=-1?Math.PI:Math.acos(c),len=2*h0*12/Math.PI;
@@ -449,8 +507,8 @@ const DEF={
  gond:{n:'Gondola',c:'struct',ab:'GON',sh:'gond',size:[1.2,1,1.2],m:8,$:15,root:1,slots:4,nodes:['+y','-y','+x','-x','+z','-z','in'],d:'Insulated equipment box hanging under an envelope or hull. Internal bay with 4 slots.'},
  deck:{n:'Equipment deck',c:'struct',ab:'DK',sh:'deck',size:[1.6,.25,1.6],m:3,$:8,attach:['-y'],par:['gond','deck'],nodes:['+x','-x','+z','-z','-y'],d:'Truss deck under the gondola: more mounting points.'},
  train:{n:'Flight train (suspension lines)',c:'lift',ab:'FT',sh:'train',size:[.1,8,.1],m:2.5,$:5,attach:['+y'],par:['gond'],nodes:['+y'],d:'Lines and a parachute link the envelope to the payload so it hangs below as a stable pendulum.'},
- env15:{n:'Superpressure envelope 15 m',c:'lift',ab:'E15',sh:'env',size:[15,13.5,15],m:70,$:40,env:{vol:1767},attach:['+y'],par:['train','gond'],nodes:[],d:'Sealed envelope: fixed volume, so it floats at a fixed air density (altitude).'},
- env20:{n:'Superpressure envelope 20 m',c:'lift',ab:'E20',sh:'env',size:[20,18,20],m:125,$:75,env:{vol:4189},attach:['+y'],par:['train','gond'],nodes:[],d:'2.4× the volume: carries heavier payloads and batteries.'},
+ env15:{n:'Superpressure envelope 15 m',c:'lift',ab:'E15',sh:'env',size:[15,13.5,15],m:70,$:40,env:{vol:1767},attach:['+y'],par:['train','gond'],nodes:['+y'],d:'Sealed envelope: fixed volume, so it floats at a fixed air density (altitude).'},
+ env20:{n:'Superpressure envelope 20 m',c:'lift',ab:'E20',sh:'env',size:[20,18,20],m:125,$:75,env:{vol:4189},attach:['+y'],par:['train','gond'],nodes:['+y'],d:'2.4× the volume: carries heavier payloads and batteries.'},
  hull60:{n:'Airship hull 60 m',c:'lift',ab:'H60',sh:'hull',size:[20,20,60],m:640,$:820,hull:{vol:12566,cd:.03},attach:['+y'],par:['gond'],nodes:['+y','-z','+x','-x'],d:'Buoyant hull with internal ballonets. Lift is free; speed is not (drag power ∝ v³).'},
  hull100:{n:'Airship hull 100 m',c:'lift',ab:'H100',sh:'hull',size:[30,30,100],m:2300,$:1900,hull:{vol:47124,cd:.028},attach:['+y'],par:['gond'],nodes:['+y','-z','+x','-x'],d:'Heavy-lift giant for radar payloads.'},
  fins:{n:'Airship tail fins',c:'lift',ab:'FIN',sh:'fins',size:[16,16,8],m:40,$:30,fins:1,attach:['-z'],par:['hull60','hull100'],nodes:[],d:'Cruciform fins: without them a hull is directionally unstable.'},
@@ -458,6 +516,7 @@ const DEF={
  skinHE:{n:'High-efficiency solar skin',c:'power',ab:'HE',sh:'skin',sizeF:p=>[p.size[0]*.94,.03,p.size[2]*.8],kgm2:.4,cm2:6,solar:{eff:.28,f:1},attach:['+y'],par:['wing','wingR','tip','fus'],nodes:[],d:'Multi-junction class cells, 28 %. Every m² matters on a wing.'},
  panel:{n:'Hanging solar panel 2 m²',c:'power',ab:'SP',sh:'skin',sizeF:(p,d)=>d[1]==='x'?[.06,1.6,1.25]:[1.25,1.6,.06],m:.9,$:10,solar:{a:2,eff:.22,f:.6},attach:SIDE,par:['gond','deck'],nodes:[],d:'Vertical panel on a balloon gondola: catches low sun well, overhead sun poorly.'},
  array:{n:'Sun-tracking solar array 6 m²',c:'power',ab:'SA',sh:'skin',sizeF:(p,d)=>d[1]==='x'?[3.75,.06,1.6]:[1.6,.06,3.75],m:4.5,$:40,solar:{a:6,eff:.22,f:.85},attach:SIDE,par:['gond','deck'],nodes:[],d:'Flat array on an outrigger that turns to face the sun. Catches far more than a hanging panel.'},
+ envPV:{n:'Envelope solar cap',c:'power',ab:'EC',sh:'capPV',sizeF:p=>[p.size[0]*.7,.05,p.size[2]*.7],kgm2:.35,cm2:3,solar:{eff:.2,f:.9},attach:['+y'],par:['env15','env20'],nodes:[],d:'Thin-film cells bonded to the crown of the envelope, so they ride on the balloon itself. Light and sun-facing, but the film has to stretch with the envelope and the mass sits high: most real superpressure balloons hang their panels under the gondola instead.'},
  blanket:{n:'Solar blanket 60 m²',c:'power',ab:'BL',sh:'skin',size:[10,.06,6],m:16,$:90,solar:{a:60,eff:.2,f:.8},attach:['+y','+z','-z'],par:['hull60','hull100','blanket'],nodes:['+z','-z'],d:'Thin-film skin for the hull top. Chain several along the hull.'},
  batLS:{n:'Li-S battery pod 2 kWh',c:'energy',ab:'LS',sh:'bat',size:[.3,.3,1.1],m:5.5,$:25,bat:{wh:2000,ce:.93},attach:['-y','+x','-x','+z','-z'],nodes:[],d:'~400 Wh/kg cells. Hang pods out along the span to relieve wing bending (span loading).'},
  batLI:{n:'Li-ion battery pod 2 kWh',c:'energy',ab:'Li',sh:'bat',size:[.34,.34,1.2],m:8.5,$:12,bat:{wh:2000,ce:.95},attach:['-y','+x','-x','+z','-z'],nodes:[],d:'~250 Wh/kg. Cheap, heavy.'},
@@ -476,9 +535,11 @@ const DEF={
  eo:{n:'Optical camera',c:'payload',ab:'EO',sh:'pl',size:[.3,.3,.3],m:5,$:40,cap:'eo',r:18,pw:35,attach:['-y','+x','-x','+z'],nodes:[],d:'Daylight imagery; blind at night.'},
  ir:{n:'Thermal IR camera',c:'payload',ab:'IR',sh:'pl',size:[.32,.32,.36],m:7,$:70,cap:'ir',r:25,pw:55,attach:['-y','+x','-x','+z'],nodes:[],d:'Sees heat day and night: fires, engines.'},
  sar:{n:'Synthetic aperture radar',c:'payload',ab:'SAR',sh:'pl',size:[1.2,.15,.5],m:22,$:300,cap:'sar',r:45,pw:350,attach:['-y'],nodes:[],d:'Images through cloud and darkness. Power-hungry.'},
+ turret:{n:'Gimballed EO/IR turret',c:'payload',ab:'TUR',sh:'turret',size:[.46,.52,.46],m:12,$:160,cap:'eo',cap2:'ir',r:22,pw:90,attach:['-y'],nodes:[],d:'Stabilised ball with a zoom daylight camera and a cooled thermal imager in one. Point it with the payload camera (4): people and fires show up white-hot in IR, day or night.'},
+ gas:{n:'Emissions imaging spectrometer',c:'payload',ab:'GAS',sh:'pl',size:[.5,.3,.4],m:9,$:180,cap:'gas',r:12,pw:70,attach:['-y','+x','-x','+z','-z'],nodes:[],d:'Short-wave infrared spectrometer that maps CO₂ and methane plumes from the sunlight they absorb. Needs daylight and a clear sky; its swath is narrow, so fly lanes across the area.'},
  ais:{n:'AIS ship receiver',c:'payload',ab:'AIS',sh:'pl',size:[.15,.15,.15],m:1.5,$:10,cap:'ais',r:300,pw:8,attach:['-y','+x','-x','+z'],nodes:[],d:'Hears ship transponders to the radio horizon.'}
 };
-const CAPC={comms:'#4fdc8f',eo:'#ffe27a',ir:'#ff7a59',sar:'#c99bff',ais:'#49d3f2'},CAPN={comms:'Connectivity',eo:'Optical',ir:'Thermal IR',sar:'Radar',ais:'AIS'};
+const CAPC={comms:'#4fdc8f',eo:'#ffe27a',ir:'#ff7a59',sar:'#c99bff',ais:'#49d3f2',gas:'#9be564'},CAPN={gas:'Emissions',comms:'Connectivity',eo:'Optical',ir:'Thermal IR',sar:'Radar',ais:'AIS'};
 
 // ================= vessel graph =================
 let V={name:'Untitled',parts:[],next:1};
@@ -536,7 +597,7 @@ function analyze(Mx){const P=V.parts,o={issues:[],mass:0,cost:0,cg:[0,0,0],effA:
     if(D.mot){o.pmax+=D.mot.p;o.motors.push(p)}
     if(D.gnc)o.gnc[D.gnc]=1;if(D.pump)o.hasPump=1;
     if(D.pw&&!D.cap)o.av+=D.pw;
-    if(D.cap){o.pl+=D.pw;if(!o.caps[D.cap]||o.caps[D.cap].r<D.r)o.caps[D.cap]={r:D.r}}
+    if(D.cap){o.pl+=D.pw;for(const cc of[D.cap,D.cap2])if(cc&&(!o.caps[cc]||o.caps[cc].r<D.r))o.caps[cc]={r:D.r}}
     if(D.wing)o.wings.push(p);if(D.tail)o.tails.push(p);if(D.env)o.env=p;if(D.hull)o.hull=p;if(D.fins)o.fins=1}
   o.cg=o.cg.map(v=>v/o.mass);o.ce=o.wh?ce/o.wh:.95;
   for(const p of P){const f=fitProblem(p,P);if(f){I('bd',`The ${DEF[p.t].n} ${f}.`);break}}
@@ -583,7 +644,7 @@ function analyze(Mx){const P=V.parts,o={issues:[],mass:0,cost:0,cg:[0,0,0],effA:
     if(o.pmax&&ceil<17000)I('bd',`Underpowered or heavy: power needed to fly level rises as the air thins, and the motors run out at ${fmt(ceil/1000,1)} km.`);
     const a20=aero(o,20000);Object.assign(o,{Vr:a20.Vfly,Vs20:a20.Vs,Vs0:aero(o,0).Vs,Plev:a20.P(a20.Vfly),Vmax:o.pmax?vmaxA(a20,o.pmax):0,LD:a20.LD,Re20:a20.Re,CLfly:a20.CLfly});
     if(o.Vs0>9)I('wn',`Stall speed at sea level is ${fmt(o.Vs0,1)} m/s: hard to launch by hand; use the dolly or winch.`)}
-  else{const vol=o.env?DEF[o.env.t].env.vol:DEF[o.hull.t].hull.vol;o.vol=vol;o.float=floatAlt(vol,o.mass);o.cruise=Math.min(o.float,20500);
+  else{const vol=o.env?DEF[o.env.t].env.vol:DEF[o.hull.t].hull.vol;o.vol=vol;o.V0=o.mass*(1+FLF)/liftPerM3(0);o.float=floatAlt(vol,o.mass);o.cruise=Math.min(o.float,20500);
     if(o.float<15000)I('bd',`Too heavy: floats at only ${fmt(o.float/1000,1)} km. Gross lift at 20 km is ${fmt(liftPerM3(20000)*vol)} kg vs ${fmt(o.mass)} kg.`);
     else I('ok',`Neutral buoyancy at ${fmt(o.float/1000,1)} km.`);
     if(o.env){if(byId(o.env.p).t==='gond')I('wn','Envelope mounted straight on the gondola: add a flight train so the payload hangs below as a stable pendulum.');
@@ -598,7 +659,7 @@ function analyze(Mx){const P=V.parts,o={issues:[],mass:0,cost:0,cg:[0,0,0],effA:
     Object.assign(o,{harv,use,minSoc:min,dayLen:sun(Mx.lat,day,12).len});
     if(!ok)I('bd',`Energy closure fails at ${Math.abs(Mx.lat)}°, day ${day}: the battery empties during the ${fmt(24-o.dayLen,1)} h night. The autopilot can glide and ration power, but expect outages.`);
     else if(min<o.wh*.2)I('wn','Night margin under 20 %: headwinds will drain the battery.');else I('ok',`Energy closure achieved: lowest overnight charge ${fmt(min/o.wh*100)} %.`);
-    const need=Mx.obj.type==='cover'?[Mx.obj.cap]:Mx.obj.what==='fire'?['ir','eo']:Mx.obj.what==='ship'?['ais','sar','eo']:[];
+    const need=Mx.obj.type==='incidents'?['comms','ir','eo']:Mx.obj.type==='multi'?['ir','gas']:Mx.obj.type==='cover'?[Mx.obj.cap]:Mx.obj.what==='fire'?['ir','eo']:Mx.obj.what==='ship'?['ais','sar','eo']:[];
     if(need.length&&!need.some(c=>o.caps[c]))I('wn',`No payload for this mission. Useful: ${need.map(c=>CAPN[c]).join(', ')}.`)}
   return o}
 // Wing aerodynamics: parabolic drag polar CD = CD0(Re) + CL²/(π·e·AR); flies at the minimum-power speed unless that is too close to the stall.
@@ -639,6 +700,13 @@ const PREMADE=[
  build('Stratohold 60R — radar airship',(a,root)=>{const g=root('gond');a(g,'in','fc');a(g,'in','imu');const h=a(g,'+y','hull60');a(h,'-z','fins');
    const b=a(h,'+y','blanket'),b2=a(b,'+z','blanket'),b3=a(b,'-z','blanket'),b4=a(b2,'+z','blanket'),b5=a(b3,'-z','blanket');a(b4,'+z','blanket');a(b5,'-z','blanket');a(h,'+x','motL');
    a(g,'+z','gnss',0);a(g,'-z','sat',0);a(g,'+x','rfc');const d=a(g,'-y','deck');a(d,'-y','sar');a(d,'+x','ais');a(d,'+z','eo',0)})
+,
+ build('Stratohold 60S — search & rescue airship',(a,root)=>{const g=root('gond');a(g,'in','fc');a(g,'in','imu');const h=a(g,'+y','hull60');a(h,'-z','fins');
+   const b=a(h,'+y','blanket'),b2=a(b,'+z','blanket'),b3=a(b,'-z','blanket'),b4=a(b2,'+z','blanket'),b5=a(b3,'-z','blanket');a(b4,'+z','blanket');a(b5,'-z','blanket');a(h,'+x','motL');
+   a(g,'+z','gnss',0);a(g,'-z','sat',0);a(g,'+x','rfc');const d=a(g,'-y','deck');a(d,'-y','turret');a(d,'-z','gas',0);a(d,'+z','batLS',0)}),
+ build('Stratohold 60M — multi-role airship',(a,root)=>{const g=root('gond');a(g,'in','fc');a(g,'in','imu');const h=a(g,'+y','hull60');a(h,'-z','fins');
+   const b=a(h,'+y','blanket'),b2=a(b,'+z','blanket'),b3=a(b,'-z','blanket'),b4=a(b2,'+z','blanket'),b5=a(b3,'-z','blanket');a(b4,'+z','blanket');a(b5,'-z','blanket');a(h,'+x','motL');
+   a(g,'+z','gnss',0);a(g,'-z','sat',0);a(g,'+x','rfc');const d=a(g,'-y','deck');a(d,'-y','turret');a(d,'-z','gas',0);a(d,'+z','lte',0)})
 ];
 
 const BLURB={'Sunrunner 37':'Balanced 37 m solar wing with a Wi-Fi relay. A good first build: light, stable, enough battery for an equatorial night.',
@@ -648,7 +716,9 @@ const BLURB={'Sunrunner 37':'Balanced 37 m solar wing with a Wi-Fi relay. A good
  'Skybridge':'Superpressure balloon with an LTE payload and a ballonet pump to steer between wind layers.',
  'Seawatch':'Balloon with an AIS receiver and a camera for maritime patrol.',
  'Stratohold 60':'60 m airship with a solar blanket and LTE: holds position against moderate winds.',
- 'Stratohold 60R':'Radar airship: SAR, AIS and a camera, powered by a regenerative fuel cell.'};
+ 'Stratohold 60R':'Radar airship: SAR, AIS and a camera, powered by a regenerative fuel cell.',
+ 'Stratohold 60M':'Multi-role airship for incident response: an LTE base station, a gimballed EO/IR turret and an emissions spectrometer.',
+ 'Stratohold 60S':'Search-and-rescue airship: a gimballed EO/IR turret to find people and fires, plus an emissions spectrometer.'};
 PREMADE.forEach(d=>{d.blurb=BLURB[d.name.split(' — ')[0]]||''});
 
 // ================= missions =================
@@ -693,6 +763,46 @@ const MISSIONS=[
   lesson:'Seasonal limits: solar HAPS are mostly tropical/summer machines today.',
   terrain:(x,y,n)=>({e:.4+.6*n(x/45,y/45),f:n(x/18,y/18),snow:1}),
   targets:[{x:180,y:120,name:'Brenn',pop:7000},{x:245,y:150,name:'Kalt',pop:5000},{x:205,y:200,name:'Eisfeld',pop:4000},{x:280,y:95,name:'Hohe',pop:2500}]},
+ {id:'m8',name:'Ridge Fire Rescue',kind:'Search & rescue',lat:36,doy:240,days:3,startHour:0,grace:4,budget:3400,seed:8.3,surf:3.5,jet:26,strat:7,stratDir:2.5,tropoDir:.3,conv:.75,fronts:[[44,3.5]],
+  air:{x:60,y:235,name:'Canyon Base',icao:'XCNB'},obj:{type:'multi'},stars:[.3,.5,.7],pre:8,
+  brief:'A wildfire has jumped the ridge. Hikers are missing in the burn area, new fires keep starting, and the regulator wants a map of the industrial valley\'s emissions. One platform, three jobs: you decide what to look at, and when.',
+  lesson:'Multi-sensor tasking: thermal IR finds people and fires day or night; the emissions spectrometer needs sunlight and clear air; one platform cannot look everywhere at once.',
+  zones:[[175,110,40]],search:{x:165,y:120,r:45,n:6},industry:{x:265,y:170,w:80,h:60},
+  factories:[{x:280,y:185,name:'Cement works',q:4},{x:318,y:196,name:'Steel mill',q:12},{x:298,y:218,name:'Coal power station',q:20},{x:332,y:178,name:'Refinery',q:6},{x:276,y:214,name:'Fertiliser plant',q:3}],
+  tasks:[{k:'sv',n:'Find the missing hikers',w:.45,hint:'Fly thermal IR (or a daylight camera) over the dashed search ring. Each group needs about 10 minutes in view to confirm; IR is twice as fast, and staring at them with the payload camera (4) is faster still.'},
+   {k:'fire',n:'Spot new fires',w:.25,hint:'New fires start inside the red zone. Thermal IR sees them day and night; a camera only by day.'},
+   {k:'gas',n:'Map the industrial emissions',w:.3,hint:'Fly lanes across the grey valley in daylight with the emissions spectrometer. Each 5 km cell you pass over is mapped; scanning a factory\'s cell attributes its plume.'}],
+  terrain:function(x,y,n){const I=this.industry,inI=x>I.x&&x<I.x+I.w&&y>I.y&&y<I.y+I.h,r=Math.exp(-(((y-165-25*Math.sin(x/50))/7)**2));return{e:.35+.55*n(x/50,y/50)-.8*r,f:inI?0:n(x/18,y/18)+.08,urb:inI&&r<.4?1:0}},pois:[]},
+ {id:'m9',name:'Typhoon Aftermath',kind:'Incident response',lat:14,doy:290,days:3,startHour:0,grace:2,budget:3800,seed:9.1,surf:4.5,jet:22,strat:7,stratDir:1.8,tropoDir:4.2,conv:.8,fronts:[[30,3]],
+  air:{x:62,y:205,name:'Bayview Airstrip',icao:'XBAY'},obj:{type:'incidents'},stars:[.4,.6,.8],pre:9,
+  brief:'A typhoon has just crossed the coast. Nobody knows yet what will break next: calls for help will come in from towns, islands and the sea while you are up. Decide what matters most each time.',
+  lesson:'Incident command: life-threatening calls (P1) first, but a slow platform that chases every alert achieves nothing. Weigh distance, deadline and which sensor each job needs.',
+  pois:[{x:80,y:192,name:'Bayview'},{x:138,y:118,name:'Port Sela'},{x:96,y:252,name:'San Rio'},{x:250,y:88,name:'Isla Mara'},{x:302,y:222,name:'Isla Doce'}],
+  terrain:(x,y,n)=>{const isl=Math.max(1.2-Math.hypot(x-250,y-88)/14,1.1-Math.hypot(x-302,y-222)/12);return{e:Math.max((150+40*Math.sin(y/45)-x)/40+.5*(n(x/30,y/30)-.5),isl+.3*(n(x/12,y/12)-.5)),f:n(x/20,y/20)+.05}},
+  incidents:[
+   {k:'comms',n:'Port Sela: cell towers down',x:138,y:118,t:2,dl:16,need:4,pri:1,w:3,d:'Typhoon winds dropped every mast in town: 30,000 people cannot call for help. Hold a mobile signal over the town for 4 hours.',ok:'Phones are back in Port Sela: rescue calls are getting through.'},
+   {k:'vessel',n:'Fishing boat missing',x:212,y:158,vx:2.4,vy:1.2,t:5,dl:12,pri:1,w:3,d:'A boat with six crew lost power in the storm. The ring is its last known position; it drifts with the current and its AIS is off. Find it with the camera by day, thermal IR, or radar.',ok:'Boat found: position passed to the coastguard cutter.'},
+   {k:'search',n:'San Rio: people on rooftops',x:96,y:252,r:8,t:9,dl:10,pri:1,w:3,d:'The river burst its banks overnight. Families are stranded on roofs somewhere in the flooded district. Search the ring with thermal IR or the camera.',ok:'Rooftop survivors found: helicopters are on the way.'},
+   {k:'comms',n:'Isla Mara clinic link',x:250,y:88,t:16,dl:20,need:6,pri:2,w:2,d:'The island clinic needs a data link to send patient records to the mainland hospital: 6 hours of coverage.',ok:'Clinic records sent to the mainland.'},
+   {k:'fire',n:'Fuel depot smoke',x:144,y:128,t:22,dl:6,pri:3,w:1,d:'Smoke reported near the Port Sela fuel depot. Confirm whether it is burning.',ok:'Depot fire confirmed and mapped for the fire brigade.'},
+   {k:'vessel',n:'Ferry adrift, 140 aboard',x:286,y:196,vx:-1.6,vy:2,t:30,dl:12,pri:1,w:4,d:'An inter-island ferry lost steering in the swell. Last known position shown; it is drifting towards the reef.',ok:'Ferry found: tugs are on their way.'},
+   {k:'search',n:'Coast road landslide',x:108,y:165,r:6,t:38,dl:10,pri:2,w:2,d:'A landslide buried part of the coast road. Drivers may be trapped in their cars.',ok:'Trapped drivers located.'},
+   {k:'comms',n:'Bayview evacuation centre',x:80,y:192,t:46,dl:18,need:5,pri:2,w:2,d:'Thousands are sheltering in the sports hall with no signal. Five hours of coverage.',ok:'The evacuation centre is connected.'}]},
+ {id:'m10',name:'Quake Relief',kind:'Incident response',lat:30,doy:110,days:3,startHour:0,grace:2,budget:3800,seed:10.4,surf:3.5,jet:30,strat:8,stratDir:2.6,tropoDir:1.2,conv:.7,fronts:[[40,3]],
+  air:{x:48,y:62,name:'Valley Strip',icao:'XVAL'},obj:{type:'incidents'},stars:[.4,.6,.8],pre:9,
+  brief:'A magnitude 7.4 earthquake has hit the mountains. Roads are cut, towers are down and aftershocks keep coming. Reports will arrive from different valleys over three days.',
+  lesson:'The first 72 hours: trapped people come first, then communications so rescuers can coordinate. Some jobs need daylight sensors, so plan the night around the ones that do not.',
+  pois:[{x:150,y:110,name:'Kando'},{x:232,y:160,name:'Ribat'},{x:300,y:88,name:'Sumo'},{x:320,y:232,name:'Lekha'},{x:180,y:232,name:'Dhar'}],
+  terrain:(x,y,n)=>({e:.35+1.1*n(x/45,y/45)+.25*Math.abs(Math.sin(x/38+y/61)),f:n(x/18,y/18)+.02}),
+  incidents:[
+   {k:'comms',n:'Kando: towers down',x:150,y:110,t:2,dl:16,need:5,pri:1,w:3,d:'Kando is cut off: no phones, no radio. Rescue teams there cannot coordinate. Hold a mobile signal over the town for 5 hours.',ok:'Kando is back on the network.'},
+   {k:'search',n:'Ribat: school collapsed',x:232,y:160,r:5,t:5,dl:10,pri:1,w:4,d:'A school collapsed during lessons. Rescuers need to know where survivors are signalling from in the rubble field.',ok:'Survivors located in the rubble: rescuers are digging.'},
+   {k:'leak',n:'Gas pipeline rupture',x:262,y:118,t:10,dl:12,pri:2,w:2,d:'A methane pipeline ruptured somewhere along the valley. Map the plume with the emissions spectrometer (daylight only) so engineers can find the break.',ok:'Plume mapped and traced to the break: the valve crew is on the way.'},
+   {k:'comms',n:'Sumo field hospital',x:300,y:88,t:18,dl:20,need:6,pri:2,w:2,d:'A field hospital is set up in Sumo and needs a data link to the national blood bank: 6 hours of coverage.',ok:'Field hospital connected.'},
+   {k:'search',n:'Lekha: landslide on houses',x:320,y:232,r:7,t:26,dl:10,pri:1,w:3,d:'An aftershock brought a hillside down onto houses in Lekha. Search the ring for survivors.',ok:'Landslide survivors located.'},
+   {k:'fire',n:'Dhar: fire after aftershock',x:180,y:232,t:34,dl:6,pri:3,w:1,d:'A broken gas main may have caught fire in Dhar. Confirm and locate it.',ok:'Fire confirmed and located for the fire crews.'},
+   {k:'comms',n:'Lekha relief camp',x:320,y:232,t:40,dl:20,need:6,pri:2,w:2,d:'The relief camp in Lekha has no connectivity for families trying to find each other: 6 hours of coverage.',ok:'Relief camp connected.'},
+   {k:'search',n:'Kando: aftershock collapse',x:150,y:110,r:5,t:50,dl:10,pri:1,w:3,d:'A strong aftershock brought down a damaged apartment block in Kando.',ok:'Survivors located in the collapsed block.'}]},
  {id:'m7',name:'Sandbox Skies',kind:'Sandbox',lat:20,doy:172,days:6,startHour:0,grace:14,budget:99999,seed:7.2,surf:4,jet:28,strat:8,stratDir:2.2,tropoDir:.2,conv:.6,fronts:[[60,4]],sandbox:1,pre:0,
   air:{x:120,y:185,name:'Test Range',icao:'XTST'},obj:{type:'persist',zone:{x:220,y:140,r:60},alt:18000},stars:[.4,.6,.8],
   brief:'Unlimited budget. Try any design, any launch hour. Experiment with span loading, tail volume and battery mass.',
@@ -702,7 +812,9 @@ const MISSIONS=[
 
 // ================= THREE: renderer & part meshes =================
 const Rn=new THREE.WebGLRenderer({antialias:true,logarithmicDepthBuffer:true});
-Rn.setPixelRatio(Math.min(2,devicePixelRatio));Rn.outputEncoding=THREE.sRGBEncoding;Rn.shadowMap.enabled=true;Rn.shadowMap.type=THREE.PCFSoftShadowMap;
+Rn.setPixelRatio(Math.min(1.5,devicePixelRatio));Rn.outputEncoding=THREE.sRGBEncoding;Rn.shadowMap.enabled=true;Rn.shadowMap.type=THREE.PCFSoftShadowMap;
+// Shadow maps are redrawn only when something that casts a shadow (or the sun) moves, not every frame: the hangar and airfield are static most of the time.
+Rn.shadowMap.autoUpdate=false;const shadowDirty=()=>{Rn.shadowMap.needsUpdate=true};
 const cvs=Rn.domElement;cvs.className='gl';
 const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.05,...o});
 const solarTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#173b86';g.fillRect(0,0,64,64);g.strokeStyle='#5d8fe0';g.lineWidth=2;for(let i=0;i<=64;i+=16){g.beginPath();g.moveTo(i,0);g.lineTo(i,64);g.moveTo(0,i);g.lineTo(64,i);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t})();
@@ -716,13 +828,20 @@ function partMesh(i,parts){const D=DEF[i.t],[sx,sy,sz]=i.size,g=new THREE.Group(
    case'fus':{const r=sx/2;m=cylZ(r,sz-r,MT.white);m.position.z=-r/2;g.add(m);m=new THREE.Mesh(new THREE.SphereGeometry(r,16,8,0,Math.PI*2,0,Math.PI/2),MT.white);m.rotation.x=Math.PI/2;m.position.z=sz/2-r;g.add(m);break}
    case'wing':{const wm=i.t==='wingR'?MT.wingR:MT.white;m=box(sx,sy,sz-sy/2,wm);m.position.z=-sy/4;g.add(m);const le=new THREE.Mesh(new THREE.CylinderGeometry(sy/2,sy/2,sx,12),wm);le.rotation.z=Math.PI/2;le.position.z=sz/2-sy/2;g.add(le);break}
    case'skin':{const pa=parts&&parts.find(q=>q.id===i.p);if(pa&&DEF[pa.t].sh==='fus'){const r=pa.size[0]/2+.012,gm=new THREE.CylinderGeometry(r,r,sz,20,1,true,Math.PI-.95,1.9);gm.rotateX(Math.PI/2);const tx=solarTex.clone();tx.needsUpdate=true;tx.repeat.set(2,Math.max(1,Math.round(sz/.4)));m=new THREE.Mesh(gm,new THREE.MeshStandardMaterial({map:tx,roughness:.25,metalness:.3,side:THREE.DoubleSide}));m.position.y=pa.pos[1]-i.pos[1];g.add(m);break}
-    const tx=solarTex.clone();tx.needsUpdate=true;tx.repeat.set(Math.max(1,Math.round(sx/Math.max(.3,Math.min(sz,sy>.5?sy:sz))*2)),2);g.add(box(sx,sy,sz,new THREE.MeshStandardMaterial({map:tx,roughness:.25,metalness:.3})));break}
+    const tx=solarTex.clone();tx.needsUpdate=true;tx.repeat.set(Math.max(1,Math.round(sx/Math.max(.3,Math.min(sz,sy>.5?sy:sz))*2)),2);g.add(box(sx,sy,sz,new THREE.MeshStandardMaterial({map:tx,roughness:.25,metalness:.3})));
+    if(i.t==='array'){// the outrigger spar and hinge that carry the array off the deck
+      const lx=sx>sz,rod=box(lx?sx:.07,.07,lx?.07:sz,MT.gray);rod.position.y=-.07;g.add(rod);const hg=box(lx?.12:.5,.18,lx?.5:.12,MT.dark);hg.position.set(lx?(i.d==='-x'?1:-1)*sx/2:0,-.05,lx?0:(i.d==='-z'?1:-1)*sz/2);g.add(hg)}break}
    case'boom':g.add(cylZ(sx/2,sz,MT.gray));break;
    case'tail':m=box(sx,.05,sz,MT.white);m.position.y=-sy/2+.1;g.add(m);m=box(.05,sy*.95,sz*.85,MT.white);m.position.y=.05;g.add(m);break;
    case'gond':g.add(box(sx,sy,sz,MT.dark));g.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(sx,sy,sz)),new THREE.LineBasicMaterial({color:'#ffc24b'})));break;
    case'deck':g.add(box(sx,sy,sz,MT.gray));break;
    case'train':for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,sy,4),MT.gray);l.position.set(a*.3,0,b*.3);g.add(l)}m=new THREE.Mesh(new THREE.ConeGeometry(.4,.7,12),MT.chute);m.position.y=sy*.2;g.add(m);break;
-   case'env':m=new THREE.Mesh(new THREE.SphereGeometry(sx/2,36,24),MT.env);m.scale.y=sy/sx;g.add(m);for(let k=0;k<12;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(sx/2,.04,4,48),MT.gore);t.rotation.y=k*Math.PI/12;t.scale.y=sy/sx;g.add(t)}break;
+   case'env':{const bub=new THREE.Group();m=new THREE.Mesh(new THREE.SphereGeometry(sx/2,36,24),MT.env);m.scale.y=sy/sx;bub.add(m);for(let k=0;k<12;k++){const t=new THREE.Mesh(new THREE.TorusGeometry(sx/2,.04,4,48),MT.gore);t.rotation.y=k*Math.PI/12;t.scale.y=sy/sx;bub.add(t)}g.add(bub);
+     // the slack, unfilled fabric that hangs below the gas bubble at launch
+     const tail=new THREE.Mesh(new THREE.CylinderGeometry(sx*.2,.15,sy,18,1,true),MT.env);tail.visible=false;g.add(tail);g.userData.env={bub,tail,sy};break}
+   case'capPV':{const pa=parts&&parts.find(q=>q.id===i.p),es=pa?pa.size:[sx/.7,sx/.7*.9,sz/.7],R=es[0]/2*1.004+.03,th=Math.asin(.7),cg=new THREE.Group();cg.position.y=-sy/2;
+     const tx=solarTex.clone();tx.needsUpdate=true;tx.repeat.set(10,3);m=new THREE.Mesh(new THREE.SphereGeometry(R,40,8,0,Math.PI*2,0,th),new THREE.MeshStandardMaterial({map:tx,roughness:.25,metalness:.3,side:THREE.DoubleSide}));m.scale.y=es[1]/es[0];m.position.y=-es[1]/2;cg.add(m);g.add(cg);g.userData.cap=cg;break}
+   case'turret':{m=box(sx*.5,sy*.25,sx*.5,MT.gray);m.position.y=sy*.375;g.add(m);m=new THREE.Mesh(new THREE.SphereGeometry(sx/2,20,14),PLM.eo);m.position.y=-sy*.1;g.add(m);m=cylZ(sx*.18,.06,MT.lens);m.position.set(0,-sy*.1,sx/2-.01);g.add(m);break}
    case'hull':m=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),MT.hull);m.scale.set(sx/2,sy/2,sz/2);g.add(m);break;
    case'fins':m=box(sx,.3,sz,MT.gray);m.position.z=sz*.45;g.add(m);m=box(.3,sy,sz,MT.gray);m.position.z=sz*.45;g.add(m);break;
    case'bat':g.add(cylZ(sx/2,sz-sx,MT.bat));for(const s of[1,-1]){m=new THREE.Mesh(new THREE.SphereGeometry(sx/2,12,8),MT.bat);m.position.z=s*(sz-sx)/2;g.add(m)}break;
@@ -736,8 +855,13 @@ function partMesh(i,parts){const D=DEF[i.t],[sx,sy,sz]=i.size,g=new THREE.Group(
      if(D.cap==='ais'){m=new THREE.Mesh(new THREE.CylinderGeometry(.01,.01,1.2,4),MT.gray);m.position.y=-.6;g.add(m)}break;
    default:g.add(box(sx,sy,sz,CATM[D.c]))}
   g.position.set(...i.pos);
-  if(i.t==='blanket'&&parts){let h=i;while(h&&!DEF[h.t].hull)h=parts.find(q=>q.id===h.p);if(h){const z=clamp((i.pos[2]-h.pos[2])/(h.size[2]/2),-.98,.98),ry=h.size[1]/2,rz=h.size[2]/2;g.position.y=h.pos[1]+ry*Math.sqrt(1-z*z)+.04;g.rotation.x=Math.atan(ry*z/(rz*Math.sqrt(1-z*z)))}}
+  // Solar blanket: a patch laid onto the curved hull itself (an ellipsoid), not a flat plate, so every cell touches the envelope.
+  if(i.t==='blanket'&&parts){let h=i;while(h&&!DEF[h.t].hull)h=parts.find(q=>q.id===h.p);if(h){const rx=h.size[0]/2,ry=h.size[1]/2,rz=h.size[2]/2,zc=i.pos[2]-h.pos[2],geo=new THREE.PlaneGeometry(1,1,20,10),q=geo.attributes.position;
+    for(let k=0;k<q.count;k++){const u=q.getX(k),v=q.getY(k),z=clamp(zc+v*sz,-rz*.97,rz*.97),sr=Math.sqrt(1-(z/rz)**2),ph=clamp(u*sx/(rx*Math.max(sr,.25)),-1.3,1.3);q.setXYZ(k,(rx+.06)*sr*Math.sin(ph),(ry+.06)*sr*Math.cos(ph),z)}
+    geo.computeVertexNormals();const tx=solarTex.clone();tx.needsUpdate=true;tx.repeat.set(8,5);g.clear();g.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tx,roughness:.25,metalness:.3,side:THREE.DoubleSide})));g.position.set(...h.pos);g.rotation.set(0,0,0)}}
   g.traverse(o=>{if(o.isMesh){o.userData.pid=i.id;o.castShadow=true;o.receiveShadow=true}});return g}
+// partly filled envelope: scale the gas bubble about its crown and stretch the slack fabric down to the flight train
+function setEnvFill(root,k){root.traverse(o=>{const E=o.userData.env;if(E){E.bub.scale.setScalar(k);E.bub.position.y=(1-k)*E.sy/2;const L=(1-k)*E.sy;E.tail.visible=k<.97;E.tail.scale.set(Math.max(.35,k),Math.max(.01,L/E.sy),Math.max(.35,k));E.tail.position.y=-E.sy/2+L/2}if(o.userData.cap)o.userData.cap.scale.setScalar(k)})}
 function vesselGroup(parts){const g=new THREE.Group();g.userData.props=[];for(const p of parts){const m=partMesh(p,parts);g.add(m);if(m.userData.prop)g.userData.props.push(m.userData.prop)}return g}
 function vesselBox(parts){const b=[[1e9,1e9,1e9],[-1e9,-1e9,-1e9]];for(const p of parts){const a=aabb(p);for(let k=0;k<3;k++){b[0][k]=Math.min(b[0][k],a[0][k]);b[1][k]=Math.max(b[1][k],a[1][k])}}return b}
 const diagOf=b=>Math.hypot(b[1][0]-b[0][0],b[1][1]-b[0][1],b[1][2]-b[0][2]);
@@ -752,11 +876,11 @@ let ptr=null;
 cvs.addEventListener('pointerdown',e=>{ptr={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey,moved:0};cvs.setPointerCapture(e.pointerId)});
 cvs.addEventListener('pointermove',e=>{const v=VW[view];if(!v)return;if(ptr){const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;ptr.moved+=Math.abs(dx)+Math.abs(dy);ptr.x=e.clientX;ptr.y=e.clientY;
     if((ptr.b===2||ptr.sh)&&v.pan){const o=v.orb,s=o.dist*.0015,r=new THREE.Vector3().setFromMatrixColumn(v.camera.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(v.camera.matrix,1);o.tgt.addScaledVector(r,-dx*s).addScaledVector(u,dy*s)}
-    else{v.orb.yaw-=dx*.006;v.orb.pitch=clamp(v.orb.pitch+dy*.005,v.minPitch??-.2,1.5);if(v.onDrag)v.onDrag(dx)}}
+    else{v.orb.yaw-=dx*.006;v.orb.pitch=clamp(v.orb.pitch+dy*.005,v.minPitch??-.2,1.5);if(v.onDrag)v.onDrag(dx,dy)}}
   else if(v.hover)v.hover(e)});
 cvs.addEventListener('pointerup',e=>{const v=VW[view];if(ptr&&ptr.moved<6&&v&&v.click)v.click(e);ptr=null});
 cvs.addEventListener('contextmenu',e=>e.preventDefault());
-cvs.addEventListener('wheel',e=>{const v=VW[view];if(!v)return;e.preventDefault();v.orb.dist=clamp(v.orb.dist*Math.pow(1.0012,e.deltaY),v.minD||1,v.maxD||1e6)},{passive:false});
+cvs.addEventListener('wheel',e=>{const v=VW[view];if(!v)return;e.preventDefault();if(view==='flight'&&camMode==='pod'){FL.podFov=clamp(FL.podFov*Math.pow(1.0015,e.deltaY),.5,50);return}v.orb.dist=clamp(v.orb.dist*Math.pow(1.0012,e.deltaY),v.minD||1,v.maxD||1e6)},{passive:false});
 function ndc(e){const r=cvs.getBoundingClientRect();return new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)}
 const ray=new THREE.Raycaster();
 
@@ -818,9 +942,9 @@ function rebuild(frame){HG.vg.clear();HG.nodesG.clear();HG.markG.clear();if(ghos
       const s=new THREE.Mesh(new THREE.SphereGeometry(nd.d==='in'?r*1.4:r,14,10),new THREE.MeshBasicMaterial({color:nd.d==='in'?'#ffc24b':'#4fdc8f',transparent:true,opacity:.9,depthTest:false}));s.renderOrder=5;s.position.set(...nd.pos);s.userData={pid:p.id,nk:nd.k};HG.nodesG.add(s)}
     setHint(cnt?`Placing ${DEF[placing].n}: click a ${DEF[placing].internal?'gold internal-bay':'green'} node${symOn&&!DEF[placing].internal?' · symmetry on':''}. Esc to stop.`:`No free node can take a ${DEF[placing].n} here (attach rules, clearance or collisions). Esc to stop.`)}
   else setHint(V.parts.length?'Click a part to inspect or remove it · drag to orbit · right-drag to pan · wheel to zoom.':'Start with a root part: Fuselage pod (solar wing) or Gondola (balloon/airship).');
-  A=analyze(M);if(showMarks)drawMarks();renderPalette();renderReport();renderSel()}
+  A=analyze(M);if(showMarks)drawMarks();renderPalette();renderReport();renderSel();shadowDirty()}
 function frameVessel(){if(!V.parts.length)return;const b=vesselBox(V.parts),c=[0,1,2].map(k=>(b[0][k]+b[1][k])/2),d=diagOf(b);
-  HG.orb.tgt.set(...c);HG.orb.dist=clamp(d*1.15,4,380);HG.light.position.set(c[0]+d,c[1]+d*1.5,c[2]+d);HG.light.target.position.set(...c)}
+  HG.orb.tgt.set(...c);HG.orb.dist=clamp(d*1.15,4,380);HG.light.position.set(c[0]+d,c[1]+d*1.5,c[2]+d);HG.light.target.position.set(...c);shadowDirty()}
 function drawMarks(){if(!A||!A.mass)return;const r=clamp(diagOf(vesselBox(V.parts))*.018,.12,1.5);
   const mk=(pos,col)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:.95}));s.renderOrder=6;s.position.set(...pos);HG.markG.add(s)};
   mk(A.cg,'#ffc24b');if(A.type==='wing'){mk([0,A.cg[1]+.05,A.zac],'#49d3f2');if(A.znp!=null)mk([0,A.cg[1]+.1,A.znp],'#c99bff')}
@@ -856,7 +980,7 @@ function delSel(){const p=byId(selPart);if(!p)return;snapshot();if(p.p==null)V.p
 HG.hover=e=>{if(!placing)return;ray.setFromCamera(ndc(e),HG.camera);const h=ray.intersectObjects(HG.nodesG.children)[0],n=h?h.object:null;
   if(n===hoverNode)return;if(hoverNode)hoverNode.material.color.set(hoverNode.userData.nk==='in'?'#ffc24b':'#4fdc8f');if(ghost){HG.scene.remove(ghost);ghost=null}hoverNode=n;
   if(n){n.material.color.set('#ffffff');const par=byId(n.userData.pid),nd=nodesOf(par).find(x=>x.k===n.userData.nk),c=mkInst(placing,par,nd);
-    ghost=partMesh(c);ghost.traverse(o=>{if(o.isMesh){o.material=new THREE.MeshBasicMaterial({color:'#4fdc8f',transparent:true,opacity:.45,depthWrite:false})}});HG.scene.add(ghost)}};
+    ghost=partMesh(c);ghost.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=new THREE.MeshBasicMaterial({color:'#4fdc8f',transparent:true,opacity:.45,depthWrite:false})}});HG.scene.add(ghost)}};
 HG.click=e=>{ray.setFromCamera(ndc(e),HG.camera);
   if(placing){const h=ray.intersectObjects(HG.nodesG.children)[0];if(!h)return;const par=byId(h.object.userData.pid),nd=nodesOf(par).find(x=>x.k===h.object.userData.nk);snapshot();attach(placing,par,nd,symOn);rebuild();return}
   const h=ray.intersectObjects(HG.vg.children,true)[0];selPart=h?h.object.userData.pid:null;rebuild()};
@@ -928,6 +1052,12 @@ const AF=mkView('airfield',$('#afStage'),45);AF.minD=6;AF.maxD=1500;AF.minPitch=
   AF.spool=new THREE.Group();{const t=box(8,2.2,3,mat('#ffc24b'));t.position.y=1.1;AF.spool.add(t);const r=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,3.6,16),MT.gray);r.rotation.x=Math.PI/2;r.position.y=3.1;AF.spool.add(r)}AF.spool.position.set(-24,0,0);s.add(AF.spool);
   AF.shield=new THREE.Mesh(new THREE.CylinderGeometry(24,24,30,40,1,true,0,Math.PI*1.65),mat('#b8c2d8',{side:THREE.DoubleSide,transparent:true,opacity:.55}));AF.shield.position.y=15;AF.shield.rotation.y=Math.PI*.6;s.add(AF.shield);
   AF.mast=new THREE.Group();{const t=box(9,2.6,3.6,mat('#2b3352'));t.position.y=1.3;AF.mast.add(t);const m=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,16,10),mat('#ff7a59'));m.position.set(3,9,0);AF.mast.add(m)}s.add(AF.mast)}
+// handling lines from the ground crew (or the mast) to a buoyant airship, which floats a couple of metres up until released
+AF.lines=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(18*3),3)),new THREE.LineBasicMaterial({color:'#e9eefc'}));AF.lines.frustumCulled=false;AF.lines.visible=false;AF.scene.add(AF.lines);AF.hold=2;
+function updLines(x,y,rel){const on=!!A&&A.type==='airship'&&!rel;AF.lines.visible=on;if(!on)return;const q=AF.lines.geometry.attributes.position,id=curMeth().id;let n=0;
+  if(id==='crew')AF.crew.children.forEach(c=>{q.setXYZ(n++,c.position.x,1.3,c.position.z);q.setXYZ(n++,x+(c.position.x-x)*.3,y+AF.h*.45,c.position.z*.3)});
+  else{q.setXYZ(n++,AF.mast.position.x+3,17,0);q.setXYZ(n++,x+AF.d*.44,y+AF.h*.55,0)}
+  AF.lines.geometry.setDrawRange(0,n);q.needsUpdate=true}
 let launchH=6;const launchM={wing:'dolly',balloon:'static',airship:'crew'};
 const LAUNCH={
  wing:[{id:'dolly',n:'Runway dolly take-off',d:'The wing rests on a wheeled cart, accelerates down the runway and lifts off at flying speed. Gentle on the structure, but a gust under one wingtip can flip it.',surf:5,gust:7,cost:5},
@@ -943,21 +1073,21 @@ const curMeth=()=>A&&A.type?LAUNCH[A.type].find(m=>m.id===launchM[A.type]):null;
 function skyCol(sinEl){const k=clamp((sinEl+.1)/.4,0,1),c=new THREE.Color('#05070f').lerp(new THREE.Color().setHSL(.58,.55,.62),k);if(sinEl>-.1&&sinEl<.15)c.lerp(new THREE.Color('#ff9b6b'),(1-Math.abs(sinEl-.02)/.13)*.35);return c}
 {const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(1.6,20,14),new THREE.MeshStandardMaterial({color:'#f4f6ff',roughness:.5,transparent:true}));b.position.y=6;const l=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,4.4,4),new THREE.MeshBasicMaterial({color:'#cfd8f5'}));l.position.y=2.6;const bx=new THREE.Mesh(new THREE.BoxGeometry(.35,.25,.25),new THREE.MeshStandardMaterial({color:'#ff7a3a'}));bx.position.y=.2;g.add(b,l,bx);g.visible=false;AF.scene.add(g);AF.sonde=g}
 function setupAirfield(){if(!M||!A||!A.type||AF.anim)return;$('#afName').textContent=`${M.air.name} (${M.air.icao})`;$('#afBanner').innerHTML='';
-  AF.vg.clear();const g=vesselGroup(V.parts),b=vesselBox(V.parts),wing=A.type==='wing';g.position.set(0,-b[0][1]+(wing?1:.05),0);if(wing)g.rotation.y=Math.PI/2;AF.vg.add(g);AF.vgroup=g;
+  AF.vg.clear();const g=vesselGroup(V.parts),b=vesselBox(V.parts),wing=A.type==='wing';g.position.set(0,-b[0][1]+(wing?1:.05),0);if(wing||A.type==='airship')g.rotation.y=Math.PI/2;if(A.type==='balloon')setEnvFill(g,envFillK(A,0));AF.vg.add(g);AF.vgroup=g;
   AF.h=b[1][1]-b[0][1];AF.d=diagOf(b);AF.lp.position.set(0,0,0);AF.lp.rotation.set(0,0,0);AF.carEnv.scale.set(1,1.25,1);
   AF.baseDist=clamp(AF.d*1.6,15,300);AF.orb.tgt.set(0,AF.h/2,0);AF.orb.dist=AF.baseDist;AF.orb.pitch=.22;placeEquip();
   if(terrainFor!==M.id)makeTerrain();if(!live())DR={pts:cpPts(route),loop};syncPlanUI();renderForecast();updateAirScene()}
 function placeEquip(){const id=curMeth().id,t=A.type,half=(A.span||AF.d)/2;
   AF.dolly.visible=id==='dolly';AF.dolly.position.set(0,0,0);AF.winch.visible=AF.cable.visible=id==='winch';AF.carrier.visible=id==='drop';AF.spool.visible=id==='spool';AF.shield.visible=id==='shield';AF.mast.visible=id==='mast';
   AF.crew.visible=id==='crew';AF.crew.children.forEach((p,k)=>{if(t==='wing'){const z=(k<4?1:-1)*(2+(k%4)*half/4.5);p.position.set(-.3,0,z)}else{const a=k/8*Math.PI*2;p.position.set(Math.cos(a)*AF.d*.32,0,Math.sin(a)*AF.d*.2)}});
-  if(id==='drop'){AF.lp.rotation.set(0,0,-1.35);AF.lp.position.y=AF.d*.45+1}else{AF.lp.rotation.set(0,0,0);AF.lp.position.y=0}
-  AF.carrier.position.set(0,AF.lp.position.y+AF.d*.35+38,0);AF.mast.position.set(t==='airship'?AF.d*.55:0,0,0)}
+  if(id==='drop'){AF.lp.rotation.set(0,0,-1.35);AF.lp.position.y=AF.d*.45+1}else{AF.lp.rotation.set(0,0,0);AF.lp.position.y=t==='airship'?AF.hold:0}
+  AF.carrier.position.set(0,AF.lp.position.y+AF.d*.35+38,0);AF.mast.position.set(t==='airship'?AF.d*.55:0,0,0);updLines(0,AF.lp.position.y,false);shadowDirty()}
 function updateAirScene(){const tH=launchH,s=sun(M.lat,doyAt(tH),hrL(tH)),w=wxAt(tH),wv=wind(10,tH,M.air.x,M.air.y),sp=Math.hypot(wv.x,wv.y);
   const col=skyCol(s.sinEl);AF.scene.background=col;AF.scene.fog=new THREE.Fog(col,900,4800);
   AF.sunL.position.set(s.E*800,Math.max(30,s.sinEl*800),-s.N*800);AF.sunL.intensity=clamp(s.sinEl*3,0,1.15);AF.hemi.intensity=.3+clamp(s.sinEl*2,0,.5);
   AF.sock.rotation.y=Math.atan2(wv.x,wv.y);AF.sockIn.rotation.x=(1-clamp(sp/8,0,1))*1.1;
   AF.clouds.children.forEach((c,i)=>c.visible=i<w.cloud*3.2);AF.cm.color.set(w.rain||w.ts?'#8d93a3':'#ffffff');
-  $('#afSub').textContent=`Day ${dayN(tH)} · ${hhmm(hrL(tH))} local · surface wind ${fmt(sp,1)} m/s · ${s.sinEl>0?'daylight':'night'}`}
+  shadowDirty();$('#afSub').textContent=`Day ${dayN(tH)} · ${hhmm(hrL(tH))} local · surface wind ${fmt(sp,1)} m/s · ${s.sinEl>0?'daylight':'night'}`}
 function vehicleGo(tH,meth,meas){meth=meth||curMeth();let f=fcAt(tH);const src={s:'forecast',u:'forecast'};if(meas){const w=wxAt(tH);if(MEAS.mastH===tH&&MEAS.n>=20){f={...f,surf:w.surf,gust:w.gust,ts:w.ts,rain:w.rain};src.s='mast'}if(MEAS.sonde===tH){f={...f,tbl:w.tbl,tjet:w.tjet};src.u='sonde'}}
   const tg=k=>meas?`<i class="${k==='forecast'?'':'m'}">${k}</i>`:'',s=sun(M.lat,doyAt(tH),hrL(tH)),h=hrL(tH),items=[],o=A,add=(l,ok,v)=>items.push([l,ok,v]);
   const left=h<=s.set?s.set-Math.max(h,s.rise):0,lim=o.nmax*.85;
@@ -1073,14 +1203,20 @@ function launchPhys(an){const now=performance.now(),dt=Math.min(.25,(now-(an.las
     if(id==='crew'){if(!P.air)P.cx=P.x;AF.crew.children.forEach(c=>c.position.x=-.3+P.cx)}
     if(P.y>=(id==='winch'?15:8))P.done=true}
   else if(t==='wing'){P.vy=Math.min(5,P.vy+dt);P.y+=P.vy*dt;P.pitch=-1.35;P.roll=.05*Math.sin(P.t*1.5);if(P.y>=30)P.done=true}
-  else if(t==='balloon'){P.vy=Math.min(5,P.vy+dt);P.y+=P.vy*dt;P.roll=.05*Math.sin(P.t*1.3);if(id==='spool')AF.spool.children[1].rotation.y+=.3;if(P.y>=25)P.done=true}
-  else{if(P.x<28){P.gs=Math.min(1.4,P.gs+.5*dt);P.x+=P.gs*dt;if(id==='mast')AF.mast.position.x=AF.d*.55+P.x;if(id==='crew')AF.crew.children.forEach((c,i)=>{const a=i/8*Math.PI*2;c.position.set(Math.cos(a)*AF.d*.32+P.x,0,Math.sin(a)*AF.d*.2)})}
-    else{P.gs=Math.max(0,P.gs-.5*dt);P.vy=Math.min(4,P.vy+.4*dt);P.y+=P.vy*dt;P.x+=P.gs*dt}if(P.y>=20)P.done=true}
-  const y0=id==='drop'?AF.d*.45+1:0;AF.lp.position.set(P.x,y0+P.y,0);AF.lp.rotation.set(P.roll,0,P.pitch);
+  // Balloons are buoyant from the moment they are filled: a restraint holds them while the team checks the free lift, then lets go.
+  else if(t==='balloon'){const hold=id==='shield'?3:2.5;
+    if(P.t<hold){P.y=0;$('#afBanner').innerHTML=`Inflation complete<small>${id==='spool'?'spool':'restraint'} holding back ${fmt(FLF*o.mass)} kg of free lift</small>`}
+    else{if(!P.rel){P.rel=1;P.relT=P.t}P.vy+=FLF*G/1.5*(1-(P.vy/ascRate(o,P.y))**2)*dt;P.y+=P.vy*dt}
+    P.roll=.04*Math.sin(P.t*1.3);if(id==='spool'&&P.rel)AF.spool.children[1].rotation.y+=.3;if(P.y>=25)P.done=true}
+  // Airships float too: the crew (or the mast) walks the hull out a couple of metres off the ground, nose first, then releases the lines.
+  else{const H0=AF.hold;if(P.x<12&&!P.rel){P.gs=Math.min(1.2,P.gs+.6*dt);P.x+=P.gs*dt;P.y=H0+.12*Math.sin(P.t*1.4);if(id==='mast')AF.mast.position.x=AF.d*.55+P.x;if(id==='crew')AF.crew.children.forEach((c,i)=>{const a=i/8*Math.PI*2;c.position.set(Math.cos(a)*AF.d*.32+P.x,0,Math.sin(a)*AF.d*.2)})}
+    else{if(!P.rel){P.rel=1;P.relT=P.t}P.gs=Math.max(0,P.gs-.3*dt);P.vy+=.5*(1-(P.vy/2.5)**2)*dt;P.y+=P.vy*dt;P.x+=P.gs*dt;P.pitch=Math.min(.07,P.pitch+.02*dt)}
+    if(P.y>=20+H0)P.done=true}
+  const y0=id==='drop'?AF.d*.45+1:0;AF.lp.position.set(P.x,y0+P.y,0);AF.lp.rotation.set(P.roll,0,P.pitch);if(t==='airship')updLines(P.x,P.y,P.rel);
   if(id==='winch'){const q=AF.cable.geometry.attributes.position;q.setXYZ(0,AF.winch.position.x-1.2,3.3,0);q.setXYZ(1,P.x+1,P.y+1,0);q.needsUpdate=true}
   if(id==='drop')AF.carrier.position.set(P.x,y0+P.y+AF.d*.35+38,0);
   AF.orb.tgt.lerp(new THREE.Vector3(P.x,y0+P.y+AF.h/2,0),Math.min(1,dt*6));
-  if(!P.air&&t==='wing'&&id!=='drop')$('#afBanner').innerHTML=`${an.meth.n}<small>Ground roll · ${fmt(P.as,1)} m/s airspeed</small>`;else if(t!=='wing'&&P.y>0)$('#afBanner').innerHTML=`<span class="ok">Released</span><small>climbing ${fmt(P.vy,1)} m/s</small>`;
+  if(!P.air&&t==='wing'&&id!=='drop')$('#afBanner').innerHTML=`${an.meth.n}<small>Ground roll · ${fmt(P.as,1)} m/s airspeed</small>`;else if(t!=='wing'&&P.rel)$('#afBanner').innerHTML=`<span class="ok">${t==='airship'?'Lines released':'Released'}</span><small>buoyancy is lifting it · climbing ${fmt(P.vy,1)} m/s</small>`;else if(t==='airship')$('#afBanner').innerHTML=`${an.meth.n}<small>walking the buoyant hull out nose-first · ${fmt(P.x)} m</small>`;
   return P.done}
 function launchPose(k){const an=AF.anim,id=an.meth.id,t=A.type,F=an.res.fail,kf=an.failK,kk=F?Math.min(k,kf):k,af=F?Math.max(0,k-kf)/(1-kf):0;let x=0,y=0,pitch=0,roll=0,yaw=0,y0=0;
   if(t==='wing'){if(id==='dolly'){x=300*kk*kk;y=kk>.5?(kk-.5)**2*800:0;pitch=kk>.5?.16:0;AF.dolly.position.x=300*Math.min(kk,.5)**2;if(F){roll=af*1.7;y*=1-af;x+=af*20}}
@@ -1088,8 +1224,8 @@ function launchPose(k){const an=AF.anim,id=an.meth.id,t=A.type,F=an.res.fail,kf=
     else if(id==='winch'){x=470*Math.pow(kk,1.5);y=420*kk*kk;pitch=.55*Math.min(1,kk*4);if(F){pitch=.55-af*1.6;y*=1-af*af;x+=af*40}}
     else if(id==='drop'){y0=AF.d*.45+1;y=y0+(F?0:460*kk*kk);pitch=-1.35;roll=.05*Math.sin(k*9);if(F){AF.carEnv.scale.set(1+af*.4,1.25*(1-af*.7),1+af*.4)}}}
   else if(t==='balloon'){y=F?0:440*kk*kk;roll=.07*Math.sin(k*10);if(id==='spool'&&!F)AF.spool.children[1].rotation.y+=.3;if(F){roll=af*.9;x=af*8}}
-  else{const k2=Math.min(kk,.4)/.4;x=28*k2;y=kk>.4?(kk-.4)**2*700:0;if(id==='mast')AF.mast.position.x=AF.d*.55+x;if(id==='crew')AF.crew.children.forEach((p,i)=>{const a=i/8*Math.PI*2;p.position.set(Math.cos(a)*AF.d*.32+x,0,Math.sin(a)*AF.d*.2)});if(F){yaw=af*1.1;roll=af*.35}}
-  AF.lp.position.set(x,y,0);AF.lp.rotation.set(roll,yaw,pitch);
+  else{const k2=Math.min(kk,.4)/.4;x=28*k2;y=AF.hold+(kk>.4?(kk-.4)**2*700:0);if(id==='mast')AF.mast.position.x=AF.d*.55+x;if(id==='crew')AF.crew.children.forEach((p,i)=>{const a=i/8*Math.PI*2;p.position.set(Math.cos(a)*AF.d*.32+x,0,Math.sin(a)*AF.d*.2)});if(F){yaw=af*1.1;roll=af*.35}}
+  AF.lp.position.set(x,y,0);AF.lp.rotation.set(roll,yaw,pitch);if(t==='airship')updLines(x,y,F&&af>0);
   if(id==='winch'){const p=AF.cable.geometry.attributes.position;p.setXYZ(0,AF.winch.position.x-1.2,3.3,0);p.setXYZ(1,x+1,y+1,0);p.needsUpdate=true;AF.cable.visible=!(F&&af>0)}
   if(id==='drop')AF.carrier.position.set(x,y+AF.d*.35+38,0);
   AF.orb.tgt.lerp(new THREE.Vector3(x,y+AF.h/2,0),.12);AF.orb.dist=lerp(AF.orb.dist,AF.baseDist+Math.min(y,400)*.9,.08);
@@ -1123,12 +1259,14 @@ function terrainImg(m,st,sc){const W=Math.ceil(MAPW/st),H=Math.ceil(MAPH/st),cv=
   for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){const x=xx*st,y=yy*st,t=m.terrain.call(m,x,y,n),i=(yy*W+xx)*4;let r,g,b;
     if(t.e<0){const k=clamp(-t.e*2,0,1);r=lerp(32,10,k);g=lerp(110,52,k);b=lerp(150,96,k)}
     else if(t.snow){const k=clamp(t.e,0,1);r=lerp(200,236,k);g=lerp(208,240,k);b=lerp(214,246,k);if(t.f>.55){r-=70;g-=55;b-=60}}
+    else if(t.urb){const blk=((Math.floor(x/2.2)+Math.floor(y/2.2))%2)?12:-12;r=126+blk;g=124+blk;b=120+blk}
     else if(t.e<.05){r=196;g=184;b=140}else{const k=clamp(t.e,0,1.2);r=lerp(118,150,k);g=lerp(150,130,k);b=lerp(84,96,k);if(t.f>.52&&t.e<.9){r=48;g=96;b=52}if(t.e>.95){r=170;g=160;b=148}}
     const sh=(hash(x,y,5)-.5)*8;d[i]=r+sh;d[i+1]=g+sh;d[i+2]=b+sh;d[i+3]=255}
   const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;tmp.getContext('2d').putImageData(img,0,0);c.drawImage(tmp,0,0,MAPW*sc,MAPH*sc);return cv}
 const PREV={};// mission-card previews: the planning map, drawn once per mission
 function drawPreview(m,cv){const k=cv.width/MAPW,c=cv.getContext('2d');if(!PREV[m.id])PREV[m.id]=terrainImg(m,2,1);c.drawImage(PREV[m.id],0,0,cv.width,cv.height);
   const ring=(x,y,r,col,fill)=>{c.beginPath();c.arc(x*k,y*k,r*k,0,Math.PI*2);c.fillStyle=fill;c.fill();c.setLineDash([5,4]);c.strokeStyle=col;c.lineWidth=1.6;c.stroke();c.setLineDash([])};
+  if(m.search)ring(m.search.x,m.search.y,m.search.r,'#6fe3ff','rgba(111,227,255,.1)');if(m.industry){c.setLineDash([4,3]);c.strokeStyle='#cfd8f5';c.strokeRect(m.industry.x*k,m.industry.y*k,m.industry.w*k,m.industry.h*k);c.setLineDash([]);(m.factories||[]).forEach(f=>{c.fillStyle='#3a3f4a';c.fillRect(f.x*k-3,f.y*k-3,6,6)})}
   if(m.obj.zone)ring(m.obj.zone.x,m.obj.zone.y,m.obj.zone.r,'#ffc24b','rgba(255,194,75,.16)');(m.zones||[]).forEach(z=>ring(z[0],z[1],z[2],'#ff7a59','rgba(255,122,89,.14)'));if(m.reserve)ring(m.reserve.x,m.reserve.y,m.reserve.r,'#4fdc8f','rgba(79,220,143,.12)');
   if(m.lanes){c.strokeStyle='rgba(255,255,255,.45)';c.setLineDash([2,5]);c.lineWidth=1;m.lanes.forEach(l=>{c.beginPath();c.moveTo(l[0][0]*k,l[0][1]*k);c.lineTo(l[1][0]*k,l[1][1]*k);c.stroke()});c.setLineDash([])}
   (m.pois||[]).forEach(p=>{c.fillStyle='#ffc24b';c.fillRect(p.x*k-3,p.y*k-3,6,6)});(m.targets||[]).forEach(t=>{c.beginPath();c.arc(t.x*k,t.y*k,2+Math.sqrt(t.pop)/22,0,Math.PI*2);c.fillStyle='#e9eefc';c.fill()});
@@ -1136,7 +1274,7 @@ function drawPreview(m,cv){const k=cv.width/MAPW,c=cv.getContext('2d');if(!PREV[
   c.font='600 11px Inter';const t=m.air.icao,w=c.measureText(t).width;c.fillStyle='rgba(8,14,34,.8)';c.fillRect(m.air.x*k+8,m.air.y*k-8,w+8,16);c.fillStyle='#fff';c.fillText(t,m.air.x*k+12,m.air.y*k+4);
   c.fillStyle='rgba(8,14,34,.7)';c.fillRect(4,cv.height-18,74,14);c.fillStyle='#cfd8f5';c.font='10px Inter';c.fillText(MAPW+' × '+MAPH+' km',8,cv.height-7)}
 function makeEvents(){const r=rng(Math.floor(M.seed*1000)),ev=[],T=M.days*24;
-  if(M.obj.what==='fire'){let t=2;while(t<T){const z=M.zones[Math.floor(r()*M.zones.length)];let x,y,k=0;do{x=z[0]+(r()+r()+r()-1.5)*z[2]*1.2;y=z[1]+(r()+r()+r()-1.5)*z[2]*1.2;k++}while(k<20&&M.terrain(x,y,(a,b)=>fbm(a,b,M.seed*10)).e<0);ev.push({t,dur:7+r()*6,x,y,det:false});t+=1.6+r()*2.4}}
+  if(M.obj.what==='fire'||(M.tasks&&M.tasks.some(t=>t.k==='fire'))){let t=2;while(t<T){const z=M.zones[Math.floor(r()*M.zones.length)];let x,y,k=0;do{x=z[0]+(r()+r()+r()-1.5)*z[2]*1.2;y=z[1]+(r()+r()+r()-1.5)*z[2]*1.2;k++}while(k<20&&M.terrain(x,y,(a,b)=>fbm(a,b,M.seed*10)).e<0);ev.push({t,dur:7+r()*6,x,y,det:false});t+=1.6+r()*2.4}}
   if(M.obj.what==='ship'){let t=-10;while(t<T-4){const L=M.lanes[Math.floor(r()*M.lanes.length)],rev=r()<.5,a=rev?L[1]:L[0],b=rev?L[0]:L[1],len=Math.hypot(b[0]-a[0],b[1]-a[1]);ev.push({t,a,b,len,v:5+r()*3,dark:r()<.4,det:false,off:(r()-.5)*16});t+=1+r()*1.2}}
   return ev}
 function evPos(e,tH){if(e.a){const s=(tH-e.t)*3.6*e.v;if(s<0||s>e.len)return null;const k=s/e.len,nx=-(e.b[1]-e.a[1])/e.len,ny=(e.b[0]-e.a[0])/e.len;return{x:lerp(e.a[0],e.b[0],k)+nx*e.off,y:lerp(e.a[1],e.b[1],k)+ny*e.off}}
@@ -1147,8 +1285,8 @@ let S=null,running=false,route=[],loop=false,warpI=3,camMode='chase',upBusy=fals
 
 const WARPS=[1,10,100,300,1800,3600,10800,28800],wlab=w=>w<300?(w===1?'Real time':w+'×'):w<3600?w/60+' min / s':w/3600+' h / s';
 const AP={mode:'route',floor:17000,ceil:23500,spd:1,orbR:15,night:true,econ:true,hold:null};let PEND={...AP};
-function logMsg(t,cls){const d=document.createElement('div');d.className=cls||'';d.textContent=(S?`D${dayN(S.t/3600)} ${hhmm(hrL(S.t/3600))} · `:'')+t;const L=$('#log');L.prepend(d);while(L.children.length>80)L.lastChild.remove();
-  const tk=$('#ticker');tk.innerHTML=`<div class="${cls||''}">${esc(t)}</div>`;tk.style.opacity=1;clearTimeout(tickT);tickT=setTimeout(()=>tk.style.opacity=0,9000)}
+function logMsg(t,cls){if(S){const L=S.logs||(S.logs=[]);L.unshift({id:(S.evN=(S.evN||0)+1),t0:S.t,txt:t,cls:cls||''});if(L.length>400)L.pop()}ticker(t,cls)}
+function ticker(t,cls){const tk=$('#ticker');tk.innerHTML=`<div class="${cls||''}">${esc(t)}</div>`;tk.style.opacity=1;clearTimeout(tickT);tickT=setTimeout(()=>tk.style.opacity=0,9000)}
 function once(k,m,c='edu'){if(S.seen.has(k))return;S.seen.add(k);logMsg(m,c)}
 const LMSG={dolly:'Released from the launch dolly at flying speed. Now the slow part: every gram must be lifted 20 km through the turbulent lower atmosphere.',
  crew:'The handlers ran the wing into the breeze and let go — it is flying. Now the slow climb through the turbulent lower atmosphere.',
@@ -1163,9 +1301,12 @@ function startFlight(h,meth){if(terrainFor!==M.id)makeTerrain();const o=analyze(
   S={A:o,meth,t:h*3600,launchT:h*3600,x:M.air.x,y:M.air.y,alt:0,soc:o.wh,phase:'ascent',wpi:0,trail:[],hist:[],num:0,ev:makeEvents(),harv:0,used:0,hdg:-Math.PI/2,
     tgtAlt:o.type==='wing'?18000:o.cruise,lastPick:-1e9,shed:false,seen:new Set(),wind:{x:0,y:0},Ps:0,Pd:0,V:0,gs:0,active:{},ended:false,maxAlt:0,orbit:0,covered:{},
     rng:rng(Math.floor(h*977+M.seed*131)),nNow:1,nPeak:1,uNow:0,link:true,cmdH:-Math.PI/2,trk:0,xt:0,bank:0,nT:1,lR:0,lk:0,climb:0,gT:0,nextTrail:0,loiter:false,wpEff:1,visH:null};
+  if(M.search){const r=rng(Math.floor(M.seed*777)),Q=M.search;S.sv=[];for(let i=0;i<Q.n;i++){let x,y,k=0;do{const a=r()*Math.PI*2,d=Math.sqrt(r())*Q.r;x=Q.x+Math.cos(a)*d;y=Q.y+Math.sin(a)*d;k++}while(k<30&&M.terrain.call(M,x,y,(a,b)=>fbm(a,b,M.seed*10)).e<0);S.sv.push({x,y,n:2+Math.floor(r()*4),name:'Group '+String.fromCharCode(65+i),dw:0,found:false})}}
+  if(M.incidents){const r=rng(Math.floor(M.seed*991));S.inc=M.incidents.map((d,i)=>{const a=r()*Math.PI*2,q=Math.sqrt(r())*(d.r||0)*.85;return{...d,i,st:'wait',prog:0,dw:0,cov:0,hx:d.x+Math.cos(a)*q,hy:d.y+Math.sin(a)*q}})}
+  if(M.industry){const I=M.industry,nx=Math.ceil(I.w/5),ny=Math.ceil(I.h/5);S.gas={cw:5,nx,ny,v:new Float32Array(nx*ny).fill(-1),est:{},dirty:true}}
   {const w0=wind(10,h,M.air.x,M.air.y);S.rwyH=w0.x>0?Math.PI:0;S.hdg=S.cmdH=S.rwyH;S.x=M.air.x-Math.cos(S.rwyH)*.45}
   AP.mode='route';AP.hold=null;AP.floor=o.type==='balloon'?Math.max(15000,Math.round((o.float-4500)/250)*250):17000;AP.ceil=23500;PEND={...AP};syncCmd();
-  $('#log').innerHTML='';$('#alertCard').hidden=true;$('#fTitle').textContent=M.name;running=false;$('#bPause').textContent='Pause';closeModal();warpI=0;TM=null;casAck=new Set();planVer=route.length?1:0;setScr('out');resetDraft();
+  $('#evb').scrollTop=0;$('#alertCard').hidden=true;$('#fTitle').textContent=M.name;running=false;$('#bPause').textContent='Pause';closeModal();warpI=0;TM=null;casAck=new Set();planVer=route.length?1:0;setScr('out');resetDraft();
   flight3dReset();logMsg(LMSG[o.type==='airship'&&meth.id==='crew'?'crew_a':meth.id],'gd');
   logMsg(route.length?`Onboard plan v1 loaded before launch: ${route.length} waypoint${route.length>1?'s':''}${loop?', looping':''}.`:'No mission plan loaded: the flight computer will hold over the airfield. Open the ground station (G) to plan and send one.',route.length?'':'al');
   if(o.type==='wing'&&meth.id!=='drop')logMsg('Climb-out: the wing spirals up over the field inside its reserved airspace and starts the mission plan above 12 km, clear of airliner levels.');
@@ -1187,17 +1328,19 @@ function step(dt){const o=S.A,tH=S.t/3600,hr=hrL(tH),s=sun(M.lat,doyAt(tH),hr),d
   const Ps=irr(s.sinEl,S.alt)*o.effA*.9,budget=(!AP.econ||day)?Infinity:Math.max(0,(S.soc-.1*o.wh)/Math.max(hToRise,.5))-base;
   if(o.type==='balloon'){const top=Math.min(o.float,ceil),lo=Math.min(top,Math.max(14000,o.float-5000,floor));
     if(AP.mode==='rtb'){if(S.phase!=='rtb'){S.phase='rtb';logMsg('Flight terminated: the envelope is cut away and the payload comes down under its parachute at about 6 m/s, drifting with the wind. The recovery team follows the GNSS track.','al')}climb=-6}
-    else if(S.phase==='ascent'){climb=5;if(S.alt+climb*dt>=o.float){S.alt=o.float;climb=0;S.phase='station';S.tgtAlt=o.float;once('strat',`Floating at ${fmt(o.float/1000,1)} km: buoyancy equals weight. Superpressure keeps the volume — and altitude — constant day and night.`)}}
+    else if(S.phase==='ascent'){climb=ascRate(o,S.alt);if(S.alt+climb*dt>=o.float){S.alt=o.float;climb=0;S.phase='station';S.tgtAlt=o.float;once('strat',`Floating at ${fmt(o.float/1000,1)} km: buoyancy equals weight. Superpressure keeps the volume — and altitude — constant day and night.`)}}
     else if(o.hasPump){if(S.t-S.lastPick>900){S.lastPick=S.t;let best=S.alt,bs=1e9;
         for(let a=lo;a<=top;a+=250){const tr=Math.abs(a-S.alt)/2.5,wv=wind(a,tH+1.5,S.x,S.y),w0=wind((a+S.alt)/2,tH,S.x,S.y),px=S.x+(w0.x*tr+wv.x*Math.max(0,5400-tr))/1000,py=S.y+(w0.y*tr+wv.y*Math.max(0,5400-tr))/1000,sc=Math.hypot(px-tg.x,py-tg.y)+Math.abs(a-S.alt)/3000;if(sc<bs){bs=sc;best=a}}
         if(Math.abs(best-S.tgtAlt)>400){S.tgtAlt=best;once('loonnav','Guidance: the computer predicts where each wind layer will carry the balloon and pumps air into or out of the ballonet to switch layers — the steering method Loon used.')}}
       const d=S.tgtAlt-S.alt;if(Math.abs(d)>30){climb=Math.sign(d)*Math.min(2.5,Math.abs(d)/60);pump=30}}
     gx=w.x;gy=w.y;S.hdg=Math.atan2(gy,gx);S.cmdH=S.hdg}
   else if(o.type==='airship'){S.bank=0;if(AP.mode==='rtb'&&S.phase!=='rtb'){S.phase='rtb';logMsg('Return to base: the airship heads for the field, then valves and pumps down to the mast.','gd')}
-    if(S.phase==='ascent'){climb=4;if(S.alt>=Math.min(o.cruise,ceil)){S.phase='station';once('strat',`Airship at ${fmt(S.alt/1000,1)} km. Buoyancy holds it up; the engines only fight the wind.`)}}
+    if(S.phase==='ascent'){climb=Math.min(4,Math.max(S.climb||0,.5)+.03*dt);if(S.alt>=Math.min(o.cruise,ceil)){S.phase='station';once('strat',`Airship at ${fmt(S.alt/1000,1)} km. Buoyancy holds it up; the engines only fight the wind.`)}}
     else if(o.hasPump&&S.t-S.lastPick>1800){S.lastPick=S.t;let best=S.alt,bs=1e9;for(let a=Math.max(15000,o.float-3000,floor);a<=Math.min(o.float,ceil);a+=250){const wv=wind(a,tH,S.x,S.y),sc=Math.hypot(wv.x-dvx,wv.y-dvy);if(sc<bs){bs=sc;best=a}}S.tgtAlt=best}
     if(S.phase==='station'){const d=S.tgtAlt-S.alt;if(Math.abs(d)>30){climb=Math.sign(d);pump=o.hasPump?25:0}}
-    if(S.phase==='rtb'){climb=dist<3?-3:0;pump=dist<3&&o.hasPump?25:0}
+    // Once the descent starts it continues (a hull cannot hover in the jet stream waiting); until then it rides the best layer home.
+    if(S.phase==='rtb'){if(dist<3&&!S.rtbDesc){S.rtbDesc=true;logMsg('Over the field: valving gas and pumping air into the ballonets to descend. The wind may push the hull off as it crosses the jet stream; the ground crew follows.','gd')}
+      const d=S.tgtAlt-S.alt;climb=S.rtbDesc?-3:Math.abs(d)>30?Math.sign(d):0;pump=(S.rtbDesc||Math.abs(d)>30)&&o.hasPump?25:0}
     let ax=dvx-w.x,ay=dvy-w.y;const need=Math.hypot(ax,ay),k=atm.rho*o.cd*o.Ar,Vmax=o.pmax?Math.cbrt(2*o.pmax*ETA_A/k)*AP.spd:0,Vb=budget===Infinity?Vmax:Math.cbrt(2*Math.max(0,budget)*ETA_A/k);
     V=Math.min(need,Vmax,Vb);if(need>0){ax=ax/need*V;ay=ay/need*V}else ax=ay=0;Pp=.5*k*V**3/ETA_A;gx=ax+w.x;gy=ay+w.y;if(V>.5){S.cmdH=Math.atan2(ay,ax);S.hdg=S.cmdH}
     if(S.phase==='station'&&need>Vmax+1&&dist>15)once('drift'+Math.floor(tH/12),`Wind ${fmt(ws)} m/s exceeds what the engines can match: the airship is being pushed off station.`,'al');
@@ -1220,6 +1363,12 @@ function step(dt){const o=S.A,tH=S.t/3600,hr=hrL(tH),s=sun(M.lat,doyAt(tH),hr),d
       else S.cmdH=S.hdg}
     else if(orb){V=clamp(Math.max(Vr,ws+3),Vr,Math.max(Vr,Math.min(Vmax,Vb)));const ke=clamp((dist-AP.orbR)/2,-2,2);let kx=-uy+ux*ke,ky=ux+uy*ke;const kn=Math.hypot(kx,ky)||1;kx/=kn;ky/=kn;S.cmdH=Math.atan2(ky,kx)-Math.asin(clamp((kx*w.y-ky*w.x)/V,-1,1))}
     else if(need<=V&&tg.final&&(wasLo?dist<8&&need<Vr*.97:dist<6&&need<Vr*.9)){gx=dvx;gy=dvy;S.loiter=true}else if(need>.01){ax=ax/need*V;ay=ay/need*V;S.cmdH=Math.atan2(ay,ax)}
+    // The climb is flown near best-climb speed: racing a headwind at full power would leave nothing for climbing, and the wing would never get above the jet stream.
+    if(S.phase==='ascent'&&!S.loiter&&V>Vr*1.25){V=Vr*1.25;once('climbspd','Climbing at best-climb speed: in the jet stream the wing drifts downwind rather than spending all its power fighting the wind. It flies back once it is in the calmer stratosphere.')}
+    // Turbulence penetration speed: a gust's load grows with airspeed (Δn ∝ V), so in rough air the autopilot never flies faster than the speed
+    // at which a 3.3σ gust would reach 80 % of the structural limit, even if that means drifting downwind (real aircraft have a placarded V_B for this).
+    if((S.phase==='ascent'||S.phase==='rtb')&&S.alt<16000&&!S.loiter){const u3=3.3*turbAt(S.alt,tH),Vpen=(o.nmax*.8-1)*2*o.WS/(KG*ae.rho*o.aw*Math.max(u3,.01));
+      if(V>Vpen&&V>Vr){V=Math.max(Vr,Vpen);once('vpen'+Math.floor(S.alt/5000),`Rough air at ${fmt(S.alt/1000,1)} km: the autopilot slows to its turbulence penetration speed (${fmt(V,1)} m/s), because a gust loads the wing in proportion to airspeed. It accepts drifting downwind rather than risking the spar.`)}}
     // Lateral autopilot, bank-to-turn: the heading only changes through bank, dψ/dt = g·tanφ/V. A long, flexible span means a shallow bank limit and a slow roll rate (pb/2V ≈ 0.035).
     const phM=bankLim(o),pR=Math.max(.012,2*V*.035/o.span),eH=wrapA(S.cmdH-S.hdg),phC=(S.alt<40&&S.phase==='ascent')||(S.meth&&S.meth.id==='winch'&&S.phase==='ascent'&&S.alt<650)||S.phase==='rollout'?0:S.loiter?phM*.85:clamp(Math.atan(V*eH/(G*(S.phase==='approach'?8:20))),-phM,phM);
     S.bank+=clamp(phC-S.bank,-pR*dt,pR*dt);let dps=G*Math.tan(S.bank)/Math.max(V,1)*dt;if(!S.loiter&&Math.sign(dps)===Math.sign(eH)&&Math.abs(dps)>Math.abs(eH))dps=eH;
@@ -1258,7 +1407,11 @@ function step(dt){const o=S.A,tH=S.t/3600,hr=hrL(tH),s=sun(M.lat,doyAt(tH),hr),d
   if(short>0){if(o.type==='wing')climb-=short*ETA_W/(o.mass*G);if(o.type==='airship'){gx=w.x;gy=w.y}once('flat'+Math.floor(tH/24),'Battery empty! Only sunlight is powering the vehicle now.','al')}
   if(!S.shed&&S.soc<.05*o.wh&&!day&&o.pl){S.shed=true;logMsg('Load shedding: payload switched off to keep the vehicle flying.','al')}
   if(S.shed&&(S.soc>.25*o.wh||(day&&Ps>D))){S.shed=false;logMsg('Payload back online.','gd')}
-  S.alt=Math.max(0,S.alt+climb*dt);S.x+=(gx*dt+lx)/1000;S.y+=(gy*dt+ly)/1000;Object.assign(S,{Ps,Pd:D-short,V,gs:Math.hypot(gx,gy),day,sun:s,plOn,climb,trk:Math.atan2(gy,gx),xt:dist});
+  S.alt=Math.max(0,S.alt+climb*dt);
+  // A wing that sinks to the ground anywhere but on the runway has made a forced landing: it cannot keep "flying" at 0 m until sunrise.
+  if(o.type==='wing'&&S.alt<=0&&['ascent','station','rtb','final'].includes(S.phase)){const dk=Math.hypot(S.x-M.air.x,S.y-M.air.y);
+    return end('lost',`Forced landing ${fmt(dk)} km from ${M.air.icao}: with ${S.soc<=1?'the battery flat':'too little power'} the wing could not hold its height and glided down${day?'':' in the dark'}. Launch early enough to reach the stratosphere before dusk, or carry more battery.`)}
+  S.x+=(gx*dt+lx)/1000;S.y+=(gy*dt+ly)/1000;Object.assign(S,{Ps,Pd:D-short,V,gs:Math.hypot(gx,gy),day,sun:s,plOn,climb,trk:Math.atan2(gy,gx),xt:dist});
   if(S.loiter&&o.type==='wing'){const vx=V*Math.cos(S.hdg)+gx,vy=V*Math.sin(S.hdg)+gy;S.gs=Math.hypot(vx,vy);S.trk=Math.atan2(vy,vx);const Rr=Math.sign(S.bank||1)*S.lR/1000;S.cx=S.x-Rr*Math.sin(S.hdg);S.cy=S.y+Rr*Math.cos(S.hdg)}// circling: report the instantaneous ground velocity, not the circle's drift
   S.maxAlt=Math.max(S.maxAlt,S.alt);
   S.link=!!o.gnc.sat||Math.hypot(S.x-M.air.x,S.y-M.air.y)<Math.min(350,3.57*Math.sqrt(Math.max(S.alt,100))*.9);
@@ -1267,28 +1420,80 @@ function step(dt){const o=S.A,tH=S.t/3600,hr=hrL(tH),s=sun(M.lat,doyAt(tH),hr),d
   if(S.alt>16000)once('lam','Above ~16 km the air is stratified and nearly laminar: gust loads all but disappear.','gd');
   if(!day&&S.phase==='station')once('night','Sunset. Until dawn every watt comes from the battery — the central design challenge of solar HAPS.');
   if(!tg.final&&dist<5)S.wpi++;
-  const act={};if(plOn)for(const[c,v]of Object.entries(o.caps)){if(c==='eo'&&!day)continue;act[c]=c==='ais'?Math.min(v.r,3.57*Math.sqrt(S.alt)):v.r*S.alt/20000}S.active=act;
+  const cld=wxAt(tH).cloud,act={};if(plOn)for(const[c,v]of Object.entries(o.caps)){if((c==='eo'||c==='gas')&&(!day||cld>=6))continue;if(c==='ir'&&cld>=7)continue;// cloud below blocks optical, emissions and (when overcast) thermal sensors; radar sees through
+act[c]=c==='ais'?Math.min(v.r,3.57*Math.sqrt(S.alt)):v.r*S.alt/20000}S.active=act;
   if(tH>=M.grace){if(M.obj.type==='persist'){const z=M.obj.zone;if(Math.hypot(S.x-z.x,S.y-z.y)<=z.r&&S.alt>=M.obj.alt)S.num+=dt}
     if(M.obj.type==='cover'){const r=act[M.obj.cap];for(const t of M.targets){const ok=r&&Math.hypot(S.x-t.x,S.y-t.y)<=r;S.covered[t.name]=!!ok;if(ok)S.num+=t.pop*dt}}}
-  if(M.obj.type==='detect')for(const e of S.ev){if(e.det)continue;const p=evPos(e,tH);if(!p)continue;const d=Math.hypot(S.x-p.x,S.y-p.y);
-    const hit=M.obj.what==='fire'?((act.ir&&d<=act.ir)||(act.eo&&d<=act.eo)):((act.ais&&!e.dark&&d<=act.ais)||(act.sar&&d<=act.sar)||(act.eo&&d<=act.eo));
-    if(hit){e.det=true;if(M.obj.what==='fire')once('fire1','First fire detected! Early detection while it is small makes suppression cheap and safe.','gd');else if(e.dark)once('dark1','Dark vessel imaged with no AIS signal — a prime suspect for illegal fishing.','gd')}}
+  if(plOn&&cld>=6&&(o.caps.eo||o.caps.gas))once('cloud'+Math.floor(tH/12),'Cloud below the platform: the daylight camera and emissions spectrometer cannot see the ground. Thermal IR copes with broken cloud; only radar (SAR) sees through overcast.');
+  if(M.tasks)taskStep(dt,act,day,tH);if(S.inc)incStep(dt,act,day,tH);
+  const fireM=M.obj.what==='fire'||M.obj.type==='multi';
+  if(M.obj.type==='detect'||M.obj.type==='multi')for(const e of S.ev){if(e.det)continue;const p=evPos(e,tH);if(!p)continue;const d=Math.hypot(S.x-p.x,S.y-p.y);
+    const hit=fireM?((act.ir&&d<=act.ir)||(act.eo&&d<=act.eo)):((act.ais&&!e.dark&&d<=act.ais)||(act.sar&&d<=act.sar)||(act.eo&&d<=act.eo));
+    if(hit){e.det=true;if(M.obj.type==='multi')taskEvent('Fire detected',`New fire ${fmt(Math.hypot(p.x-M.air.x,p.y-M.air.y))} km from base, reported to the fire crews while it is still small.`,p.x,p.y);else if(M.obj.what==='fire')once('fire1','First fire detected! Early detection while it is small makes suppression cheap and safe.','gd');else if(e.dark)once('dark1','Dark vessel imaged with no AIS signal — a prime suspect for illegal fishing.','gd')}}
   S.t+=dt;
   if(S.t>=S.nextTrail){S.nextTrail=S.t+(S.alt<16000?120:600);S.trail.push([S.x,S.y,S.alt,S.t]);if(S.trail.length>2990)S.trail.shift();S.hist.push([S.alt,S.soc/o.wh])}
-  if(S.phase==='rtb'&&o.type!=='wing'&&S.alt<=0){const dk=Math.hypot(S.x-M.air.x,S.y-M.air.y);S.landed=o.type==='balloon'?`Payload recovered by parachute ${fmt(dk)} km from ${M.air.icao}`:`Airship landed at ${M.air.icao}`;return end('landed')}
+  if(S.phase==='rtb'&&o.type!=='wing'&&S.alt<=0){const dk=Math.hypot(S.x-M.air.x,S.y-M.air.y);S.landed=o.type==='balloon'?`Payload recovered by parachute ${fmt(dk)} km from ${M.air.icao}`:dk<5?`Airship landed at ${M.air.icao}`:`Airship landed in the open ${fmt(dk)} km from ${M.air.icao}, blown off during the descent; the ground crew walked it to a mast`;return end('landed')}
   if(S.phase==='station'&&o.type==='wing'&&S.alt<10000)return end('lost','The wing ran out of energy and descended below safe altitude. It glided to a recovery site.');
   if(S.x<-60||S.x>MAPW+60||S.y<-60||S.y>MAPH+60)return end('lost','The platform drifted out of the operating area and was brought down for recovery.');
   if(S.t>=M.days*86400)return end('done')}
-function metric(){if(!S)return 0;const T=M.days*24-M.grace;
+// ---- multi-objective missions: survivors, fires and an emissions map ----
+function plume(x,y,tH){const w=wind(500,tH,x,y),ws=Math.hypot(w.x,w.y)||1,ux=w.x/ws,uy=w.y/ws;let c=0;// Gaussian plumes downwind of each stack, widening with distance
+  for(const f of M.factories){const dx=x-f.x,dy=y-f.y,al=dx*ux+dy*uy,cr=-dx*uy+dy*ux;if(al<-3)continue;const sg=1.6+.15*Math.max(0,al);c+=f.q*.35*Math.exp(-cr*cr/(2*sg*sg))/sg*Math.exp(-Math.max(0,al)/70)*Math.min(1,(al+3)/3)}return c}
+function taskEvent(t,p,x,y){evAdd('g','task',t,p,{x,y});ticker(t+'. '+p,'gd');sfx('note')}
+function taskStep(dt,act,day,tH){
+  if(S.sv)for(const v of S.sv){if(v.found)continue;const d=Math.hypot(S.x-v.x,S.y-v.y),ir=act.ir&&d<=act.ir,eo=act.eo&&d<=act.eo;if(!ir&&!eo)continue;
+    v.dw+=dt*(ir?2:1)*(S.podLock===v?3:1);if(v.dw>=1200){v.found=true;taskEvent(`Hikers found: ${v.name}, ${v.n} people`,`${ir?'Thermal IR picked out their body heat':'The daylight camera spotted them'} ${fmt(Math.hypot(v.x-M.air.x,v.y-M.air.y))} km from base. Coordinates sent to the rescue helicopter.`,v.x,v.y)}}
+  const Gs=S.gas;if(Gs&&act.gas){const I=M.industry;let nw=0;for(let j=0;j<Gs.ny;j++)for(let i=0;i<Gs.nx;i++){const k=j*Gs.nx+i;if(Gs.v[k]>=0)continue;const cx=I.x+(i+.5)*Gs.cw,cy=I.y+(j+.5)*Gs.cw;if(Math.hypot(S.x-cx,S.y-cy)<=act.gas){Gs.v[k]=plume(cx,cy,tH)*(.9+.2*S.rng());nw++}}
+    if(nw){Gs.dirty=true;once('gas1','Emissions spectrometer mapping: each pass over the valley fills in more of the CO₂ map (ground station). Plumes drift downwind of their stacks.');
+      M.factories.forEach((f,fi)=>{if(Gs.est[fi]!=null)return;const i=Math.floor((f.x-I.x)/Gs.cw),j=Math.floor((f.y-I.y)/Gs.cw);if(Gs.v[j*Gs.nx+i]<0)return;const e=f.q*(.8+.4*S.rng());Gs.est[fi]=e;
+        taskEvent(`Emitter mapped: ${f.name}`,`Plume traced back to its stack: about ${fmt(e,1)} kt CO₂ a day (±20 %: the estimate depends on the wind speed used).`,f.x,f.y)})}}
+  else if(Gs&&S.A.caps.gas&&!day&&Math.min(...[0,1].map(()=>Math.hypot(S.x-M.industry.x-M.industry.w/2,S.y-M.industry.y-M.industry.h/2)))<60)once('gasnight'+Math.floor(tH/24),'The emissions spectrometer measures sunlight absorbed by the gas: at night it cannot map anything. Use the dark hours for the search with thermal IR.')}
+// ---- incident response: calls for help arrive at set times after launch, each with a place, a priority and a deadline ----
+const PRIC={1:'#ff5f6d',2:'#ffc24b',3:'#6fe3ff'},INCS={comms:'mobile coverage (LTE/Wi-Fi)',search:'thermal IR or a camera',vessel:'radar, thermal IR or a camera',fire:'thermal IR or a camera',leak:'the emissions spectrometer (daylight)'};
+// where the thing really is (hidden until found) and where the operators are told to look
+function incTrue(c,tH){return c.k==='vessel'?{x:c.x+c.vx*(tH-c.ta),y:c.y+c.vy*(tH-c.ta)}:c.k==='search'?{x:c.hx,y:c.hy}:{x:c.x,y:c.y}}
+function incShown(c,tH){return c.st==='done'&&c.k!=='comms'?(c.fx!=null?{x:c.fx,y:c.fy}:incTrue(c,tH)):{x:c.x,y:c.y}}
+function incStep(dt,act,day,tH){const rel=(S.t-S.launchT)/3600;
+  for(const c of S.inc){if(c.st==='wait'&&rel>=c.t){c.st='open';c.ta=tH;c.tdl=tH+c.dl;const e=evAdd('g','inc',`P${c.pri} · ${c.n}`,c.d,{x:c.x,y:c.y,pri:c.pri,ii:c.i});sfx(c.pri===1?'warn':'caution');incAlert(c)}
+    if(c.st!=='open')continue;
+    if(tH>c.tdl){c.st='missed';evAdd('g','inc',`Missed: ${c.n}`,`The deadline passed with ${fmt(c.prog*100)} % done. Partial credit counts.`,{x:c.x,y:c.y,pri:c.pri});sfx('fail');continue}
+    const p=incTrue(c,tH),d=Math.hypot(S.x-p.x,S.y-p.y),see=k=>act[k]&&d<=act[k];
+    if(c.k==='comms'){if(see('comms')){c.cov+=dt/3600;c.prog=Math.min(1,c.cov/c.need)}}
+    else if(c.k==='search'){const ir=see('ir'),eo=see('eo');if(ir||eo){c.dw+=dt*(ir?2:1)*(S.podLock===c?3:1);c.prog=Math.min(1,c.dw/1200)}}
+    else if(c.k==='vessel'){const sr=see('sar'),ir=see('ir'),eo=see('eo');if(sr||ir||eo){c.dw+=dt*(sr?2:1);c.prog=Math.min(1,c.dw/600)}}
+    else if(c.k==='fire'){if(see('ir')||see('eo'))c.prog=1}
+    else if(c.k==='leak'){if(act.gas&&d<=act.gas+6){c.dw+=dt;c.prog=Math.min(1,c.dw/900)}}
+    if(c.prog>=1){c.st='done';c.tdone=tH;c.fx=p.x;c.fy=p.y;evAdd('g','inc',`Done: ${c.n}`,c.ok,{x:p.x,y:p.y,pri:c.pri});sfx('note');ticker(`Done: ${c.n}. ${c.ok}`,'gd')}}}
+// a new call: drop to real time (if slow-down is on) and offer to re-task straight away
+function incAlert(c){const el=$('#alertCard'),d=Math.hypot(S.x-c.x,S.y-c.y);let from=null;if(SLOW.w&&!SLOW.off.includes('inc')&&warpI>0){from=wlab(S.wpEff||WARPS[warpI]);setWarp(0)}
+  el.className='ov glass '+(c.pri===1?'w':'c');el.hidden=false;el.dataset.k='inc';
+  el.innerHTML=`<div class="acH"><b>NEW INCIDENT · PRIORITY ${c.pri} · ${esc(c.n)}</b><button class="sm" data-x aria-label="Close">✕</button></div>${from?`<div class="small wn" style="margin-top:2px">Time slowed from ${from} to real time.</div>`:''}
+    <p>${esc(c.d)}</p><p class="small">Needs <b>${INCS[c.k]}</b>${c.k==='comms'?` for ${c.need} h`:''} · deadline <b>${fmt(c.dl)} h</b> · <b>${fmt(d)} km</b> from the vehicle${S.A.caps[c.k==='comms'?'comms':c.k==='leak'?'gas':'ir']||(c.k!=='comms'&&c.k!=='leak'&&(S.A.caps.eo||S.A.caps.sar))?'':' · <span class="bd">this vehicle has no suitable sensor</span>'}</p>
+    <div class="acB"><button class="pri" data-rt>Re-task: go there now</button><button data-x>Later</button><button data-gcs>Ground station</button></div>`;
+  el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{el.hidden=true});el.querySelector('[data-rt]').onclick=()=>{el.hidden=true;retask(c)};el.querySelector('[data-gcs]').onclick=()=>{el.hidden=true;setScr('gcs')}}
+// re-tasking stages a one-waypoint plan and an orbit over the incident, then uploads it like any other command
+function retask(c){if(!live()||!c||c.st!=='open')return;if(!S.link){toast('No command link: the vehicle is out of radio range');return}const p=incShown(c,S.t/3600);
+  DR={pts:[{x:p.x,y:p.y}],loop:false};PEND.mode=S.A.type==='balloon'?'route':'orbit';PEND.orbR=c.k==='comms'?8:c.k==='search'?Math.max(3,Math.round(c.r||5)):5;syncCmd();syncPlanUI();drawMap();
+  $('#bUplink').click();toast(`Re-tasking to ${c.n}`)}
+function renderInc(){const tH=S.t/3600,L=S.inc.filter(c=>c.st==='open').sort((a,b)=>a.pri-b.pri||a.tdl-b.tdl),dn=S.inc.filter(c=>c.st==='done').length,ms=S.inc.filter(c=>c.st==='missed').length;
+  setH('#tasks',(L.length?L.map(c=>`<div class="task"><div class="th"><b style="color:${PRIC[c.pri]}">P${c.pri} · ${esc(c.n)}</b><span>${fmt(Math.max(0,c.tdl-tH),1)} h left</span></div><div class="gauge"><i style="width:${fmt(c.prog*100)}%;background:var(--good)"></i></div>
+    <div class="hint" title="${esc(c.d)}">${INCS[c.k]}${c.k==='comms'?` · ${fmt(c.cov,1)} / ${c.need} h`:''} · ${fmt(Math.hypot(S.x-c.x,S.y-c.y))} km away</div><div style="margin-top:3px"><button class="sm" data-rt="${c.i}" style="margin:0 4px 0 0">Re-task here</button><button class="sm" data-im="${c.i}" style="margin:0">Show</button></div></div>`).join('')
+    :'<div class="small mut">No open incidents. New calls arrive without warning: stay central and keep the batteries up.</div>')+`<div class="small" style="margin-top:6px"><span class="ok">${dn} handled</span> · <span class="bd">${ms} missed</span></div>`)}
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S||!S.inc)return;const c=S.inc[+(b.dataset.rt??b.dataset.im)];if(!c)return;if(b.dataset.rt!=null)retask(c);else{const p=incShown(c,S.t/3600);S.flash={x:p.x,y:p.y,t:performance.now()};drawMap()}});
+function taskFrac(){const r={sv:0,fire:0,gas:0};if(!S)return r;if(S.sv)r.sv=S.sv.filter(v=>v.found).length/S.sv.length;const tH=S.t/3600,sp=S.ev.filter(e=>!e.a&&e.t<=tH);r.fire=sp.length?sp.filter(e=>e.det).length/sp.length:0;
+  if(S.gas){const Gs=S.gas;let n=0;for(const v of Gs.v)if(v>=0)n++;r.gas=.5*n/Gs.v.length+.5*Object.keys(Gs.est).length/M.factories.length}return r}
+function metric(){if(!S)return 0;const T=M.days*24-M.grace;if(S.inc){const W=S.inc.reduce((a,c)=>a+c.w,0);return S.inc.reduce((a,c)=>a+c.w*c.prog,0)/W}if(M.obj.type==='multi'){const f=taskFrac();return M.tasks.reduce((a,t)=>a+t.w*f[t.k],0)}
   if(M.obj.type==='detect'){const tH=S.t/3600,sp=S.ev.filter(e=>e.t<=tH&&(!e.a||e.t+e.len/(3.6*e.v)>=0));return sp.length?sp.filter(e=>e.det).length/sp.length:0}
   if(M.obj.type==='cover')return S.num/(M.targets.reduce((s,t)=>s+t.pop,0)*T*3600);return S.num/(T*3600)}
-function end(kind,why){S.ended=true;$('#alertCard').hidden=true;running=false;document.body.classList.remove('flying');const m=metric(),st=M.stars.filter(x=>m>=x).length;if(st>(stars[M.id]||0)){stars[M.id]=st;save('stratos3_stars',stars)}
-  const hrs=(S.t-S.launchT)/3600,lost=kind==='lost',k=M.obj.type==='cover'?'of person-hours connected':M.obj.type==='persist'?'of mission time on station':'of targets detected';
+function end(kind,why){sfx(kind==='lost'?'lose':'win');S.ended=true;$('#alertCard').hidden=true;running=false;document.body.classList.remove('flying');const m=metric(),st=M.stars.filter(x=>m>=x).length;if(st>(stars[M.id]||0)){stars[M.id]=st;save('stratos3_stars',stars)}
+  const hrs=(S.t-S.launchT)/3600,lost=kind==='lost',k=M.obj.type==='incidents'?'of the incident value handled (priority-weighted)':M.obj.type==='multi'?'of the mission tasks done':M.obj.type==='cover'?'of person-hours connected':M.obj.type==='persist'?'of mission time on station':'of targets detected';
   $('#mbox').innerHTML=`<div class="stars" style="font-size:34px">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>${kind==='abort'?'Mission aborted':lost?'Vehicle lost':kind==='landed'?(st?'Landed · mission complete':'Landed · objective not met'):st?'Mission complete':'Objective not met'}</h2>${why?`<p class="bd">${why}</p>`:''}
    <p style="font-size:17px"><b>${fmt(m*100)} %</b> ${k} · ${fmt(M.stars[0]*100)} % needed for one star.</p>${kind==='landed'&&M.obj.type!=='detect'?`<p class="small mut">Scored over the whole ${M.days}-day mission window: time after landing counts as off station.</p>`:''}
    <div class="stat"><span>Launched</span><span>day ${dayN(S.launchT/3600)}, ${hhmm(hrL(S.launchT/3600))}</span></div>
    <div class="stat"><span>Launch method</span><span>${S.meth?S.meth.n:'—'}</span></div><div class="stat"><span>Measured before launch</span><span>${S.measd?[S.measd.mast?'wind mast':'',S.measd.sonde?'radiosonde':''].filter(Boolean).join(' + ')||'<span class="wn">nothing: forecast only</span>':'—'}</span></div>${S.landed?`<div class="stat"><span>Recovery</span><span class="ok">${S.landed}</span></div>`:''}<div class="stat"><span>Time aloft</span><span>${fmt(hrs,1)} h</span></div><div class="stat"><span>Peak altitude</span><span>${fmt(S.maxAlt/1000,1)} km</span></div>
    ${S.A.type==='wing'?`<div class="stat"><span>Peak gust load in the climb</span><span>${fmt(S.nPeak,2)} g of ${fmt(S.A.nmax,1)} g</span></div>`:''}
+   ${S.inc?S.inc.map(c=>`<div class="stat"><span>P${c.pri} · ${esc(c.n)}</span><span>${c.st==='done'?'<span class="ok">done</span>':c.st==='missed'?`<span class="bd">missed (${fmt(c.prog*100)} %)</span>`:c.st==='open'?`open (${fmt(c.prog*100)} %)`:'never reported'}</span></div>`).join(''):''}
+   ${M.tasks?(f=>M.tasks.map(t=>`<div class="stat"><span>${t.n} (weight ${fmt(t.w*100)} %)</span><span>${fmt(f[t.k]*100)} %</span></div>`).join(''))(taskFrac()):''}
    <div class="stat"><span>Solar energy harvested / used</span><span>${fmt(S.harv/1000,1)} / ${fmt(S.used/1000,1)} kWh</span></div>
    <h3 style="font-size:20px;margin:14px 0 6px">Sustainability check</h3><p class="small">No fuel burned in operation. The same ${fmt(hrs)} h of watch by crewed aircraft would emit roughly:</p>
    <div class="stat"><span>Light helicopter (~0.25 t CO₂/h)</span><span>${fmt(hrs*.25,1)} t CO₂</span></div><div class="stat"><span>Twin-turboprop patrol plane (~0.6 t CO₂/h)</span><span>${fmt(hrs*.6,1)} t CO₂</span></div>
@@ -1308,8 +1513,8 @@ const FL=mkView('flight',$('#flStage'),55);FL.minD=5;FL.maxD=150000;FL.minPitch=
   const sp=[];for(let k=0;k<900;k++){const u=hash(k,1,9)*2-1,t=hash(k,2,9)*Math.PI*2,r=Math.sqrt(1-u*u);sp.push(r*Math.cos(t)*8e5,Math.abs(u)*8e5,r*Math.sin(t)*8e5)}
   const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));FL.stars=new THREE.Points(stg,new THREE.PointsMaterial({color:'#fff',size:1.6,sizeAttenuation:false,fog:false,transparent:true}));s.add(FL.stars);
   FL.base=new THREE.Mesh(new THREE.PlaneGeometry(4e6,4e6),mat('#1a4f72',{roughness:1}));FL.base.rotation.x=-Math.PI/2;FL.world.add(FL.base);
-  FL.cloudG=new THREE.Group();FL.world.add(FL.cloudG);const cg=new THREE.SphereGeometry(1,10,7),cm=mat('#ffffff',{transparent:true,opacity:.85,roughness:1});
-  for(let k=0;k<140;k++){const c=new THREE.Mesh(cg,cm);c.scale.set(1500+hash(k,3,4)*3500,400+hash(k,4,4)*900,1500+hash(k,5,4)*3500);c.position.set((hash(k,1,4)*1.4-.2)*MAPW*1000,1500+hash(k,2,4)*7000,(hash(k,6,4)*1.4-.2)*MAPH*1000);FL.cloudG.add(c)}
+  const cg=new THREE.SphereGeometry(1,10,7),cm=mat('#ffffff',{transparent:true,opacity:.85,roughness:1});FL.cloudG=new THREE.InstancedMesh(cg,cm,140);FL.cloudG.frustumCulled=false;FL.world.add(FL.cloudG);
+  {const d=new THREE.Object3D();for(let k=0;k<140;k++){d.scale.set(1500+hash(k,3,4)*3500,400+hash(k,4,4)*900,1500+hash(k,5,4)*3500);d.position.set((hash(k,1,4)*1.4-.2)*MAPW*1000,1500+hash(k,2,4)*7000,(hash(k,6,4)*1.4-.2)*MAPH*1000);d.updateMatrix();FL.cloudG.setMatrixAt(k,d.matrix)}}// one draw call instead of 140
   FL.rings=new THREE.Group();FL.world.add(FL.rings);FL.wpG=new THREE.Group();FL.world.add(FL.wpG);
   FL.trailG=new THREE.BufferGeometry();FL.trailG.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3000*3),3));FL.trail=new THREE.Line(FL.trailG,new THREE.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:.7}));FL.trail.frustumCulled=false;FL.world.add(FL.trail);
   FL.evPts=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({size:7,sizeAttenuation:false,vertexColors:true,fog:false,depthTest:false}));FL.evPts.frustumCulled=false;FL.world.add(FL.evPts);
@@ -1328,7 +1533,8 @@ function flight3dReset(){if(FL.ground)FL.world.remove(FL.ground);
   FL.vsize=diagOf(b);FL.hc=(b[1][1]-b[0][1])/2+.15;FL.orb.yaw=0;setCam('chase');
   FL.rings.clear();FL.ringM={};for(const c of Object.keys(S.A.caps)){const r=new THREE.Mesh(new THREE.RingGeometry(.985,1,128),new THREE.MeshBasicMaterial({color:CAPC[c],transparent:true,opacity:.9,side:THREE.DoubleSide,fog:false,depthTest:false}));r.rotation.x=-Math.PI/2;r.renderOrder=3;
     const dk=new THREE.Mesh(new THREE.CircleGeometry(1,96),new THREE.MeshBasicMaterial({color:CAPC[c],transparent:true,opacity:.1,side:THREE.DoubleSide,fog:false,depthTest:false}));dk.rotation.x=-Math.PI/2;dk.renderOrder=2;FL.rings.add(r,dk);FL.ringM[c]=[r,dk]}
-  rebuildWP3d()}
+  if(FL.gasP){FL.world.remove(FL.gasP);FL.gasP=null}if(M.industry){const I=M.industry,cv=document.createElement('canvas');cv.width=S.gas.nx;cv.height=S.gas.ny;const t=new THREE.CanvasTexture(cv);FL.gasP=new THREE.Mesh(new THREE.PlaneGeometry(I.w*1000,I.h*1000),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12}));FL.gasP.rotation.x=-Math.PI/2;FL.gasP.position.set((I.x+I.w/2)*1000,30,(I.y+I.h/2)*1000);FL.gasP.renderOrder=1;FL.world.add(FL.gasP)}
+  FL.envK=null;syncPodBtn();rebuildWP3d()}
 // Wing flex: every vertex outboard of the root rises with the square of its span station, scaled by the load factor — long HAPS wings visibly bow upward in flight.
 function setupFlex(g,cx,half){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),v=new THREE.Vector3(),rig=new Set();
   FL.flexR=[];for(const pr of g.userData.props||[]){pr.traverse(o=>rig.add(o));v.setFromMatrixPosition(pr.matrixWorld).applyMatrix4(inv);FL.flexR.push({o:pr,y0:pr.position.y,s:(v.x-cx)/half})}
@@ -1356,6 +1562,8 @@ function updateFlight3d(dtR){if(!S)return;const tH=S.t/3600,s=S.sun||sun(M.lat,d
   let px=S.x,py=S.y;if(wing&&S.loiter&&wpE>3&&S.cx!=null){const Rr=Math.sign(S.bank||1)*S.lR/1000;px=S.cx+Rr*Math.sin(S.visH);py=S.cy-Rr*Math.cos(S.visH)}FL.world.position.set(-px*1000,-(S.alt+(FL.hc||0)),-py*1000);FL.cable.visible=S.phase==='tow'&&!!S.winch;if(FL.cable.visible){const q=FL.cable.geometry.attributes.position;q.setXYZ(0,0,-FL.hc*.3,0);q.setXYZ(1,(S.winch.x-px)*1000,-(S.alt+(FL.hc||0))+3,(S.winch.y-py)*1000);q.needsUpdate=true}if(FL.afMark)FL.afMark.visible=!(Math.hypot(S.x-M.air.x,S.y-M.air.y)<6&&S.alt<6000);
   const yaw=Math.atan2(Math.cos(S.visH),Math.sin(S.visH)),gam=o.type==='wing'&&S.V>1?Math.atan((S.climb||0)/S.V):0;
   FL.piv.rotation.set(0,yaw,0);FL.piv.rotateZ(FL.bk);
+  if(o.type==='balloon'){const cut=S.phase==='rtb',k=cut?1:envFillK(o,S.alt);if(FL.envK!==k+(cut?9:0)){FL.envK=k+(cut?9:0);setEnvFill(FL.piv,k);FL.piv.traverse(q=>{if(q.userData.env||q.userData.cap)q.visible=!cut})}}
+  FL.vh.visible=camMode!=='pod';FL.wpG.visible=camMode!=='pod';
   if(FL.flex&&FL.flex.length){const nn=S.phase==='carried'?.15:(S.nNow||1)*(S.nT||1)+(S.nNow>1.05&&running&&S.alt<16000?(Math.random()-.5)*.5*(S.nNow-1):0),tip=FL.flexK*FL.half*nn;
     if(FL.tip==null||Math.abs(tip-FL.tip)>.003){FL.tip=tip;for(const f of FL.flex){const a=f.pa.array,u=f.up;for(let i=0,n=f.s.length;i<n;i++){const k=f.s[i]*f.s[i]*tip;a[3*i]=f.orig[3*i]+u.x*k;a[3*i+1]=f.orig[3*i+1]+u.y*k;a[3*i+2]=f.orig[3*i+2]+u.z*k}f.pa.needsUpdate=true}for(const r of FL.flexR||[])r.o.position.y=r.y0+r.s*r.s*tip}}FL.piv.rotateX(S.phase==='carried'?1.35:-gam);
   if(S.nNow>1.05&&S.alt<16000&&running){FL.piv.rotateX((Math.random()-.5)*.05*(S.nNow-1));FL.piv.position.y=(Math.random()-.5)*.2*(S.nNow-1)}else FL.piv.position.y=0;
@@ -1365,20 +1573,61 @@ function updateFlight3d(dtR){if(!S)return;const tH=S.t/3600,s=S.sun||sun(M.lat,d
     const e=Math.min(1,dtR*.35);H.off=lerp(H.off,0,e);FL.orb.pitch=lerp(FL.orb.pitch,.2,e);FL.orb.dist=lerp(FL.orb.dist,FL.vsize*1.8,e);if(Math.abs(H.off)<.01&&Math.abs(FL.orb.dist-FL.vsize*1.8)<FL.vsize*.05)FL.hand=null;
     if(camMode==='chase')FL.orb.yaw=wrapA(yaw+Math.PI+FL.camOff+(FL.hand?H.off:0))}
   else if(camMode==='chase')FL.orb.yaw=wrapA(FL.orb.yaw+wrapA(yaw+Math.PI+FL.camOff-FL.orb.yaw)*Math.min(1,3*dtR));else if(camMode==='high'){FL.orb.pitch=lerp(FL.orb.pitch,1.45,.06);FL.orb.dist=lerp(FL.orb.dist,FL.highD,.05)}
-  FL.orb.tgt.set(0,0,0);applyOrbit(FL);{const nr=clamp(FL.orb.dist*.02,.05,150);if(Math.abs(FL.camera.near-nr)>nr*.25){FL.camera.near=nr;FL.camera.updateProjectionMatrix()}}
+  FL.px=px;FL.py=py;if(camMode==='pod')podCam(tH);
+  else{FL.orb.tgt.set(0,0,0);applyOrbit(FL);const nr=clamp(FL.orb.dist*.02,.05,150);if(Math.abs(FL.camera.near-nr)>nr*.25){FL.camera.near=nr;FL.camera.updateProjectionMatrix()}}
   for(const[c,[r,dk]]of Object.entries(FL.ringM||{})){const on=S.active[c],rr=(on||S.A.caps[c].r*Math.max(S.alt,1)/20000)*1000;r.visible=dk.visible=S.alt>1000&&!(c==='ais'&&rr>200000);r.scale.set(rr,rr,1);dk.scale.set(rr,rr,1);r.position.set(S.x*1000,60,S.y*1000);dk.position.copy(r.position);r.material.opacity=on?.9:.3;dk.material.opacity=on?.1:0}
   const tp=FL.trailG.attributes.position;S.trail.forEach((p,i)=>tp.setXYZ(i,p[0]*1000,p[2],p[1]*1000));tp.setXYZ(S.trail.length,S.x*1000,S.alt,S.y*1000);tp.needsUpdate=true;FL.trailG.setDrawRange(0,S.trail.length+1);
-  const pts=[],cl=[];for(const e of S.ev){const p=evPos(e,tH);if(!p)continue;pts.push(p.x*1000,80,p.y*1000);_c.set(e.a?(e.det?(e.dark?'#ff5f6d':'#49d3f2'):'#dfe6ff'):(e.det?'#ff7a59':'#ffb08a'));cl.push(_c.r,_c.g,_c.b)}
+  const pod=camMode==='pod',pm=FL.podMode,irV=pod&&pm==='ir';
+  const pts=[],cl=[];for(const e of S.ev){const p=evPos(e,tH);if(!p)continue;pts.push(p.x*1000,80,p.y*1000);_c.set(irV&&!e.a?'#ffffff':e.a?(e.det?(e.dark?'#ff5f6d':'#49d3f2'):'#dfe6ff'):(e.det?'#ff7a59':'#ffb08a'));cl.push(_c.r,_c.g,_c.b)}
+  // hikers: shown once found, or in the payload camera when its sensor can actually see them (body heat in IR, people in daylight EO)
+  for(const v of S.sv||[]){const d=Math.hypot(S.x-v.x,S.y-v.y),vis=v.found||(pod&&S.link&&(pm==='ir'||pm==='eo')&&S.active[pm]&&d<=S.active[pm]);if(!vis)continue;pts.push(v.x*1000,20,v.y*1000);_c.set(irV?'#ffffff':v.found?'#4fdc8f':'#ffe27a');cl.push(_c.r,_c.g,_c.b)}
+  for(const c of S.inc||[]){if(c.st==='wait')continue;const p=incShown(c,tH);pts.push(p.x*1000,40,p.y*1000);_c.set(c.st==='done'?'#4fdc8f':c.st==='missed'?'#7b849c':PRIC[c.pri]);cl.push(_c.r,_c.g,_c.b);
+    if(c.st==='open'&&pod&&S.link&&(c.k==='search'||c.k==='vessel'||c.k==='fire')&&(pm==='ir'||pm==='eo'||pm==='sar')&&S.active[pm]){const q=incTrue(c,tH);if(Math.hypot(S.x-q.x,S.y-q.y)<=S.active[pm]){pts.push(q.x*1000,15,q.y*1000);_c.set(irV?'#ffffff':'#ffe27a');cl.push(_c.r,_c.g,_c.b)}}}
+  (M.factories||[]).forEach((f,fi)=>{pts.push(f.x*1000,60,f.y*1000);_c.set(S.gas&&S.gas.est[fi]!=null?'#ff7a59':irV?'#bbbbbb':'#8d93a3');cl.push(_c.r,_c.g,_c.b)});
+  if(FL.gasP&&S.gas&&(S.gas.dirty3!==S.gas.v.reduce((a,v)=>a+(v>=0),0))){S.gas.dirty3=S.gas.v.reduce((a,v)=>a+(v>=0),0);const im=gasImg(S.gas),tx=FL.gasP.material.map;tx.image.getContext('2d').clearRect(0,0,im.width,im.height);tx.image.getContext('2d').drawImage(im,0,0);tx.needsUpdate=true}
   for(const t of M.targets||[]){pts.push(t.x*1000,80,t.y*1000);_c.set(S.covered[t.name]?'#4fdc8f':'#ffffff');cl.push(_c.r,_c.g,_c.b)}
   const eg=FL.evPts.geometry;let ea=eg.getAttribute('position');if(!ea||ea.array.length<pts.length){const nn=Math.max(256,pts.length*2);eg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(nn),3));eg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(nn),3));ea=eg.getAttribute('position')}
   ea.array.set(pts);eg.getAttribute('color').array.set(cl);ea.needsUpdate=eg.getAttribute('color').needsUpdate=true;eg.setDrawRange(0,pts.length/3);
-  const L=[];(M.targets||[]).forEach(t=>L.push([t.x,t.y,0,`${t.name} · ${fmt(t.pop)}`]));(M.pois||[]).forEach(p=>L.push([p.x,p.y,0,p.name]));route.forEach((w,i)=>L.push([w.x,w.y,24000,'WP '+(i+1)]));L.push([M.air.x,M.air.y,3000,M.air.icao]);
+  const L=[];(M.targets||[]).forEach(t=>L.push([t.x,t.y,0,`${t.name} · ${fmt(t.pop)}`]));(M.pois||[]).forEach(p=>L.push([p.x,p.y,0,p.name]));if(!pod)route.forEach((w,i)=>L.push([w.x,w.y,24000,'WP '+(i+1)]));L.push([M.air.x,M.air.y,pod?0:3000,M.air.icao]);
+  (S.sv||[]).forEach(v=>{if(v.found)L.push([v.x,v.y,0,v.name+' · found'])});for(const c of S.inc||[])if(c.st==='open'||c.st==='done'){const p=incShown(c,tH);L.push([p.x,p.y,0,(c.st==='done'?'✓ ':`P${c.pri} `)+c.n])}(M.factories||[]).forEach((f,fi)=>{if(S.gas&&S.gas.est[fi]!=null)L.push([f.x,f.y,0,f.name])});if(M.search&&!pod)L.push([M.search.x,M.search.y,0,'Search area']);
   const lb=$('#lbls');while(lb.children.length<L.length){const d=document.createElement('div');d.className='lbl';lb.append(d)}const r=cvs.getBoundingClientRect(),sr=FL.stage.getBoundingClientRect();
   [...lb.children].forEach((d,i)=>{if(i>=L.length){d.style.display='none';return}const[x,y,a,t]=L[i];_v.set((x-S.x)*1000,a-S.alt,(y-S.y)*1000).project(FL.camera);if(_v.z>1||Math.abs(_v.x)>1.05||Math.abs(_v.y)>1.05){d.style.display='none';return}
     d.style.display='block';d.textContent=t;d.style.left=(r.left-sr.left+(_v.x+1)/2*r.width)+'px';d.style.top=(r.top-sr.top+(1-_v.y)/2*r.height)+'px'})}
-FL.onDrag=dx=>{FL.hand=null;if(camMode==='chase')FL.camOff-=dx*.006;else if(camMode==='high')setCam('free')};
+// ================= payload camera: the video the turret downlinks, in the sensor's own look =================
+const PODM={eo:['EO','Daylight camera'],ir:['IR','Thermal infrared'],sar:['SAR','Synthetic aperture radar'],gas:['GAS','Emissions spectrometer']};
+FL.podFov=20;FL.podAim={dx:0,dy:.4};FL.podT=null;FL.podMode=null;
+function podModes(){return Object.keys(PODM).filter(k=>S&&S.A.caps[k])}
+function podOn(){const ms=podModes();if(!ms.includes(FL.podMode))FL.podMode=ms.includes('ir')?'ir':ms[0]||null;FL.camera.near=10;renderPodModes()}
+function podOff(){cvs.style.filter='';$('#podNoise').hidden=true;$('#podHud').hidden=true;FL.camera.fov=55;FL.camera.up.set(0,1,0);FL.camera.updateProjectionMatrix();FL.vh.visible=true;if(FL.cloudG)FL.cloudG.visible=true;if(FL.wpG)FL.wpG.visible=true;$('#vtag').textContent='Outside view';if(S)S.podLock=null}
+function renderPodModes(){const ms=podModes();$('#podModes').innerHTML=(ms.length?ms.map(k=>`<button data-pm="${k}" class="${k===FL.podMode?'on':''}" title="${PODM[k][1]}">${PODM[k][0]}</button>`).join(''):'<span class="small" style="padding:4px 8px">No imaging payload fitted</span>')+'<span class="sep"></span><button data-pt="nadir" title="Look straight down">Nadir</button><button data-pt="next" title="Track the next known target">Next target</button>';
+  $$('#podModes [data-pm]').forEach(b=>b.onclick=()=>{FL.podMode=b.dataset.pm;renderPodModes()});
+  $('#podModes [data-pt="nadir"]').onclick=()=>{FL.podT=null;FL.podAim={dx:0,dy:0}};$('#podModes [data-pt="next"]').onclick=()=>{const L=podKnown();if(!L.length){toast('No known targets yet: slew the camera by dragging');return}const i=(L.findIndex(t=>FL.podT&&t.o===FL.podT.o)+1)%L.length;FL.podT=L[i]}}
+// targets the operators already know about (found hikers, reported fires, mapped stacks, towns): tracking never reveals hidden survivors
+function podKnown(){const L=[],tH=S.t/3600;(S.sv||[]).forEach(v=>{if(v.found)L.push({o:v,n:v.name})});for(const e of S.ev){if(e.det&&evPos(e,tH))L.push({o:e,n:e.a?'Vessel':'Fire',ev:1})}(M.factories||[]).forEach((f,fi)=>{if(S.gas&&S.gas.est[fi]!=null)L.push({o:f,n:f.name})});(S.inc||[]).forEach(c=>{if(c.st==='open'||c.st==='done')L.push({o:incShown(c,tH),n:c.n})});(M.targets||[]).forEach(t=>L.push({o:t,n:t.name}));(M.pois||[]).forEach(t=>L.push({o:t,n:t.name}));return L}
+const _r=new THREE.Vector3(),_u=new THREE.Vector3();
+function podCam(tH){const cam=FL.camera,hc=FL.hc||0;let ax,ay;if(FL.podT){const p=FL.podT.ev?evPos(FL.podT.o,tH):FL.podT.o;if(p){ax=p.x;ay=p.y}else FL.podT=null}
+  if(ax==null){ax=S.x+FL.podAim.dx;ay=S.y+FL.podAim.dy}FL.podXY={x:ax,y:ay};
+  // gimbal limit: the turret cannot look above ~20° below the horizon
+  const gd=Math.hypot(ax-S.x,ay-S.y)*1000,lim=S.alt*Math.tan(70*Math.PI/180);if(gd>lim){const k=lim/gd;ax=S.x+(ax-S.x)*k;ay=S.y+(ay-S.y)*k;FL.podXY={x:ax,y:ay}}
+  cam.position.set(0,-hc-.6,0);cam.up.set(Math.cos(S.visH||S.hdg),0,Math.sin(S.visH||S.hdg));cam.lookAt((ax-FL.px)*1000+1e-3,-(S.alt+hc),(ay-FL.py)*1000);
+  if(cam.fov!==FL.podFov||cam.near!==10){cam.fov=FL.podFov;cam.near=10;cam.updateProjectionMatrix()}
+  const m=FL.podMode,on=!!m&&S.link&&S.plOn&&!!S.active[m],dark=m==='eo'&&!S.day;
+  cvs.style.filter=!on?'brightness(.08) grayscale(1)':m==='ir'?'grayscale(1) contrast(1.6) brightness(.85)':m==='sar'?'grayscale(1) contrast(2) brightness(.7) sepia(.15)':m==='gas'?'grayscale(.8) brightness(.95)':dark?'brightness(.12) grayscale(.7)':'contrast(1.08) saturate(.9)';
+  FL.cloudG.visible=m!=='sar';$('#podNoise').hidden=!(on&&m==='sar');$('#podNo').hidden=on;
+  if(on&&m==='sar'&&performance.now()-(FL._nz||0)>120){FL._nz=performance.now();const c=$('#podNoise').getContext('2d'),im=c.createImageData(320,200);for(let i=0;i<im.data.length;i+=4){const v=Math.random()<.5?0:255*Math.random();im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}c.putImageData(im,0,0)}
+  // a hiker near the centre of the picture, in a sensor that can see them, counts as the operator confirming: confirmation runs 3× faster
+  S.podLock=null;if(on&&(m==='ir'||(m==='eo'&&S.day))&&S.sv){const half=Math.hypot(ax-S.x,ay-S.y,S.alt/1000)*Math.tan(FL.podFov*Math.PI/360);for(const v of S.sv){if(!v.found&&Math.hypot(v.x-ax,v.y-ay)<half&&Math.hypot(S.x-v.x,S.y-v.y)<=S.active[m]){S.podLock=v;break}}}
+  if(!S.podLock&&on&&(m==='ir'||(m==='eo'&&S.day))&&S.inc){const half=Math.hypot(ax-S.x,ay-S.y,S.alt/1000)*Math.tan(FL.podFov*Math.PI/360);for(const c of S.inc)if(c.st==='open'&&c.k==='search'&&Math.hypot(c.hx-ax,c.hy-ay)<half&&Math.hypot(S.x-c.hx,S.y-c.hy)<=S.active[m]){S.podLock=c;break}}}
+function podInfo(){if(!S||!FL.podXY)return;const m=FL.podMode,a=FL.podXY,sl=Math.hypot(a.x-S.x,a.y-S.y,S.alt/1000),gsd=2*sl*1000*Math.tan(FL.podFov*Math.PI/360)/1280*(m==='sar'?1.5:m==='gas'?40:m==='ir'?2.5:1),
+  can=gsd<.5?'people, vehicles':gsd<2?'vehicles, small buildings':gsd<10?'buildings, fire fronts':gsd<60?'plumes, burn scars':'terrain only',on=!!m&&S.link&&S.plOn&&!!S.active[m];
+  const lk=S.podLock?`<br><span class="wn">${S.podLock.k?'Survivors in view':'Heat signature in view'} · confirming ${fmt(S.podLock.dw/60)} / 20 min</span>`:'';
+  setH('#podInfo',`<b>${m?PODM[m][1]:'No sensor'}</b> · ${on?'<span class="ok">LIVE</span>':'<span class="bd">no picture</span>'}<br>Slant range ${fmt(sl,1)} km · FOV ${fmt(FL.podFov,1)}°<br>Ground pixel ≈ ${gsd<1?fmt(gsd,2):fmt(gsd)} m · resolves ${can}${FL.podT?`<br>Tracking ${esc(FL.podT.n)}`:'<br>Drag to slew · wheel to zoom'}${lk}${!on&&m?`<br><span class="mut">${!S.link?'No downlink: out of radio range':!S.plOn?'Payload is off (standby below 15 km, or shed)':m==='eo'||m==='gas'?'Needs daylight and a clear view of the ground':'Sensor blocked'}</span>`:''}`)}
+FL.onDrag=(dx,dy)=>{FL.hand=null;if(camMode==='pod'){FL.podT=null;const k=Math.hypot(FL.podXY?FL.podXY.x-S.x:0,FL.podXY?FL.podXY.y-S.y:0,S.alt/1000)*2*Math.tan(FL.podFov*Math.PI/360)/Math.max(200,cvs.clientHeight);_r.setFromMatrixColumn(FL.camera.matrixWorld,0);_u.setFromMatrixColumn(FL.camera.matrixWorld,1);
+    FL.podAim.dx+=(-_r.x*dx+_u.x*dy)*k;FL.podAim.dy+=(-_r.z*dx+_u.z*dy)*k;FL.podAim.dx=clamp(FL.podAim.dx,-60,60);FL.podAim.dy=clamp(FL.podAim.dy,-60,60);return}
+  if(camMode==='chase')FL.camOff-=dx*.006;else if(camMode==='high')setCam('free')};
 const wrapA=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
-function setCam(m){camMode=m;if(m==='chase'){FL.orb.dist=FL.vsize*1.8;FL.orb.pitch=.2;FL.camOff=0}else if(m==='high'){FL.highD=60000}else FL.orb.dist=Math.max(Math.min(FL.orb.dist,FL.vsize*6),FL.vsize*2);$$('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===m))}
+function syncPodBtn(){const ok=!!S&&podModes().length>0;$$('[data-cam="pod"]').forEach(b=>{b.disabled=!ok;b.classList.toggle('na',!ok);b.setAttribute('aria-disabled',!ok);b.tabIndex=ok?0:-1})}
+function setCam(m){if(m==='pod'&&(!S||!podModes().length)){toast('No camera or imaging payload on this vehicle');return}const was=camMode;camMode=m;if(was==='pod'&&m!=='pod')podOff();if(m==='pod'){$('#podHud').hidden=false;$('#vtag').textContent='Payload video';podOn()}if(m==='chase'){FL.orb.dist=FL.vsize*1.8;FL.orb.pitch=.2;FL.camOff=0}else if(m==='high'){FL.highD=60000}else FL.orb.dist=Math.max(Math.min(FL.orb.dist,FL.vsize*6),FL.vsize*2);$$('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===m))}
 // Two separate worlds: the OUTSIDE VIEW is a simulation camera nobody has in real life; the GROUND STATION shows only what the radio link delivers.
 let scr='out';
 function setScr(m){scr=m;document.body.dataset.scr=m;$('#gcs').hidden=m!=='gcs';if(m==='gcs'&&S){gcsT=0;syncCmd();syncPlanUI();updateHUD();drawMap()}}
@@ -1386,10 +1635,10 @@ function setWarp(i){warpI=clamp(i,0,WARPS.length-1);updateHUD()}
 function togglePause(){if(!S||S.ended)return;running=!running;$('#bPause').textContent=running?'Pause':'Resume'}
 $$('[data-cam]').forEach(b=>b.onclick=()=>{setScr('out');setCam(b.dataset.cam)});$$('[data-scr]').forEach(b=>b.onclick=()=>setScr(b.dataset.scr));
 $('#miniBox').onclick=()=>setScr('gcs');$('#mcBtn').onclick=()=>{const c=casNow.find(c=>c.l!=='a');if(c)showAlert(c);else setScr('gcs')};
-$('#gMC').onclick=()=>{casAck=new Set(casNow.filter(c=>c.l!=='a').map(c=>c.k));renderMC()};
+$('#gMC').onclick=()=>{casAck=new Set(casNow.filter(c=>c.l!=='a').map(c=>c.k));sfx('mcack');renderMC()};
 $('#bPause').onclick=togglePause;$('#bMenu').onclick=()=>openMenu();$('#wUp').onclick=()=>setWarp(warpI+1);$('#wDn').onclick=()=>setWarp(warpI-1);
 addEventListener('keydown',e=>{if(view!=='flight'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('#modal').classList.contains('act'))return;const k=e.key.toLowerCase();
-  if(k==='1'||k==='2'||k==='3'){setScr('out');setCam(['chase','high','free'][+k-1])}else if(k==='g'||k==='m')setScr(scr==='gcs'?'out':'gcs');else if(k==='v')setScr('out');else if(k==='escape')openMenu();
+  if(k==='1'||k==='2'||k==='3'||k==='4'){setScr('out');setCam(['chase','high','free','pod'][+k-1])}else if(k==='g'||k==='m')setScr(scr==='gcs'?'out':'gcs');else if(k==='v')setScr('out');else if(k==='escape')openMenu();
   else if(k===' '){e.preventDefault();togglePause()}else if(k===']'||k==='.')setWarp(warpI+1);else if(k==='['||k===',')setWarp(warpI-1);
   else if((e.ctrlKey||e.metaKey)&&k==='z'&&scr==='gcs'){e.preventDefault();undoDraft()}});
 
@@ -1432,6 +1681,15 @@ function drawMap0(){if(!M||!terrainCv)return;const c=mc,L=live();if(L&&(!TM||TM.
   if(M.lanes){c.strokeStyle='rgba(255,255,255,.2)';c.setLineDash([2,6]);M.lanes.forEach(l=>{c.beginPath();c.moveTo(l[0][0]*PX,l[0][1]*PX);c.lineTo(l[1][0]*PX,l[1][1]*PX);c.stroke()});c.setLineDash([])}
   const label=(x,y,t,col)=>{c.font='600 13px Inter';const w=c.measureText(t).width;c.fillStyle='rgba(8,14,34,.75)';c.fillRect(x*PX+8,y*PX-10,w+8,20);c.fillStyle=col||'#fff';c.fillText(t,x*PX+12,y*PX+5)};
   (M.pois||[]).forEach(p=>{c.fillStyle='#ffc24b';c.fillRect(p.x*PX-5,p.y*PX-5,10,10);label(p.x,p.y,p.name)});
+  if(M.search){ring(M.search.x,M.search.y,M.search.r,'#6fe3ff',[6,6],'rgba(111,227,255,.05)');label(M.search.x-M.search.r*.7,M.search.y-M.search.r*.75,'Search area','#6fe3ff')}
+  if(M.industry){const I=M.industry;if(L&&S.gas){const Gs=S.gas;if(Gs.dirty||!Gs.img){Gs.dirty=false;Gs.img=gasImg(Gs)}c.save();c.imageSmoothingEnabled=true;c.globalAlpha=.85;c.drawImage(Gs.img,I.x*PX,I.y*PX,I.w*PX,I.h*PX);c.restore()}
+    c.setLineDash([5,4]);c.strokeStyle='#cfd8f5';c.lineWidth=1.5;c.strokeRect(I.x*PX,I.y*PX,I.w*PX,I.h*PX);c.setLineDash([]);label(I.x,I.y-6,'Industrial valley · CO₂ map','#cfd8f5');
+    M.factories.forEach((f,fi)=>{const e=L&&S.gas?S.gas.est[fi]:null;c.fillStyle=e!=null?'#ff7a59':'#59606e';c.fillRect(f.x*PX-5,f.y*PX-5,10,10);c.strokeStyle='#0a1024';c.strokeRect(f.x*PX-5,f.y*PX-5,10,10);if(e!=null)label(f.x,f.y,`${f.name} ≈ ${fmt(e,1)} kt/d`,'#ffb08a')})}
+  if(L&&S.inc)for(const ic of S.inc){if(ic.st==='wait')continue;const p=incShown(ic,tH),col=ic.st==='done'?'#4fdc8f':ic.st==='missed'?'#7b849c':PRIC[ic.pri];
+    if(ic.st==='open'){if(ic.k==='search')ring(ic.x,ic.y,ic.r,col,[5,4],'rgba(255,255,255,.04)');if(ic.k==='vessel')ring(ic.x,ic.y,2+Math.hypot(ic.vx,ic.vy)*(tH-ic.ta),col,[3,4])}
+    c.save();c.translate(p.x*PX,p.y*PX);c.rotate(Math.PI/4);c.fillStyle=col;c.fillRect(-6,-6,12,12);c.strokeStyle='#0a1024';c.lineWidth=2;c.strokeRect(-6,-6,12,12);c.restore();
+    label(p.x,p.y,ic.st==='open'?`P${ic.pri} ${ic.n} · ${fmt(Math.max(0,ic.tdl-tH),1)} h`:ic.st==='done'?`✓ ${ic.n}`:`✗ ${ic.n}`,col)}
+  if(L&&S.sv)S.sv.forEach(v=>{if(!v.found)return;c.strokeStyle='#4fdc8f';c.lineWidth=3;c.beginPath();c.moveTo(v.x*PX-7,v.y*PX);c.lineTo(v.x*PX+7,v.y*PX);c.moveTo(v.x*PX,v.y*PX-7);c.lineTo(v.x*PX,v.y*PX+7);c.stroke();label(v.x,v.y,`${v.name} · ${v.n} found`,'#4fdc8f')});
   (M.targets||[]).forEach(t=>{const on=L&&S.covered[t.name];c.beginPath();c.arc(t.x*PX,t.y*PX,4+Math.sqrt(t.pop)/14,0,Math.PI*2);c.fillStyle=on?'#4fdc8f':'#e9eefc';c.fill();label(t.x,t.y,t.name,on?'#4fdc8f':'#fff')});
   if(L)for(const e of S.ev){const p=evPos(e,tH);if(!p)continue;if(e.a){c.fillStyle=e.det?(e.dark?'#ff5f6d':'#49d3f2'):'rgba(255,255,255,.6)';c.beginPath();c.arc(p.x*PX,p.y*PX,4,0,Math.PI*2);c.fill()}else{c.beginPath();c.arc(p.x*PX,p.y*PX,3+(tH-e.t)/e.dur*7,0,Math.PI*2);c.fillStyle=e.det?'#ff7a59':'rgba(255,122,89,.5)';c.fill()}}
   c.fillStyle='#fff';c.fillRect(M.air.x*PX-10,M.air.y*PX-2,20,4);label(M.air.x,M.air.y+6,M.air.icao);
@@ -1456,7 +1714,13 @@ function drawMap0(){if(!M||!terrainCv)return;const c=mc,L=live();if(L&&(!TM||TM.
   if(T.loiter){c.beginPath();c.arc(T.x*PX,T.y*PX,9,0,Math.PI*2);c.strokeStyle=col;c.lineWidth=2;c.setLineDash([4,3]);c.stroke();c.setLineDash([])}
   if(spin){c.fillStyle=col;c.beginPath();c.arc(T.x*PX,T.y*PX,4,0,Math.PI*2);c.fill();c.font='600 11px Inter';c.fillStyle=col;c.fillText('circling',T.x*PX+12,T.y*PX-10)}
   else{const hd=S.link&&scr==='out'&&S.visH!=null?S.visH:T.hdg;c.save();c.translate(T.x*PX,T.y*PX);c.rotate(hd);c.fillStyle=col;c.strokeStyle='#0a1024';c.lineWidth=1.5;c.beginPath();c.moveTo(14,0);c.lineTo(-8,-8);c.lineTo(-3,0);c.lineTo(-8,8);c.closePath();c.fill();c.stroke();c.restore()}
-  if(!S.link)label(T.x,T.y+8,'LAST KNOWN '+hhmm(hrL(T.t/3600)),'#ff9aa3')}
+  if(!S.link)label(T.x,T.y+8,'LAST KNOWN '+hhmm(hrL(T.t/3600)),'#ff9aa3');
+  if(camMode==='pod'&&FL.podXY&&S.link){const a=FL.podXY;c.strokeStyle='#6fe3ff';c.lineWidth=1.5;c.beginPath();c.moveTo(T.x*PX,T.y*PX);c.lineTo(a.x*PX,a.y*PX);c.stroke();c.strokeRect(a.x*PX-6,a.y*PX-6,12,12);label(a.x,a.y,'camera','#6fe3ff')}
+  if(S.flash){const k=(performance.now()-S.flash.t)/1000;if(k<5){c.strokeStyle='#ffc24b';c.lineWidth=3;c.beginPath();c.arc(S.flash.x*PX,S.flash.y*PX,10+((k*30)%30),0,Math.PI*2);c.stroke()}else S.flash=null}}
+// the emissions map: one pixel per 5 km cell, coloured by the measured CO₂ enhancement; unscanned cells stay clear
+function gasImg(Gs){const cv=document.createElement('canvas');cv.width=Gs.nx;cv.height=Gs.ny;const c=cv.getContext('2d'),im=c.createImageData(Gs.nx,Gs.ny);
+  for(let k=0;k<Gs.v.length;k++){const v=Gs.v[k],i=k*4;if(v<0){im.data[i+3]=0;continue}const t=clamp(v/2.5,0,1);im.data[i]=lerp(60,255,Math.min(1,t*1.6));im.data[i+1]=lerp(170,60,t);im.data[i+2]=lerp(90,40,t);im.data[i+3]=lerp(90,230,t)}
+  c.putImageData(im,0,0);return cv}
 function attachPlanner(cv){let drag=-1;const box=()=>{const r=cv.getBoundingClientRect(),k=Math.min(r.width/cv.width,r.height/cv.height),w=cv.width*k,h=cv.height*k;return{left:r.left+(r.width-w)/2,top:r.top+(r.height-h)/2,width:w,height:h}},pos=e=>{const r=box();return{x:clamp((e.clientX-r.left)/r.width*MAPW,0,MAPW),y:clamp((e.clientY-r.top)/r.height*MAPH,0,MAPH)}};
   const near=p=>{const r=box(),th=Math.max(8,14*MAPW/(r.width||800));let k=-1,b=th;DR.pts.forEach((w,i)=>{const d=Math.hypot(w.x-p.x,w.y-p.y);if(d<b){b=d;k=i}});return k};
   const ok=()=>cv.id!=='afMap'||!live();
@@ -1489,13 +1753,13 @@ $('#bUplink').onclick=()=>{if(!live()||upBusy)return;if(!S.link){toast('No comma
   upBusy=true;syncCmd();const sat=!!S.A.gnc.sat,hop=sat?420:150,snap={pts:cpPts(DR.pts),loop:DR.loop},cmd={},n=snap.pts.length,seq=[];ks.forEach(k=>cmd[k]=PEND[k]);
   if(pl){seq.push(`→ MISSION_COUNT ${n}`);for(let i=0;i<n;i++)seq.push(`← request item ${i+1}/${n} · → WP ${i+1}: ${fmt(Math.abs(snap.pts[i].x-M.air.x))} km ${snap.pts[i].x>=M.air.x?'E':'W'}, ${fmt(Math.abs(snap.pts[i].y-M.air.y))} km ${snap.pts[i].y>=M.air.y?'S':'N'} of ${M.air.icao}`);seq.push('← MISSION_ACK: plan accepted, checksum OK')}
   if(ks.length)seq.push(`→ ${ks.length} command${ks.length>1?'s':''}`,'← COMMAND_ACK');
-  logMsg(`Uploading via ${sat?'satcom (≈1.8 s round trip)':'line-of-sight radio'}: ${pl?`mission plan, ${n} WP`:''}${pl&&ks.length?' + ':''}${ks.length?ks.length+' command'+(ks.length>1?'s':''):''}.`);
+  sfx('send');logMsg(`Uploading via ${sat?'satcom (≈1.8 s round trip)':'line-of-sight radio'}: ${pl?`mission plan, ${n} WP`:''}${pl&&ks.length?' + ':''}${ks.length?ks.length+' command'+(ks.length>1?'s':''):''}.`);
   let i=0;const stepU=()=>{if(!live()){upBusy=false;return}
-    if(!S.link){upBusy=false;$('#upStat').innerHTML='<span class="bd">Upload failed: link lost mid-transfer. The vehicle keeps its previous plan.</span>';logMsg('Upload failed: link lost mid-transfer. The vehicle keeps flying its previous plan.','al');syncCmd();return}
+    if(!S.link){upBusy=false;$('#upStat').innerHTML='<span class="bd">Upload failed: link lost mid-transfer. The vehicle keeps its previous plan.</span>';logMsg('Upload failed: link lost mid-transfer. The vehicle keeps flying its previous plan.','al');sfx('fail');syncCmd();return}
     if(i<seq.length){$('#upStat').textContent=`${sat?'Satcom':'LOS radio'} · ${seq[i++]}`;setTimeout(stepU,hop);return}
     upBusy=false;const was=AP.mode;if(pl){route=snap.pts;loop=snap.loop;planVer++;S.wpi=0;rebuildWP3d()}
     for(const k of ks)AP[k]=cmd[k];if(AP.mode==='hold'&&was!=='hold')AP.hold={x:S.x,y:S.y};
-    logMsg(`Flight computer ACK — ${pl?`plan v${planVer} active (${route.length} WP${loop?', loop':''})`:''}${pl&&ks.length?'; ':''}${ks.map(k=>CMDN[k]+' → '+fmtCmd(k,AP[k])).join(', ')}.`,'gd');
+    sfx('ack');logMsg(`Flight computer ACK — ${pl?`plan v${planVer} active (${route.length} WP${loop?', loop':''})`:''}${pl&&ks.length?'; ':''}${ks.map(k=>CMDN[k]+' → '+fmtCmd(k,AP[k])).join(', ')}.`,'gd');
     $('#upStat').textContent=`Last upload confirmed by the vehicle (${seq.length} messages).`;syncCmd();syncPlanUI();drawMap()};
   stepU()};
 
@@ -1517,7 +1781,8 @@ function casList(){const o=S.A,T=TM,L=[],add=(k,l,t,p)=>L.push({k,l,t,p});if(S.e
   const vmx=o.type==='wing'?vmaxA(aero(o,T.alt),o.pmax*AP.spd):o.type==='airship'&&o.pmax?Math.cbrt(2*o.pmax*AP.spd*ETA_A/(isa(T.alt).rho*o.cd*o.Ar)):0,ws=Math.hypot(T.wind.x,T.wind.y);
   if(vmx&&T.phase==='station'&&ws>vmx*.95)add('wind','c','WIND ABOVE MAX AIRSPEED',`Wind ${fmt(ws,1)} m/s against a top airspeed of ${fmt(vmx,1)} m/s: the vehicle is being blown backwards. On the winds-aloft chart find a layer where the blue wind line is left of the green line and move the altitude band there.`);
   if(o.type==='wing'&&S.phase==='ascent'&&S.alt<16000){const r=(S.nNow||1)/o.nmax;if(r>.8)add('gust','w','GUST LOAD NEAR STRUCTURAL LIMIT',`${fmt(S.nNow,2)} g of ${fmt(o.nmax,1)} g. Nothing to command now: the climb has to get through. Habit: launch in the calm air after dawn, or use the winch or balloon drop.`);else if(r>.6)add('gustc','c','HEAVY TURBULENCE',`Gust load ${fmt(S.nNow,2)} g of ${fmt(o.nmax,1)} g. It eases above ~16 km.`)}
-  if(o.type==='wing'&&T.Vs&&T.phase!=='carried'&&T.V<1.1*T.Vs*Math.sqrt(T.n))add('spd','c','LOW SPEED MARGIN','Airspeed within 10 % of the stall. The stall speed rises with altitude and with bank (by √n), so the autopilot keeps the bank shallow.');
+  // the climb and the approach are flown near the stall on purpose, so the low-speed caution only applies on station
+  if(o.type==='wing'&&T.Vs&&!['carried','ascent','tow','final','approach','rollout'].includes(T.phase)&&T.V<1.1*T.Vs*Math.sqrt(T.n))add('spd','c','LOW SPEED MARGIN','Airspeed within 10 % of the stall. The stall speed rises with altitude and with bank (by √n), so the autopilot keeps the bank shallow.');
   const z=M.obj.zone;if(z&&T.phase==='station'&&Math.hypot(T.x-z.x,T.y-z.y)>z.r&&S.t/3600>=M.grace)add('zone','c','OFF STATION','Outside the mission zone. Check that the onboard plan has a waypoint inside the zone and the mode is Fly route or Orbit WP.');
   if(Math.min(T.x,T.y,MAPW-T.x,MAPH-T.y)<25)add('geo','c','NEAR OPERATING-AREA BOUNDARY','Within 25 km of the edge of the approved airspace. Steer back inside, or the flight will be terminated for recovery.');
   if(T.shed)add('shed','c','PAYLOAD SHED','Battery low: the payload is switched off to keep the vehicle flying.');
@@ -1526,6 +1791,49 @@ function casList(){const o=S.A,T=TM,L=[],add=(k,l,t,p)=>L.push({k,l,t,p});if(S.e
   if(o.type==='wing'&&S.phase==='ascent'&&S.alt<12000)add('climb','a','CLIMB-OUT OVER THE AIRFIELD','The wing spirals up inside its reserved airspace and starts the mission plan above 12 km, clear of airliner levels.');
   if(!T.day)add('night','a','NIGHT · ON BATTERY','Every watt now comes from the battery. Watch the energy forecast.');
   return L.sort((a,b)=>'wca'.indexOf(a.l)-'wca'.indexOf(b.l))}
+
+// ================= sound: ground-station tones, synthesised with Web Audio (no files to load) =================
+// Only the control room makes sound: a stratospheric platform 20 km up is silent to its operators, who hear their consoles.
+const SND={on:localStorage.getItem('stratos_snd')!=='0',ctx:null,last:{}};
+function sndCtx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SND.ctx=new C();SND.bus=SND.ctx.createGain();SND.bus.gain.value=.35;SND.bus.connect(SND.ctx.destination)}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+addEventListener('pointerdown',()=>{if(SND.on)sndCtx()},{once:true});addEventListener('keydown',()=>{if(SND.on)sndCtx()},{once:true});
+function tone(f,t0,d,type='sine',g=.5,f2){const c=SND.ctx,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+  a.gain.setValueAtTime(0,t0);a.gain.linearRampToValueAtTime(g,t0+.008);a.gain.setValueAtTime(g,t0+Math.max(.01,d-.04));a.gain.exponentialRampToValueAtTime(.0005,t0+d);o.connect(a);a.connect(SND.bus);o.start(t0);o.stop(t0+d+.02)}
+const SFX={
+  warn:t=>{for(let i=0;i<3;i++){tone(960,t+i*.32,.13,'square',.22);tone(720,t+i*.32+.15,.13,'square',.22)}},// master warning: urgent, repeating
+  caution:t=>{tone(880,t,.22,'triangle',.5);tone(659,t+.24,.32,'triangle',.45)},// master caution: two-note chime
+  note:t=>{tone(660,t,.12,'sine',.4);tone(990,t+.11,.18,'sine',.4);tone(1320,t+.24,.28,'sine',.25)},// mission event found
+  send:t=>{for(let i=0;i<4;i++)tone(1250+i*180,t+i*.05,.04,'square',.08)},// uplink starting: modem chirps
+  ack:t=>{tone(1047,t,.09,'sine',.45);tone(1568,t+.1,.16,'sine',.45)},// vehicle acknowledged the upload
+  fail:t=>{tone(220,t,.42,'sawtooth',.25,140)},// upload failed / link lost
+  mcack:t=>{tone(1400,t,.03,'square',.12);tone(1000,t+.06,.05,'square',.12)},// operator acknowledged the caution lights
+  win:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.13,.3,'triangle',.4))},
+  lose:t=>{[392,330,262].forEach((f,i)=>tone(f,t+i*.2,.38,'triangle',.4))}};
+function sfx(k){if(!SND.on||!S)return;const now=performance.now(),gap=k==='warn'||k==='caution'?1500:250;if(now-(SND.last[k]||0)<gap)return;SND.last[k]=now;const c=sndCtx();if(!c||c.state!=='running')return;SFX[k](c.currentTime+.02)}
+function syncSnd(){const b=$('#bSnd');b.textContent=SND.on?'🔊 Sound':'🔇 Muted';b.classList.toggle('off',!SND.on);b.setAttribute('aria-pressed',SND.on)}
+$('#bSnd').onclick=()=>{SND.on=!SND.on;localStorage.setItem('stratos_snd',SND.on?'1':'0');syncSnd();if(SND.on){sndCtx();const c=SND.ctx;if(c)setTimeout(()=>SFX.ack(c.currentTime+.02),60)}};syncSnd();
+
+// ================= event board: every caution, warning and task event, kept with its time so it can be handled later =================
+let evFilter='all';
+function evAdd(l,k,t,p,extra){if(!S)return null;const e={id:(S.evN=(S.evN||0)+1),l,k,t,p,t0:S.t,t1:l==='g'?S.t:null,read:false,...(extra||{})};(S.evb||(S.evb=[])).unshift(e);if(S.evb.length>250)S.evb.pop();return e}
+function recordCas(L){if(!S)return;const ev=S.evb||(S.evb=[]),on=new Map(L.filter(c=>c.l==='w'||c.l==='c').map(c=>[c.k,c]));
+  for(const e of ev)if(e.l!=='g'&&e.t1==null&&!on.has(e.k))e.t1=S.t;
+  for(const[k,c]of on)if(!ev.some(e=>e.k===k&&e.t1==null)){evAdd(c.l,k,c.t,c.p);sfx(c.l==='w'?'warn':'caution')}}
+const fmtDur=s=>s<5400?fmt(Math.max(1,s/60))+' min':fmt(s/3600,1)+' h',stamp=t=>`D${dayN(t/3600)} ${hhmm(hrL(t/3600))}`;
+let feedAnchor=null,feedShown=[];
+function feedItems(){if(!S)return[];const ev=(S.evb||[]).map(e=>({...e,kind:'ev'})),lg=(S.logs||[]).map(e=>({...e,kind:'log'}));
+  const all=(evFilter==='log'?lg:evFilter==='ev'?ev:evFilter==='open'?ev.filter(e=>!e.read):ev.concat(lg));return all.sort((a,b)=>b.id-a.id)}
+function feedRow(e){if(e.kind==='log')return`<div class="lg ${e.cls}"><span class="tm">${stamp(e.t0)}</span><span>${esc(e.txt)}</span></div>`;
+  return`<div class="ev ${e.l}${e.pri?' p'+e.pri:''}${e.read?'':' new'}"><span class="tm">${stamp(e.t0)}</span><b>${esc(e.t)}</b>
+    <span class="st">${e.pri?`P${e.pri} incident`:e.l==='g'?'mission event':e.t1==null?`<span class="bd">still active · ${fmtDur(S.t-e.t0)}</span>`:`cleared after ${fmtDur(e.t1-e.t0)}`}</span>${e.l==='g'?`<span class="evp">${esc(e.p||'')}</span>`:''}
+    <span class="evb2">${e.ii!=null&&S.inc&&S.inc[e.ii].st==='open'?`<button class="sm" data-evt="${e.ii}">Re-task here</button>`:''}${ALG[e.k]?`<button class="sm" data-evh="${e.id}">How to respond</button>`:''}${e.x!=null?`<button class="sm" data-evm="${e.id}">Show on map</button>`:''}${e.read?'':`<button class="sm" data-evr="${e.id}">Mark read</button>`}</span></div>`}
+function renderEvb(){if(!S)return;const un=(S.evb||[]).filter(e=>!e.read).length;setH('#evbN',un?`· <span class="wn">${un} unread</span>`:'· all read');setH('#gEv',`Events &amp; log${un?` <b class="wn">⚑ ${un}</b>`:''}`);
+  const L=feedItems().slice(0,160);setH('#evb',L.length?L.map(feedRow).join(''):'<div class="small mut">Nothing yet. Cautions, warnings, incidents and mission events land here with their time, along with the flight log, so you can deal with them when you are ready.</div>')}
+$('#evb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S)return;if(b.dataset.evt){retask(S.inc[+b.dataset.evt]);return}const id=+(b.dataset.evh||b.dataset.evm||b.dataset.evr),ev=(S.evb||[]).find(x=>x.id===id);if(!ev)return;ev.read=true;
+  if(b.dataset.evh)showAlert({k:ev.k,l:ev.l,t:ev.t,p:ev.p});if(b.dataset.evm){S.flash={x:ev.x,y:ev.y,t:performance.now()};setScr('gcs');drawMap()}renderEvb()});
+$('#feedMin').onclick=()=>{const m=!$('#feedOv').classList.contains('min');$('#feedOv').classList.toggle('min',m);document.body.classList.toggle('feedMin',m);$('#feedMin').textContent=m?'+':'–';$('#feedMin').title=m?'Show the panel':'Hide the panel'};
+$$('[data-evf]').forEach(b=>b.onclick=()=>{evFilter=b.dataset.evf;$('#evb').scrollTop=0;$$('[data-evf]').forEach(x=>x.classList.toggle('on',x===b));if(S)renderEvb()});
+$('#evAck').onclick=()=>{if(!S)return;(S.evb||[]).forEach(e=>e.read=true);renderEvb()};
 
 // ================= alert guide and auto slow-down =================
 // each alert: name, severity, steps [text, control to point at], why it happens
@@ -1552,7 +1860,7 @@ function syncSlow(){const s=['w','c','a'].filter(l=>SLOW[l]).map(l=>({w:'warning
 // called while time runs: a newly started alert drops time warp to real time
 function checkSlow(){if(!S||S.ended)return false;downlink();const now=S.t;
   if(TM&&(S._pjS==null||Math.abs(now-S._pjS)>1800)){S._pjS=now;const p=projEnergy();S.socDawn=p.dawn?p.dawn.soc:null;S._proj=p}
-  const L=casList(),act=S.slowAct||new Set(),cd=S.slowCd||(S.slowCd={});let hit=null;
+  const L=casList(),act=S.slowAct||new Set(),cd=S.slowCd||(S.slowCd={});let hit=null;recordCas(L);
   for(const c of L){if(act.has(c.k)||!slowOn(c.k,c.l)||now<(cd[c.k]||0))continue;if(c.k==='spd'&&(S.phase==='ascent'||S.phase==='tow'||S.alt<3000))continue;// the climb is flown near the stall on purpose
     if(!hit||'wca'.indexOf(c.l)<'wca'.indexOf(hit.l))hit=c}
   S.slowAct=new Set(L.map(c=>c.k));
@@ -1574,7 +1882,7 @@ function showAlert(c,from){const g=ALG[c.k]||{n:c.t,do:[]},el=$('#alertCard');el
   const ig=el.querySelector('[data-ig]');if(ig)ig.onclick=()=>{if(!SLOW.off.includes(c.k))SLOW.off.push(c.k);save('stratos3_slow',SLOW);syncSlow();el.hidden=true;toast('Change this any time with ⚑ next to the time controls')}}
 function openSlow(){const sev=[['w','Warnings','red: the vehicle or the mission is at risk now'],['c','Cautions','amber: needs attention soon'],['a','Advisories','blue: information, usually no action']];
   $('#mbox').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">Auto slow-down</h2><button id="bCl">Done</button></div>
-    <p class="small mut" style="max-width:62ch">While time is sped up, a ticked alert that starts drops the game to real time and shows what it means and how to respond. Untick the ones you already know how to handle. The alerts still appear under Cautions &amp; warnings either way.</p>
+    <p class="small mut" style="max-width:62ch">While time is sped up, a ticked alert that starts drops the game to real time and shows what it means and how to respond. Untick the ones you already know how to handle. The alerts still appear under Cautions &amp; warnings either way, and every one is recorded with its time under <b>Events &amp; log</b> in the ground station, so with slow-down off you can respond in your own time.</p>
     ${sev.map(([l,h,d])=>`<div class="slowSev"><label><input type="checkbox" data-sl="${l}" ${SLOW[l]?'checked':''}> <b class="sev${l.toUpperCase()}">${h}</b> <span class="small mut">${d}</span></label>
       <div class="slowList">${Object.entries(ALG).filter(([k,g])=>g.s===l).map(([k,g])=>`<label class="small"${SLOW[l]?'':' style="opacity:.45"'}><input type="checkbox" data-sk="${k}" ${SLOW.off.includes(k)?'':'checked'} ${SLOW[l]?'':'disabled'}> ${g.n}</label>`).join('')}</div></div>`).join('')}
     <div style="display:flex;gap:6px;margin-top:10px"><button id="bSlowDef">Reset to defaults</button><span class="small mut" style="align-self:center">Default: warnings and cautions, not advisories.</span></div>`;
@@ -1590,6 +1898,7 @@ $('#alertGuide').innerHTML=`<h3 style="font-size:21px;margin-bottom:6px">Respond
 syncSlow();
 function renderMC(){casAck=new Set([...casAck].filter(k=>casNow.some(c=>c.k===k)));const act=casNow.filter(c=>c.l!=='a'&&!casAck.has(c.k)),red=act.some(c=>c.l==='w'),b=$('#mcBtn');
   for(const e of[$('#gMC'),b]){e.classList.toggle('on',act.length>0);e.classList.toggle('red',red)}
+  if(red&&S&&!S.ended&&performance.now()-(SND.last.warn||0)>8000)sfx('warn');
   b.hidden=!casNow.some(c=>c.l!=='a');const top=casNow.find(c=>c.l!=='a');b.textContent=top?`${top.l==='w'?'WARNING':'CAUTION'} · ${top.t}`:''}
 
 const _hc=new Map();function setH(q,h){if(_hc.get(q)===h)return;_hc.set(q,h);const e=$(q);if(e)e.innerHTML=h}
@@ -1599,12 +1908,13 @@ function updateHUD(){if(!S||!M)return;const o=S.A,tH=S.t/3600,soc=S.soc/o.wh;
     +t('Ground spd',fmt(S.gs,1),'m/s')+t('Wind',fmt(Math.hypot(S.wind.x,S.wind.y),1),'m/s')+t('Battery',fmt(soc*100),'%',`<span class="bar"><i style="width:${soc*100}%;background:${soc>.3?'var(--good)':soc>.1?'var(--warn)':'var(--bad)'}"></i></span>`)
     +t('Solar in',fmt(S.Ps/1000,2),'kW')+t('Power draw',fmt(S.Pd/1000,2),'kW')+(wing?t('Bank',fmt(Math.abs(S.bank)*180/Math.PI,1),'°',S.loiter?'circling':''):t('Payload',S.plOn?'On':S.alt<15000?'Standby':'Off','')));
   setH('#gustBox',S.phase==='carried'?'<div class="small mut">Carried by the balloon — release at 21 km</div>':o.type==='wing'&&S.alt<16000&&!S.ended&&S.phase==='ascent'?`<div class="small">Gust load <b>${fmt(S.nNow,2)} g</b> · peak ${fmt(S.nPeak,2)} · limit ${fmt(o.nmax,1)} g</div><div class="gauge"><i style="width:${clamp(S.nNow/o.nmax*100,0,100)}%;background:${S.nNow/o.nmax>.75?'var(--bad)':S.nNow/o.nmax>.5?'var(--warn)':'var(--good)'}"></i></div>`:'');
-  const m=metric(),desc=M.obj.type==='cover'?'People connected':M.obj.type==='persist'?`On station above ${M.obj.alt/1000} km`:M.obj.what==='fire'?'Fires detected':'Vessels identified';
+  const m=metric(),desc=S.inc?`Incidents · ${S.inc.filter(c=>c.st==='done').length} handled · ${S.inc.filter(c=>c.st==='open').length} open · value`:M.obj.type==='multi'?(f=>`Tasks · hikers ${fmt(f.sv*100)} % · fires ${fmt(f.fire*100)} % · emissions ${fmt(f.gas*100)} % · overall`)(taskFrac()):M.obj.type==='cover'?'People connected':M.obj.type==='persist'?`On station above ${M.obj.alt/1000} km`:M.obj.what==='fire'?'Fires detected':'Vessels identified';
   setH('#fObj',`${desc}: <b>${fmt(m*100)} %</b> <span class="mut">· ★ at ${M.stars.map(x=>fmt(x*100)).join(' / ')} %</span>`);$('#fObjBar').style.width=clamp(m*100,0,100)+'%';
   $('#fClock').textContent=`${S.day?'☀':'☾'} Day ${dayN(tH)} ${hhmm(hrL(tH))} · ${fmt(Math.max(0,M.days*24-tH))} h left`;
   const lim=running&&S.wpEff<WARPS[warpI];setH('#warpV',wlab(WARPS[warpI])+(lim?`<div class="small wn" style="font:500 10.5px Inter">limited to ${wlab(S.wpEff)} in turbulent air</div>`:''));
   downlink();const nowE=performance.now();if(!S._eT||nowE-S._eT>1000){S._eT=nowE;const p=projEnergy();S.socDawn=p.dawn?p.dawn.soc:null;S._proj=p}
-  casNow=casList();renderMC();if(scr==='gcs')updateGCS()}
+  casNow=casList();recordCas(casNow);renderMC();{const un=(S.evb||[]).filter(e=>!e.read).length;setH('#evHud',un&&document.body.classList.contains('feedMin')?`<span class="wn">⚑ ${un} unread event${un>1?'s':''}</span> <span class="mut">in Events &amp; log</span>`:'')}renderEvb();
+  if(camMode==='pod')podInfo();if(scr==='gcs')updateGCS()}
 const degC=r=>String(Math.round(((90+r*180/Math.PI)%360+360)%360)).padStart(3,'0')+'°';
 function updateGCS(){const o=S.A,T=TM,tH=S.t/3600,wing=o.type==='wing';
   setH('#gLink',S.link?`<span class="ok">● ${o.gnc.sat?'SATCOM':'LOS RADIO'}</span> · telemetry ${o.gnc.sat?'0.9':'0.3'} s old · ${hhmm(hrL(tH))} local`:`<span class="bd">● NO LINK</span> · last contact ${hhmm(hrL(T.t/3600))} (${fmt((S.t-T.t)/60)} min ago)`);
@@ -1616,6 +1926,8 @@ function updateGCS(){const o=S.A,T=TM,tH=S.t/3600,wing=o.type==='wing';
   setH('#lamps',L('Computer',o.gnc.fc?'':'off')+L('IMU',o.gnc.imu?'':'off')+L('GNSS',o.gnc.gnss?'':'off')+L('Air data',o.gnc.adp?'':'na')+L(o.gnc.sat?'Satcom':'LOS radio',S.link?'':'off'));
   const ph={ascent:wing&&T.alt<12000?'Climb-out over field':'Climb',station:'On station',carried:'Carried by balloon',tow:'Winch tow',rtb:o.type==='balloon'?'Descent under parachute':'Returning · descending',final:'Joining final approach',approach:'Final approach · RWY '+(S.rwyN||''),rollout:'Landing roll'}[T.phase];
   setH('#gncRead',!S.link?'<span class="bd">No telemetry.</span> The computer is flying the last plan it accepted.':`Phase <b>${ph}</b> · mode <b>${MODEN[AP.mode]}</b><br>Target ${AP.mode==='hold'?'hold point':'WP '+(route.length?Math.min(T.wpi,route.length-1)+1:'— (airfield)')} · ${fmt(T.xt,1)} km<br>Heading ${degC(T.hdg)} · track ${degC(T.trk)}${wing?`<br>Bank ${fmt(Math.abs(T.bank)*180/Math.PI,1)}° of ${fmt(bankLim(o)*180/Math.PI)}° limit${T.loiter&&S.lR?` · turn radius ${fmt(S.lR)} m`:''}`:''}<br>Altitude band ${fmt(AP.floor/1000,1)}–${fmt(AP.ceil/1000,1)} km`);
+  {const tb=$('#taskBox');tb.hidden=!M.tasks&&!M.incidents;if(M.incidents)renderInc();if(M.tasks){const f=taskFrac(),sv=S.sv||[],sp=S.ev.filter(e=>!e.a&&e.t<=tH),G2=S.gas,sub={sv:`${sv.filter(v=>v.found).length} / ${sv.length} groups`,fire:`${sp.filter(e=>e.det).length} / ${sp.length} fires`,gas:G2?`${fmt(G2.v.filter(v=>v>=0).length/G2.v.length*100)} % mapped · ${Object.keys(G2.est).length}/${M.factories.length} stacks`:''};
+    setH('#tasks',M.tasks.map(t=>`<div class="task${f[t.k]>=.999?' done':f[t.k]>0?' go':''}" title="${esc(t.hint)}"><div class="th"><b>${t.n}</b><span>${sub[t.k]}</span></div><div class="gauge"><i style="width:${fmt(f[t.k]*100)}%;background:var(--good)"></i></div><div class="hint">${t.hint}</div></div>`).join(''))}}
   setH('#cas',casNow.length?casNow.map(c=>`<div class="cas ${c.l}"><b>${c.t}</b><p>${c.p}</p>${ALG[c.k]&&c.l!=='a'?`<button class="sm" data-how="${c.k}">How to respond</button>`:''}</div>`).join(''):'<div class="small mut">No cautions. All systems normal.</div>');
   drawPFD();const now=performance.now();if(now-gcsT>700){gcsT=now;drawWinds();drawEnergy()}}
 function fitCanvas(cv,vw,vh){const d=Math.min(2,devicePixelRatio||1),w=Math.max(40,cv.clientWidth),h=Math.max(40,cv.clientHeight),pw=Math.round(w*d),ph=Math.round(h*d);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,pw,ph);
@@ -1671,7 +1983,12 @@ function tick(){const now=performance.now(),dtR=Math.min(.25,(now-last)/1000);la
   if(running&&S&&!S.ended){let wp=WARPS[warpI];if(S.A.type==='wing'&&(S.phase==='ascent'||S.phase==='rtb')&&S.alt<16000)wp=Math.min(wp,1800);if(S.phase==='final')wp=Math.min(wp,60);if(S.phase==='tow')wp=Math.min(wp,60);if(S.phase==='approach')wp=Math.min(wp,10);if(S.phase==='rollout')wp=1;S.wpEff=wp;acc+=dtR*wp;const ds=clamp(wp*.04,.02,60);let n=0;
     while(acc>=ds&&n<1500&&!S.ended){step(ds);acc-=ds;n++;if(wp>1&&n%20===0&&checkSlow()){acc=0;break}}if(n>=1500)acc=0;if(!S.ended&&checkSlow())acc=0}else acc=0;return dtR}
 setInterval(()=>{tick();if(AF.anim&&view==='airfield')launchFrame()},40);
+let frEMA=16,frLast=0,frChk=0,frView='';
 function frame(now){const dtR=tick();
+  // adaptive resolution: if frames stay slow (integrated GPUs, 4K screens), step the pixel ratio down towards 1; never back up, so it cannot oscillate
+  const fdt=now-(frLast||now);frLast=now;if(fdt>0&&fdt<100&&document.visibilityState==='visible'&&VW[view])frEMA=lerp(frEMA,fdt,.05);
+  if(now-frChk>2000){frChk=now;if(frEMA>30&&Rn.getPixelRatio()>1){Rn.setPixelRatio(Math.max(1,Rn.getPixelRatio()-.25));resize();frEMA=16}}
+  if(view!==frView){frView=view;shadowDirty()}if(view==='airfield'&&AF.anim)shadowDirty();
   try{if(view==='hangar'){applyOrbit(HG);Rn.render(HG.scene,HG.camera)}
   else if(view==='airfield'){if(AF.anim)launchFrame(true);if(SONDE.anim)sondeFrame();applyOrbit(AF);Rn.render(AF.scene,AF.camera);if(AF.anim&&AF.anim.ready)finishLaunch(true)}
   else if(view==='flight'&&S){if(scr==='out'){updateFlight3d(dtR);Rn.render(FL.scene,FL.camera)}if(now-lastUi>150){lastUi=now;updateHUD();drawMap()}}}catch(err){console.error(err)}
@@ -1689,7 +2006,7 @@ const TSTEPS=[
  {v:'hangar',t:'No tail: a thin wing like this would pitch up and stall. In “Structure”, pick Large tail surfaces and click the green node at the end of the tail boom.',hl:pcHl('struct','[data-t="tailL"]'),ok:()=>V.parts.some(p=>DEF[p.t].tail)},
  {v:'hangar',t:'Press CoM / CoL. The gold dot (centre of mass) must sit ahead of the violet dot (neutral point): that gap is the static margin that keeps the nose pointing forward.',hl:'#bMark',ok:()=>showMarks},
  {v:'hangar',t:'You buy the launch equipment here too. Open “Launch kit”: each method has a price and its own wind limits. The runway dolly suits a calm dawn.',hl:'[data-pc="launch"]',ok:()=>palCat==='launch'},
- {v:'hangar',t:'Read the key-metric tiles: all green. The Structure tile says this featherweight wing only takes about 3 g, so gusts near the ground are its biggest danger. Press “Truck to the airfield”.',hl:'#toAir',ok:()=>view==='airfield'},
+ {v:'hangar',t:'Read the key-metric tiles: Status now says Flight-ready. The amber night-battery tile is a warning, not a blocker: the margin is thin, so plan to climb high before dusk. The Structure tile says this featherweight wing only takes about 3 g, so gusts near the ground are its biggest danger. Press “Truck to the airfield”.',hl:'#toAir',ok:()=>view==='airfield'},
  {v:'airfield',t:'Plan first. The strip on the forecast is GO (green) or NO-GO (red) for your vehicle and launch kit. Afternoon thunderstorms make gusts that can fold the wing. Click a green hour just after dawn.',hl:'#fcCv',ok:()=>A&&vehicleGo(launchH).go&&launchH>0},
  {v:'airfield',t:'A forecast is only a forecast. Watch the wind mast for a while: launch limits are judged on the gusts, not the average. The red dashed line is your launch kit’s gust limit.',hl:'#mastCv',next:1},
  {v:'airfield',t:'Now measure the air aloft as launch teams do: release a weather balloon. The radiosonde under it radios back wind, temperature and turbulence as it climbs.',hl:'#bSonde',ok:()=>MEAS.sonde===launchH},
@@ -1713,7 +2030,7 @@ function renderCoach(){const c=$('#coach');if(!TUT||!M||!M.tut){c.hidden=true;re
 setInterval(()=>{if(!TUT)return;const st=TSTEPS[TUT.i];const ORD={hangar:0,airfield:1,flight:2};if(st&&ORD[view]>ORD[st.v]){const j=TSTEPS.findIndex(x=>ORD[x.v]>=ORD[view]);if(j>TUT.i){TUT.i=j;renderCoach();return}}if(st&&st.ok&&st.ok()){TUT.i++;if(TUT.i>=TSTEPS.length)return endTut();renderCoach()}else if(TUT._v!==view||TUT._i!==TUT.i){renderCoach()}else if(st&&st.hl&&view===st.v){const hs=typeof st.hl==='function'?st.hl():st.hl,el=hs&&$(hs);if(el&&!el.classList.contains('pulse')){$$('.pulse').forEach(e=>e.classList.remove('pulse'));el.classList.add('pulse')}}TUT._v=view;TUT._i=TUT.i},300);
 
 // ================= navigation =================
-function show(v){
+function show(v){if(v!=='flight'&&camMode==='pod'){camMode='chase';podOff()}
   if(v!==view&&v!=='flight'&&(live()||AF.anim)){toast(AF.anim?'Launch in progress':'Mission in progress: open the menu (Esc) and abort it first');return}
   if(v==='hangar'&&!M)v='missions';
   if(v==='airfield'){if(!M)v='missions';else{A=analyze(M);if(!A.type||A.issues.some(i=>i[0]==='bd')){toast('Fix the red items in the engineering check first');v='hangar'}}}
@@ -1725,7 +2042,15 @@ $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('#modal').onclic
 function renderMissions(){$('#mgrid').innerHTML=MISSIONS.map(m=>{const st=stars[m.id]||0;return`<div class="mcard" data-m="${m.id}" tabindex="0" role="button"><canvas class="mprev" width="400" height="300" aria-label="Mission map preview"></canvas><div class="tags"><span class="tag">${m.kind}</span><span class="tag">${Math.abs(m.lat)}°${m.lat>=0?'N':'S'} · day ${m.doy}</span><span class="tag">${m.days} days</span>${m.sandbox?'':`<span class="tag">$${fmt(m.budget)}k</span>`}</div><h3>${m.name}</h3><div class="small mut">${m.brief}</div><div class="stars" aria-label="${st} of 3 stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div></div>`}).join('');
   // draw previews one per tick so the menu appears instantly
   const cards=[...$$('.mcard')];let pi=0;const nx=()=>{if(pi>=cards.length)return;const cd=cards[pi++];drawPreview(MISSIONS.find(m=>m.id===cd.dataset.m),cd.querySelector('.mprev'));setTimeout(nx,0)};setTimeout(nx,0);
-  $$('.mcard').forEach(c=>{const go=()=>selectMission(c.dataset.m);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}})}
+  $$('.mcard').forEach(c=>{const go=()=>selectMission(c.dataset.m);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});$('#galN').textContent=`${MISSIONS.length} missions · swipe, drag or use the arrows`;galSync()}
+// mission gallery: touch swipes natively; mouse drags, the wheel and the arrows scroll it too, and it snaps card by card
+{const g=$('#mgrid');let d=null;
+  g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,l:g.scrollLeft,m:false}});
+  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(!d.m&&Math.abs(dx)>6){d.m=true;g.classList.add('drag')}if(d.m)g.scrollLeft=d.l-dx});
+  addEventListener('pointerup',()=>{if(!d)return;const m=d.m;d=null;if(m){const w=g.firstElementChild?g.firstElementChild.offsetWidth+12:300,l=g.scrollLeft;g.classList.remove('drag');g.scrollLeft=l;g.scrollTo({left:Math.round(l/w)*w,behavior:'smooth'})}});
+  g.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();g.scrollBy({left:e.deltaY>0?g.clientWidth*.5:-g.clientWidth*.5,behavior:'smooth'})}},{passive:false});
+  $('#galL').onclick=()=>g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'});$('#galR').onclick=()=>g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'});g.addEventListener('scroll',()=>galSync(),{passive:true})}
+function galSync(){const g=$('#mgrid');$('#galL').disabled=g.scrollLeft<4;$('#galR').disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
 function selectMission(id){M=MISSIONS.find(m=>m.id===id);S=null;running=false;route=[];loop=false;launchH=6;terrainFor=null;endTut();
   DR={pts:[],loop:false};planUndo=[];palCat='struct';TM=null;syncPlanUI();makeTerrain();
   if(M.tut){deserial(JSON.parse(JSON.stringify(TRAINER)));$('#dname').value=V.name;HG.framed=0;launchM.wing='dolly';show('hangar');startTut();return}
@@ -1747,13 +2072,13 @@ const ACAD=[
  ['Privacy and ethics','Persistent wide-area surveillance is powerful. Responsible programmes limit resolution over homes, define what is monitored and why, control data access and retention, and accept public oversight.'],
  ['Real programmes','Airbus Zephyr (25 m, ~75 kg; ~64-day flight in 2022), BAE/Prismatic PHASA-35, AeroVironment/SoftBank Sunglider, Thales Alenia Stratobus and Sceye airships, and Loon balloons. The ITU identified radio bands for HAPS base stations at WRC-19 and WRC-23.']];
 $('#acad').innerHTML=ACAD.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
-(function hero(){const cv=$('#heroCv'),c=cv.getContext('2d'),W=cv.width,H=cv.height,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070c24');g.addColorStop(.55,'#1d2a6b');g.addColorStop(.82,'#6b4a86');g.addColorStop(1,'#ffb36b');c.fillStyle=g;c.fillRect(0,0,W,H);
+(function hero(){const cv=$('#heroCv');cv.width=1600;cv.height=880;const c=cv.getContext('2d');c.scale(1600/720,880/400);const W=720,H=400,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070c24');g.addColorStop(.55,'#1d2a6b');g.addColorStop(.82,'#6b4a86');g.addColorStop(1,'#ffb36b');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<90;i++)c.fillRect(hash(i,3,1)*W,hash(i,4,1)*H*.5,1.4,1.4);
   c.fillStyle='#141c40';c.beginPath();c.ellipse(W/2,H+900,W*1.5,960,0,0,Math.PI*2);c.fill();c.strokeStyle='rgba(120,200,255,.5)';c.lineWidth=3;c.beginPath();c.ellipse(W/2,H+900,W*1.5,960,0,Math.PI*1.2,Math.PI*1.8);c.stroke();
   c.strokeStyle='rgba(255,255,255,.15)';c.setLineDash([4,8]);c.lineWidth=1;c.beginPath();c.moveTo(0,H*.62);c.lineTo(W,H*.62);c.stroke();c.setLineDash([]);c.fillStyle='rgba(255,255,255,.55)';c.font='13px Inter';c.fillText('20 km — HAPS layer',14,H*.62-8);
-  let x=150,y=150;const bg=c.createRadialGradient(x-20,y-25,5,x,y,55);bg.addColorStop(0,'#fff');bg.addColorStop(1,'#9c90d8');c.fillStyle=bg;c.beginPath();c.ellipse(x,y,55,50,0,0,Math.PI*2);c.fill();c.strokeStyle='#cfd8f5';c.beginPath();c.moveTo(x-15,y+48);c.lineTo(x,y+90);c.lineTo(x+15,y+48);c.stroke();c.fillStyle='#ffc24b';c.fillRect(x-6,y+90,12,10);
+  c.save();c.translate(250,36);c.scale(.66,.66);let x=150,y=150;const bg=c.createRadialGradient(x-20,y-25,5,x,y,55);bg.addColorStop(0,'#fff');bg.addColorStop(1,'#9c90d8');c.fillStyle=bg;c.beginPath();c.ellipse(x,y,55,50,0,0,Math.PI*2);c.fill();c.strokeStyle='#cfd8f5';c.beginPath();c.moveTo(x-15,y+48);c.lineTo(x,y+90);c.lineTo(x+15,y+48);c.stroke();c.fillStyle='#ffc24b';c.fillRect(x-6,y+90,12,10);
   x=380;y=110;c.fillStyle='#8a9ad0';c.beginPath();c.moveTo(x+70,y);c.lineTo(x+105,y-28);c.lineTo(x+98,y);c.lineTo(x+105,y+28);c.fill();const ag=c.createLinearGradient(0,y-30,0,y+30);ag.addColorStop(0,'#fff');ag.addColorStop(1,'#8c98c8');c.fillStyle=ag;c.beginPath();c.ellipse(x,y,100,30,0,0,Math.PI*2);c.fill();
-  x=560;y=225;c.save();c.translate(x,y);c.rotate(-.08);c.fillStyle='#d9def0';c.fillRect(-120,-5,240,10);c.fillStyle='#13407a';for(let k=-110;k<105;k+=22)c.fillRect(k,-3,18,6);c.fillStyle='#d9def0';c.fillRect(-3,-5,6,50);c.fillRect(-20,40,40,4);c.restore()})();
+  x=560;y=225;c.save();c.translate(x,y);c.rotate(-.08);c.fillStyle='#d9def0';c.fillRect(-120,-5,240,10);c.fillStyle='#13407a';for(let k=-110;k<105;k+=22)c.fillRect(k,-3,18,6);c.fillStyle='#d9def0';c.fillRect(-3,-5,6,50);c.fillRect(-20,40,40,4);c.restore();c.restore()})();
 makeThumbs();renderMissions();
 }
 </script>
