@@ -283,6 +283,16 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
   .mTop .wleg{display:none}.mTop h1{font-size:20px}#sndMenu{right:10px}}
 @media(max-width:759px),(max-height:479px){body[data-view=hangar] #narrowNote,body[data-view=airfield] #narrowNote,body[data-view=flight] #narrowNote{display:flex;position:fixed;inset:58px 0 0 0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:#070d24}}
 @media(max-height:479px){.mTop{display:none}}
+#hgBrief{left:312px;right:350px;top:62px;margin:0 auto;max-width:620px;max-height:calc(100% - 140px);overflow:auto;background:rgba(10,16,38,.94);border-left:3px solid var(--sun);z-index:4}
+#hgBrief .bfH{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}#hgBrief h3{font-size:20px;margin-top:2px}
+#hgBrief .bfG{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}#hgBrief h4{margin:0 0 4px;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:#8fa0cc}
+#hgBrief ul{margin:0;padding-left:17px;font-size:13px;line-height:1.45}#hgBrief li{margin-bottom:3px}#hgBrief .bfG>div:last-child li::marker{color:var(--sun)}
+#hgBrief .bfC{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}#hgBrief .bfC span{font-size:12px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
+#hgBrief .bfC span.hi{border-color:rgba(255,160,90,.6);color:#ffc9a6}
+body.tut #hgBrief,body.tut #bBrief{display:none}
+nav button{white-space:nowrap}
+@media(max-width:1100px){#hgBrief{left:290px}}
+@media(max-width:900px){#hgBar{right:10px}#hgBrief{right:10px;max-height:calc(54% - 90px)}#hgBrief .bfG{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* event board */
 
@@ -349,6 +359,12 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
     <button id="bFrame">Frame</button>
     <button id="bNew">New</button>
     <button id="bLib">Library</button>
+    <button id="bBrief" title="What this mission will throw at you">Brief</button>
+  </div>
+  <div class="ov panel" id="hgBrief" hidden role="dialog" aria-label="Mission brief">
+    <div class="bfH"><div><span class="small mut">MISSION BRIEF</span><h3 id="bfName"></h3></div><button id="bfX" class="sm" aria-label="Close the brief">✕</button></div>
+    <div class="bfG"><div><h4>What you will face</h4><ul id="bfExp"></ul></div><div><h4>What to bring</h4><ul id="bfBring"></ul></div></div>
+    <div class="bfC" id="bfCond"></div>
   </div>
   <div class="ov panel" id="hgSel" style="display:none"></div>
   <div class="ov" id="hgHint"><span id="hint"></span></div>
@@ -2135,7 +2151,7 @@ function show(v){if(v!=='flight'&&camMode==='pod'){camMode='chase';podOff()}
   if(v==='flight'&&!S){toast(M?'Launch from the airfield first':'Pick a mission first');v=M?'airfield':'missions';if(v==='airfield'){A=analyze(M);if(!A.type||A.issues.some(i=>i[0]==='bd'))v='hangar'}}
   view=v;document.body.dataset.view=v;document.body.classList.toggle('flying',live()||!!AF.anim);$$('.view').forEach(s=>s.classList.toggle('act',s.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('act',b.dataset.v===v));
   if(VW[v]){VW[v].stage.prepend(cvs);requestAnimationFrame(resize)}
-  if(v==='hangar'){rebuild(!HG.framed);HG.framed=1}if(v==='airfield')setupAirfield();if(v==='missions')renderMissions();if(v==='flight')drawMap();scrollTo(0,0)}
+  if(v==='hangar'){rebuild(!HG.framed);HG.framed=1;requestAnimationFrame(placeBrief)}if(v==='airfield')setupAirfield();if(v==='missions')renderMissions();if(v==='flight')drawMap();scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 function renderMissions(){$('#mgrid').innerHTML=MISSIONS.map(m=>{const st=stars[m.id]||0;return`<div class="mcard" data-m="${m.id}" tabindex="0" role="button"><canvas class="mprev" width="400" height="300" aria-label="Mission map preview"></canvas><div class="tags"><span class="tag">${m.kind}</span><span class="tag">${Math.abs(m.lat)}°${m.lat>=0?'N':'S'} · day ${m.doy}</span><span class="tag">${m.days} days</span>${m.sandbox?'':`<span class="tag">$${fmt(m.budget)}k</span>`}</div><h3>${m.name}</h3><div class="small mut">${m.brief}</div><div class="stars" aria-label="${st} of 3 stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div></div>`}).join('');
   // draw previews one per tick so the menu appears instantly
@@ -2149,13 +2165,51 @@ function renderMissions(){$('#mgrid').innerHTML=MISSIONS.map(m=>{const st=stars[
   g.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();g.scrollBy({left:e.deltaY>0?g.clientWidth*.5:-g.clientWidth*.5,behavior:'smooth'})}},{passive:false});
   $('#galL').onclick=()=>g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'});$('#galR').onclick=()=>g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'});g.addEventListener('scroll',()=>galSync(),{passive:true})}
 function galSync(){const g=$('#mgrid');$('#galL').disabled=g.scrollLeft<4;$('#galR').disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
+// ---- mission briefs: the problems ahead and the kind of capability that helps, never a parts list ----
+const MPREP={
+ m0:{exp:['A calm practice flight: climb above 18 km and hold over the training zone.'],bring:['The glider the coach hands you, once it is finished.']},
+ m1:{exp:['Climb above 18 km and stay over the research station for three days.','Thunderstorms build over the field most afternoons.'],
+     bring:['Enough stored energy to get through a 12-hour night.','A platform that can hold one spot for days. No payload is scored.']},
+ m2:{exp:['Six islands, spread wider than one platform can cover.','One big town and several small ones: where you sit decides the score.'],
+     bring:['A payload that gives ordinary phones a signal.','Height and a wide footprint: higher platforms reach more islands.','The ability to hold station in steady trade winds.']},
+ m3:{exp:['Ignitions start without warning in two hill regions far apart.','Violent afternoon convection over the hills.'],
+     bring:['A sensor that sees heat, by day and by night.','Range or endurance to watch two regions, or a smart choice of one.','A structure that survives a gusty climb.']},
+ m4:{exp:['Boats cross a marine reserve along several shipping lanes.','Some switch off their identity transponders, and nights are long.'],
+     bring:['A way to listen for ships that announce themselves.','A sensor that finds ships that do not, in any light.','Room and power for heavier payloads.']},
+ m5:{exp:['Four relief camps, about 250 km from the only dry airfield.','A rain band is over the field at the start, and another front follows.'],
+     bring:['A payload that gives ordinary phones a signal.','A way to cover a long distance, by flying or by riding the wind.','Patience: launching into the rain band ends badly.']},
+ m6:{exp:['Four valley towns to keep connected in mid-December.','A fast winter jet stream and two storms on the way.'],
+     bring:['A payload that gives ordinary phones a signal.','A platform that does not depend on flying through 16-hour nights on batteries.','Large margins on power, lift and structure.']},
+ m8:{exp:['Hikers are missing inside the burn area.','New fires keep starting near the ridge.','The regulator wants a map of an industrial valley\'s emissions.'],
+     bring:['A sensor that finds warm bodies and flames, day or night.','An instrument that measures gases in the air (it needs sunlight).','Speed to move between three jobs, or a plan for which to skip.']},
+ m9:{exp:['Calls for help arrive over three days, each with a deadline.','Towns lose their phone networks, boats go missing, people are stranded.','You cannot answer every call.'],
+     bring:['A payload that restores phone signal over a town.','Sensors that find people and boats, including at night.','Speed and endurance to move from one call to the next.']},
+ m10:{exp:['Collapsed buildings, cut-off towns and a ruptured gas pipeline.','Aftershocks bring new calls for three days, some at night.'],
+     bring:['A payload that restores phone signal for rescuers.','Sensors that find survivors day or night.','An instrument that traces a gas leak (daylight only).']},
+ m7:{exp:['Hold over the target zone. Nothing is at stake.'],bring:['Anything you like: try one change at a time.']}};
+const MONTH=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function briefConds(m){const C=[],hi=(t,h)=>C.push([t,h]);const dec=23.44*Math.PI/180*Math.sin(2*Math.PI*(284+m.doy)/365),L=m.lat*Math.PI/180,day=2*Math.acos(clamp(-Math.tan(L)*Math.tan(dec),-1,1))*12/Math.PI;
+  hi(`${Math.abs(m.lat)}°${m.lat>=0?'N':'S'} · ${MONTH[Math.min(11,Math.floor((m.doy-1)/30.44))]} · ${m.days} days`);hi(`${fmt(day)} h daylight, ${fmt(24-day)} h night`,24-day>13);
+  hi(`Surface wind ~${fmt(m.surf)} m/s`,m.surf>=5);hi(`Jet stream ~${fmt(m.jet)} m/s`,m.jet>=30);hi(`Wind at 20 km ~${fmt(m.strat)} m/s`,m.strat>=10);
+  hi(m.conv>=.9?'High afternoon storm risk':m.conv>=.6?'Afternoon storms likely':m.conv>=.3?'Some afternoon convection':'Stable air, few storms',m.conv>=.75);
+  for(const[h]of m.fronts||[])hi(`Weather front ${h<12?'at the start':'on day '+(Math.floor(h/24)+1)}`,1);
+  const o=m.obj;let tx=null,ty=null;if(o.zone){tx=o.zone.x;ty=o.zone.y}else if(m.targets){const W=m.targets.reduce((a,t)=>a+t.pop,0);tx=m.targets.reduce((a,t)=>a+t.x*t.pop,0)/W;ty=m.targets.reduce((a,t)=>a+t.y*t.pop,0)/W}
+  else if(m.search){tx=m.search.x;ty=m.search.y}else if(m.zones){const z=m.zones.reduce((b,z)=>Math.hypot(z[0]-m.air.x,z[1]-m.air.y)<Math.hypot(b[0]-m.air.x,b[1]-m.air.y)?z:b);tx=z[0];ty=z[1]}else if(m.reserve){tx=m.reserve.x;ty=m.reserve.y}
+  else if(m.pois){tx=m.pois.reduce((a,p)=>a+p.x,0)/m.pois.length;ty=m.pois.reduce((a,p)=>a+p.y,0)/m.pois.length}
+  if(tx!=null){const d=Math.hypot(tx-m.air.x,ty-m.air.y);hi(`Work area ~${Math.round(d/10)*10} km from the field`,d>150)}
+  if(!m.sandbox)hi(`Budget $${fmt(m.budget)}k`);return C}
+function renderBrief(open){if(!M)return;const P=MPREP[M.id]||{exp:[],bring:[]};$('#bfName').textContent=M.name;$('#bfExp').innerHTML=P.exp.map(t=>`<li>${esc(t)}</li>`).join('');$('#bfBring').innerHTML=P.bring.map(t=>`<li>${esc(t)}</li>`).join('');
+  $('#bfCond').innerHTML=briefConds(M).map(([t,h])=>`<span${h?' class="hi"':''}>${esc(t)}</span>`).join('');if(open!=null)$('#hgBrief').hidden=!open;placeBrief();$('#bBrief').classList.toggle('on',!$('#hgBrief').hidden)}
+// sit just under the toolbar, however many rows it wraps to
+function placeBrief(){const b=$('#hgBar');if(b.offsetHeight)$('#hgBrief').style.top=(b.offsetTop+b.offsetHeight+8)+'px'}addEventListener('resize',()=>{if(view==='hangar')placeBrief()});
+$('#bBrief').onclick=()=>renderBrief($('#hgBrief').hidden);$('#bfX').onclick=()=>renderBrief(false);
 // each mission keeps its own design: the first visit opens the recommended vehicle, later visits reopen what you built there
 const MDES=load('stratos_mdes',{});
 addEventListener('pagehide',()=>{if(M&&!M.tut&&V.parts.length&&!V.tut){MDES[M.id]=serial();save('stratos_mdes',MDES)}});
 function selectMission(id){if(M&&!M.tut&&V.parts.length&&!V.tut){MDES[M.id]=serial();save('stratos_mdes',MDES)}M=MISSIONS.find(m=>m.id===id);S=null;running=false;route=[];loop=false;launchH=6;terrainFor=null;endTut();
   DR={pts:[],loop:false};planUndo=[];palCat='struct';TM=null;syncPlanUI();makeTerrain();
   if(M.tut){deserial(JSON.parse(JSON.stringify(TRAINER)));V.tut=1;$('#dname').value=V.name;HG.framed=0;launchM.wing='dolly';show('hangar');startTut();return}
-  {const mine=MDES[M.id];deserial(JSON.parse(JSON.stringify(mine||PREMADE[M.pre??0])));$('#dname').value=V.name;HG.framed=0;if(!mine)toast(`Loaded “${V.name}”, the recommended starting point`)}
+  {const mine=MDES[M.id];deserial(JSON.parse(JSON.stringify(mine||PREMADE[M.pre??0])));$('#dname').value=V.name;HG.framed=0;if(!mine)toast(`Loaded “${V.name}”, the recommended starting point`)}renderBrief(true);
   show('hangar')}
 
 // ================= academy & hero =================

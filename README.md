@@ -21,56 +21,73 @@ These vehicles are hard to get right. Every gram of battery has to be carried th
 
 ## How to play
 
-Open `index.html` in a modern desktop browser (Chrome, Edge or Firefox). No install or build step is needed.
+Open `Stratos Haps Programme.html` in a modern browser (Chrome, Edge or Firefox) on a laptop, desktop or tablet. No install or build step is needed.
 
 > An internet connection is required the first time it loads, because the 3D engine (three.js r128) comes from a CDN.
 
-### 1. Pick a mission
+On a phone, the mission map and the Academy work, but building and flying need a bigger screen.
 
-Start with **Flight School**, the guided tutorial. Each mission card shows a preview of its map.
+### 1. Pick a mission on the world map
 
-![Mission board](screenshots/01-missions.png)
+Each mission is a pin on the world map, coloured by type. Click a pin to find its card in the gallery below, and click it again (or the card) to open the mission. Start with **Flight School**, the guided tutorial.
 
-### 2. Build in the hangar
+![Mission map and gallery](screenshots/01-missions.png)
 
-Snap parts together on a 3D grid: fuselage, wing panels, solar skin, batteries, motors, avionics and payloads. The engineering check tells you whether the design flies, has enough battery to last the night and survives gust loads.
+### 2. Read the brief and build in the hangar
 
-![Hangar with the engineering check](screenshots/02-hangar.png)
+When a mission opens, the **mission brief** tells you what you will face, what kind of capability will help, and the expected conditions: daylight, winds, storms, weather fronts, how far the work area is from the field, and the budget. It names the kind of tool, not the exact part, so the design is still yours. Reopen it any time with **Brief**.
 
-The **Library** has 8 proven templates to start from, and 8 slots to save your own designs.
+Then snap parts together on a 3D grid: fuselage, wing panels, envelopes and hulls, solar skin, batteries, motors, avionics and payloads. The engineering check tells you whether the design flies, has enough battery to last the night and survives gust loads.
+
+![Hangar with the mission brief and the engineering check](screenshots/02-hangar.png)
+
+Each mission opens with a recommended vehicle, and remembers what you build for it. The **Library** has 10 proven templates and 8 slots to save your own designs and move them between missions.
 
 ![Design library](screenshots/03-library.png)
 
 ### 3. Read the weather at the airfield
 
-Choose a launch hour from the forecast, watch the wind mast, release a weather balloon to measure the real winds aloft, then make the GO / NO-GO call. Launch by runway dolly, ground crew, winch or balloon drop.
+Choose a launch hour from the forecast, watch the wind mast, release a weather balloon (radiosonde) to measure the real winds aloft, then make the GO / NO-GO call. Launch by runway dolly, ground crew, winch or balloon drop.
 
-![Airfield with a weather balloon going up](screenshots/04-airfield.png)
+![Airfield with a radiosonde going up](screenshots/04-airfield.png)
 
 ![Lift-off from the runway dolly](screenshots/05-launch.png)
 
 ### 4. Fly from the ground station
 
-The vehicle climbs to the stratosphere. From the **ground station** you plan waypoints, set the altitude band, manage energy and payload, and send commands over a radio or satellite link.
+The vehicle climbs to the stratosphere. From the **ground station** you plan waypoints, set the altitude band, manage energy and payload, and send commands over a radio or satellite link. Edits are a draft until you send them and the vehicle acknowledges.
+
+Wings and airships fly the route. A free balloon cannot fly or turn: it steers by changing height to ride the wind layer that drifts towards the target.
 
 ![Ground control station](screenshots/07-ground-station.png)
 
-### 5. Bring it home
+### 5. Respond to what happens
 
-When you are done, return to base. The vehicle waits above the weather if needed, flies the approach and lands on the runway. Then you get the mission debrief.
+In the incident missions, calls for help arrive while you fly, each with a priority and a deadline. A card explains what is needed and offers to re-task the vehicle straight away. You cannot answer every call, so choose.
 
-### Missions
+![A new incident during Typhoon Aftermath](screenshots/08-alert.png)
+
+### 6. Bring it home
+
+When you are done, return to base. The vehicle waits above the weather if needed, flies the approach and lands. You get a debrief and go back to the mission map.
+
+### Missions and stars
 
 | Mission | Theme |
 |---|---|
 | Flight School | Guided tutorial |
 | First Light | Your first stratospheric flight |
 | Island Connect | Connectivity for remote islands |
-| Wildfire Watch | Fire detection with thermal imaging |
+| Wildfire Watch | Fire detection over two regions |
 | Dark Fleet | Maritime surveillance |
 | Flood Response | Disaster-zone communications |
 | Northern Winter | Short days and long nights at high latitude |
+| Ridge Fire Rescue | Search and rescue, fires and emissions mapping at once |
+| Typhoon Aftermath | Incident response after a storm |
+| Quake Relief | Incident response after an earthquake |
 | Sandbox Skies | Free play |
+
+Flown well, each mission's recommended vehicle earns **1 or 2 stars**. **3 stars** needs a design suited to the job: more endurance, a bigger envelope, the right sensor or a second payload. The star bars were tuned by flying every mission with a test bot.
 
 ### Alerts and auto slow-down
 
@@ -80,13 +97,19 @@ Long missions run with time warp. When a warning or caution starts, time drops t
 - what to do, with a **Show me** button that points at each control
 - why it happens
 
-You choose which alerts do this on the airfield before launch, or in flight with the **⚑** button.
+You choose which alerts do this on the airfield before launch, or in flight with the **⚑** button. Everything is also kept in the **Events & log** panel on the outside view.
 
-![An alert card after time slowed down](screenshots/08-alert.png)
+The **Academy** tab explains the trade-offs and has a full guide to responding to alerts.
 
-The **Academy** tab has a full guide to responding to alerts.
+![Academy](screenshots/09-academy.png)
 
-![Academy alert guide](screenshots/09-academy.png)
+### Sound
+
+The **Sound** menu has a volume control and three switches:
+
+- **Interface clicks** for buttons, sliders and the hangar.
+- **Alerts, uplinks and mission events.**
+- **World sounds** heard from the outside camera: wind that grows with airspeed, propeller hum that follows motor power, and the launch release, cut-down and touchdown. Everything gets quieter with altitude, because the air at 20 km is about 14 times thinner. A balloon riding the wind is almost silent.
 
 ### Controls
 
@@ -95,6 +118,8 @@ The **Academy** tab has a full guide to responding to alerts.
 | `Space` | Pause |
 | `]` / `[` | Faster / slower time |
 | `1` `2` `3` | Chase, high-orbit and free cameras |
+| `4` | Payload camera (when a camera is fitted) |
+| `T` | Trail: full, fading or off |
 | `G` / `V` | Ground station / outside view |
 | `Esc` | Menu |
 
@@ -104,19 +129,21 @@ The physics is simplified but follows the real design drivers:
 
 - **Atmosphere:** International Standard Atmosphere density and temperature with altitude.
 - **Aerodynamics:** lift, induced and parasitic drag, stall speed rising with altitude and bank, bank-to-turn flight.
+- **Buoyancy:** superpressure balloons and airships that rise because they are lighter than the air around them.
 - **Energy:** solar geometry by latitude, day of year and hour; solar cell efficiency; battery state of charge; night survival by gliding down to spend stored height.
 - **Structure:** wing bending at each joint, gust load factors and the structural limit in g.
-- **Weather:** surface wind, gusts, convective storms, the jet stream and winds aloft.
-- **Guidance:** waypoint routes, orbit holds with wind-corrected crab angle, and an altitude band.
-- **Operations:** line-of-sight or satellite command links and an operating-area boundary.
+- **Weather:** surface wind, gusts, convective storms, fronts, the jet stream and winds aloft.
+- **Guidance:** waypoint routes, orbit holds with wind-corrected crab angle, an altitude band, and altitude steering for balloons.
+- **Sensors:** mobile-network and Wi-Fi coverage, thermal IR, optical cameras, radar, AIS ship receivers and an emissions spectrometer, each with its own range and day/night limits.
+- **Operations:** line-of-sight or satellite command links, uplink acknowledgement and an operating-area boundary.
 - **Launch:** real-time dolly, crew, winch and balloon-drop launches, with momentum carried into flight.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole game in one file: HTML, CSS and JavaScript |
+| `Stratos Haps Programme.html` | The whole game in one file: HTML, CSS and JavaScript |
 | `README.md` | This file |
 | `screenshots/` | Images used in this README |
 
-Progress (stars), save slots and alert settings are stored in your browser's local storage. They stay on this computer and this browser only.
+Progress (stars), your designs, save slots and sound and alert settings are stored in your browser's local storage. They stay on this computer and this browser only.
