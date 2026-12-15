@@ -43,18 +43,24 @@ body.flying nav button:not(.act){opacity:.3;cursor:not-allowed}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:20px}
 .hero h1{font-size:clamp(32px,4.4vw,52px);text-wrap:balance}.hero p{max-width:62ch;color:var(--mut);font-size:16px}
 .hero canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
-.heroBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.mPage{position:relative;height:100%;display:flex;flex-direction:column;padding:20px max(3vw,14px) 14px;background:linear-gradient(90deg,rgba(5,9,26,.88),rgba(5,9,26,.45) 48%,rgba(5,9,26,0) 75%),linear-gradient(0deg,rgba(5,9,26,.92) 0,rgba(5,9,26,.55) 42%,rgba(5,9,26,0) 62%)}
-.mPage .hero{display:block;flex:1;min-height:0;max-width:680px;margin:0}.mPage .hero p{text-shadow:0 1px 3px #000}
+.mPage{position:relative;height:100%;display:flex;flex-direction:column;padding:14px max(2.4vw,14px) 12px;background:radial-gradient(ellipse at 50% 40%,#0f1d45 0,#070d24 70%)}
+.mTop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.mTop h1{font-size:clamp(22px,2.5vw,32px);margin:0}.mTop p{margin:4px 0 0;color:var(--mut);max-width:80ch;font-size:14px}
+.wmap{flex:1;min-height:140px;position:relative;margin:6px 0 2px}#worldCv{position:absolute;inset:0;width:100%;height:100%}
+.wpin{position:absolute;transform:translate(-50%,-50%);width:17px;height:17px;min-height:0;padding:0;border-radius:50%;border:2px solid #fff;background:var(--pc,#ffc24b);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 14px var(--pc,#ffc24b);z-index:2}
+.wpin:before{content:'';pointer-events:none;position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--pc,#ffc24b);opacity:0;animation:pinP 2.4s infinite}.wpin.done:before{animation:none}
+@keyframes pinP{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.wpin span{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:rgba(8,13,32,.92);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font:600 12px Inter;color:#fff;pointer-events:none;opacity:0;transition:opacity .15s}
+.wpin span small{display:block;font-weight:400;color:var(--mut)}.wpin:hover span,.wpin.hot span,.wpin.sel span{opacity:1}.wpin.sel,.wpin.hot{z-index:3;transform:translate(-50%,-50%) scale(1.25)}
+.mcard.sel{border-color:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+.wleg{display:flex;gap:4px 12px;flex-wrap:wrap;color:var(--mut);max-width:560px;justify-content:flex-end}
+.gal .mprev{aspect-ratio:2.4/1}.gal .mcard{gap:5px;padding:10px}.gal .mcard .small{-webkit-line-clamp:2}.wleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .galHead{display:flex;align-items:center;gap:10px;margin:8px 0}.galHead h2{font-size:24px;margin:0}.galHead button{min-height:36px;width:40px;padding:0;font-size:20px}
 .gal{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 4px;cursor:grab;overscroll-behavior-x:contain;touch-action:pan-x}
 .gal::-webkit-scrollbar{display:none}.gal.drag{cursor:grabbing;scroll-snap-type:none}.gal.drag .mcard{pointer-events:none}
 .gal .mcard{flex:0 0 clamp(235px,21vw,290px);scroll-snap-align:start;background:rgba(14,21,48,.8);backdrop-filter:blur(6px);user-select:none}
 .gal .mcard .small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gal .mcard h3{font-size:19px}
-.mPage .hero{overflow:hidden}
-@media(max-height:920px){.mPage .hero h1{font-size:clamp(28px,3.4vw,44px)}.mPage .hero p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}}
-@media(max-height:840px){.mPage .hero .tags{display:none}.gal .mprev{aspect-ratio:2/1}.mPage .hero p{-webkit-line-clamp:2}}
-@media(max-height:640px){.mPage .hero p,.mPage .hero .tags{display:none}.gal .mcard .small{-webkit-line-clamp:2}}
+@media(max-height:900px){.gal .mprev{aspect-ratio:3/1}}
+@media(max-height:700px){.mTop p{display:none}.gal .mcard .small{-webkit-line-clamp:2}}
 .mcard{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:7px;cursor:pointer}
 .mcard:hover{border-color:var(--sun)}.mprev{width:100%;aspect-ratio:4/3;border-radius:8px;border:1px solid var(--line);background:#16203a;display:block}.mcard:hover .mprev{border-color:rgba(255,194,75,.6)}.mcard h3{font-size:22px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
@@ -196,6 +202,8 @@ body[data-scr=gcs] #feedOv{display:none}body:not(.feedMin) #alertCard{right:352p
 .lg.gd{color:#a6f0c4}.lg.al{color:#ffb4ba}.lg.edu{color:#bfe9ff}
 button.na{opacity:.28;pointer-events:none;filter:grayscale(1)}
 #bSnd.off{opacity:.55}
+#sndMenu{position:fixed;top:52px;right:130px;z-index:40;width:260px;padding:12px 14px;background:rgba(10,16,38,.96);border:1px solid var(--line);border-radius:12px}
+#sndMenu .sm1{display:flex;gap:8px;align-items:center;margin:7px 0;font-size:13px;cursor:pointer}#sndMenu input[type=range]{width:100%}
 .cas{border-left:3px solid;padding:5px 8px;margin-bottom:5px;border-radius:4px;background:rgba(255,255,255,.035)}
 .cas b{display:block;font:700 11.5px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.04em}
 .cas p{margin:2px 0 0;font-size:12px;color:#c5cfee}
@@ -255,6 +263,26 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
 .pend{outline:2px dashed var(--sun);outline-offset:2px}
 @media(max-width:1100px){#hgBar,#hgHint{left:290px;right:10px}#hgRep{top:auto;height:46%}#hgBar{right:350px}#flGnc{max-height:calc(100% - 210px)}}
 
+/* ---- layout fixes: nothing hidden under buttons, from phones to wide screens ---- */
+.scrolly{min-height:0}
+@media(max-width:1400px){.hinfo{display:none}#bSnd{margin-left:auto}}
+@media(max-width:1100px){#hgHint{right:350px}}
+@media(min-width:901px) and (max-width:1100px){#hgRep{top:10px;height:auto}}
+.gbh>span{flex-wrap:wrap;justify-content:flex-end}.gbh button{white-space:nowrap}
+/* ground station: the time controls sit in the header row instead of floating over it */
+.gHead{flex-wrap:wrap;row-gap:6px}#gTime #timeBar{position:static;transform:none;left:auto;top:auto}
+#gncRead{line-height:1.45!important}#fcBox{overflow-y:auto}
+@media(max-width:1150px){.gRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;height:auto!important}.gRow>.gBox:not(#fcBox){height:170px}#fcBox{grid-column:1/-1}}
+/* outside view on tablets: time controls under the caution button, message line between the panels */
+@media(max-width:900px){#timeBar{left:auto;right:10px;top:52px;transform:none}#feedOv{top:98px}#ticker{left:320px;right:10px;top:100px;width:auto;transform:none}body:not(.feedMin) #ticker{right:280px}}
+/* world map pins near the edges keep their label inside the map */
+.wpin.lft span{left:-6px;transform:none}.wpin.rgt span{left:auto;right:-6px;transform:none}
+/* phones */
+#narrowNote{display:none}
+@media(max-width:760px){header{gap:8px;padding:8px 10px}.brand{display:none}nav{overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:none;padding:5px 7px;font-size:12px}.hdrb .hl{display:none}.hdrb{padding:4px 8px}
+  .mTop .wleg{display:none}.mTop h1{font-size:20px}#sndMenu{right:10px}}
+@media(max-width:759px),(max-height:479px){body[data-view=hangar] #narrowNote,body[data-view=airfield] #narrowNote,body[data-view=flight] #narrowNote{display:flex;position:fixed;inset:58px 0 0 0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:#070d24}}
+@media(max-height:479px){.mTop{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* event board */
 
@@ -287,17 +315,22 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
     <button data-v="academy">Academy</button>
   </nav>
   <div class="hinfo" id="hinfo">Pick a mission to begin</div>
-  <button class="hdrb" id="bSnd" title="Sound for alerts, uplinks and mission events">🔊 Sound</button><button class="hdrb" id="bFull" title="Full screen" style="margin-left:6px">⛶ Full screen</button>
+  <button class="hdrb" id="bSnd" title="Sound settings" aria-haspopup="true">🔊 Sound</button>
+  <div id="sndMenu" class="glass" hidden role="dialog" aria-label="Sound settings">
+    <label class="sm1"><input type="checkbox" id="sOn"> <b>Sound on</b></label>
+    <div class="small mut" style="margin:6px 0 2px">Volume</div><input type="range" id="sVol" min="0" max="100" aria-label="Volume">
+    <label class="sm1"><input type="checkbox" id="sUi"> Interface clicks</label>
+    <label class="sm1"><input type="checkbox" id="sAl"> Alerts, uplinks &amp; mission events</label>
+    <label class="sm1"><input type="checkbox" id="sWo"> World sounds</label>
+  </div><button class="hdrb" id="bFull" title="Full screen" aria-label="Full screen" style="margin-left:6px">⛶<span class="hl"> Full screen</span></button>
 </header>
 
-<section class="view act" id="v-missions"><canvas id="heroCv" class="heroBg" width="720" height="400" aria-label="Balloon, airship and solar wing in the stratosphere"></canvas><div class="mPage">
-  <div class="hero">
-    <div>
-      <h1>Build platforms that live in the stratosphere</h1>
-      <p>Snap modular blocks together in a 3D assembly bay, prove the design makes physical sense, then truck it to the airfield. Read the forecast like a launch meteorologist: a featherweight solar wing that survives the calm stratosphere can fold in one afternoon thermal. Once it's up, its onboard GNC computer flies the route you plot.</p>
-      <div class="tags"><span class="tag" style="color:var(--lta)">Lighter-than-air: balloons &amp; airships</span><span class="tag" style="color:var(--hta)">Heavier-than-air: solar wings</span><span class="tag">ISA atmosphere · solar geometry · gust loads · stability</span></div>
-    </div>
-  </div>
+<div id="narrowNote"><b style="font-size:18px">This part needs a bigger screen</b><span class="mut">Building and flying are made for a tablet or laptop.</span><button class="pri" onclick="show('missions')">Back to missions</button></div>
+<section class="view act" id="v-missions"><div class="mPage">
+  <div class="mTop"><div><h1>Build platforms that live in the stratosphere</h1>
+</div>
+    <div class="wleg small" id="wleg"></div></div>
+  <div class="wmap" id="wmap"><canvas id="worldCv" aria-label="World map of mission locations"></canvas><div id="wpins"></div></div>
   <div class="galHead"><h2>Mission board</h2><span class="small mut" id="galN"></span><span class="gsp"></span><button id="galL" aria-label="Previous missions">‹</button><button id="galR" aria-label="More missions">›</button></div>
   <div class="gal" id="mgrid"></div>
 </div></section>
@@ -377,12 +410,12 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
     <div class="feed" id="evb"></div></div>
   <div class="ov" id="viewBar">
     <span class="vtag" id="vtag" title="A simulation camera: no real operator has this view">Outside view</span>
-    <button data-cam="chase" class="on">Chase<kbd>1</kbd></button><button data-cam="high">High orbit<kbd>2</kbd></button><button data-cam="free">Free view<kbd>3</kbd></button><button data-cam="pod" title="What the payload camera sees: this video is downlinked to the ground station">Payload cam<kbd>4</kbd></button>
+    <button data-cam="chase" class="on">Chase<kbd>1</kbd></button><button data-cam="high">High orbit<kbd>2</kbd></button><button data-cam="free">Free view<kbd>3</kbd></button><button class="bTrail" title="Trail: whole flight, a short fading tail, or off (T)">Trail: Fading<kbd>T</kbd></button><button data-cam="pod" title="What the payload camera sees: this video is downlinked to the ground station">Payload cam<kbd>4</kbd></button>
     <span class="sep"></span>
     <button data-scr="gcs">Ground station<kbd>G</kbd></button>
   </div>
   <div id="gcs" hidden>
-    <div class="gHead"><div class="gt"><b>GROUND CONTROL STATION</b><span id="gLink"></span></div><span class="gsp"></span><button data-scr="out" id="gEv" title="Events &amp; log are on the outside view">Events &amp; log</button><button data-cam="pod" title="Payload video downlink">Payload video<kbd>4</kbd></button><button class="mc" id="gMC" title="Acknowledge cautions">MASTER CAUTION</button><button data-scr="out">Outside view<kbd>V</kbd></button></div>
+    <div class="gHead"><div class="gt"><b>GROUND CONTROL STATION</b><span id="gLink"></span></div><span id="gTime"></span><span class="gsp"></span><button data-scr="out" id="gEv" title="Events &amp; log are on the outside view">Events &amp; log</button><button data-cam="pod" title="Payload video downlink">Payload video<kbd>4</kbd></button><button class="mc" id="gMC" title="Acknowledge cautions">MASTER CAUTION</button><button data-scr="out">Outside view<kbd>V</kbd></button></div>
     <div class="gGrid">
       <div class="gCol gColA">
         <div class="gBox"><h3>Primary flight display <small>· from telemetry</small></h3><canvas id="pfd" width="520" height="420" aria-label="Primary flight display"></canvas></div>
@@ -390,9 +423,9 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
         <div class="gBox" id="casBox"><h3>Cautions &amp; warnings</h3><div id="cas"></div></div>
       </div>
       <div class="gCol gMid">
-        <div class="gBox gMap"><div class="gbh"><h3>Mission plan <small id="planSt"></small></h3><span style="display:flex;gap:5px"><button data-pl="loop">Loop: off</button><button data-pl="undo">Undo</button><button data-pl="clr">Clear</button></span></div>
+        <div class="gBox gMap"><div class="gbh"><h3>Mission plan <small id="planSt"></small></h3><span style="display:flex;gap:5px"><button class="bTrail" title="Trail: whole flight, a short fading tail, or off (T)">Trail: Fading</button><button data-pl="loop">Loop: off</button><button data-pl="undo">Undo</button><button data-pl="clr">Clear</button></span></div>
           <div class="mapWrap"><canvas id="map" width="800" height="600" aria-label="Mission plan: click to add waypoints"></canvas></div>
-          <div class="small mut" style="margin-top:4px">Click to add a waypoint · drag to move · right-click to delete. Edits make a <b style="color:#6fe3ff">draft</b>; the vehicle keeps flying the <b style="color:#ffc24b">onboard plan</b> until you press Send.</div></div>
+          <div class="small mut" style="margin-top:4px">Click to add · drag to move · right-click to delete · <b style="color:#6fe3ff">draft</b> / <b style="color:#ffc24b">onboard plan</b></div></div>
         <div class="gRow">
           <div class="gBox"><h3>Winds aloft <small>· forecast model at the vehicle</small></h3><canvas id="wCv" aria-label="Winds aloft"></canvas></div>
           <div class="gBox"><h3>Energy forecast <small>· battery until the next sunrise</small></h3><canvas id="eCv" aria-label="Energy forecast"></canvas></div>
@@ -405,12 +438,13 @@ body[data-view=airfield] #coach{left:14px;transform:none;bottom:70px;width:min(4
           <div class="seg" style="margin:4px 0 8px"><button data-ap="route">Fly route</button><button data-ap="hold">Hold here</button><button data-ap="orbit">Orbit WP</button></div><button data-ap="rtb" style="width:100%;margin:-2px 0 8px">⤓ Return to base &amp; land</button>
           <div class="small">Altitude band <b id="apAltV"></b></div>
           <div style="display:flex;gap:6px"><input type="range" id="apFloor" min="15000" max="23000" step="250" value="17000" aria-label="Altitude floor"><input type="range" id="apCeil" min="16000" max="24000" step="250" value="23500" aria-label="Altitude ceiling"></div>
+          <div class="small" id="apNote" hidden style="margin:-2px 0 6px;color:#bfe9ff">Balloons steer by changing height to ride the right wind.</div>
           <div class="small">Speed limit <b id="apSpdV"></b></div><input type="range" id="apSpd" min="40" max="100" value="100" aria-label="Speed limit">
           <div class="small">Orbit radius <b id="apOrbV"></b></div><input type="range" id="apOrb" min="3" max="40" value="15" aria-label="Orbit radius">
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button id="apNight" class="on">Night payload</button><button id="apEcon" class="on">Energy manager</button></div>
           <div id="pendList" class="small"></div>
           <div style="display:flex;gap:6px;margin-top:8px"><button class="pri" id="bUplink" style="flex:1">Send to vehicle</button><button id="bRevert">Discard</button></div>
-          <div class="small mut" id="upStat" style="margin-top:4px">Plan edits and commands are staged here, then uploaded and acknowledged.</div></div>
+          <div class="small mut" id="upStat" style="margin-top:4px"></div></div>
         <div class="gBox" id="taskBox" hidden><h3>Mission tasks</h3><div id="tasks"></div></div>
       </div>
     </div>
@@ -729,42 +763,42 @@ const MISSIONS=[
   lesson:'Build carefully, launch in calm air, then let the GNC computer fly the plan.',
   terrain:(x,y,n)=>({e:.35+.4*n(x/70,y/70),f:n(x/30+9,y/30)}),pois:[{x:195,y:160,name:'Training zone'}]},
  {id:'m1',name:'First Light',kind:'Starter',lat:2,doy:80,days:3,startHour:0,grace:14,budget:1200,seed:1.3,surf:3,jet:22,strat:6,stratDir:3.4,tropoDir:.2,conv:.8,fronts:[[46,4]],
-  air:{x:140,y:205,name:'Equator Field',icao:'XEQF'},obj:{type:'persist',zone:{x:225,y:135,r:50},alt:18000},stars:[.4,.6,.75],pre:0,
+  air:{x:140,y:205,name:'Equator Field',icao:'XEQF'},obj:{type:'persist',zone:{x:225,y:135,r:50},alt:18000},stars:[.4,.6,.85],pre:0,
   brief:'Reach the stratosphere and hold above 18 km over the research station. Afternoon thunderstorms build over the field most days — watch the forecast.',
   lesson:'Energy closure, and launching into the calm dawn boundary layer.',
   terrain:(x,y,n)=>({e:.35+.4*n(x/70,y/70),f:n(x/30+9,y/30)}),pois:[{x:225,y:135,name:'Research station'}]},
  {id:'m2',name:'Island Connect',kind:'Connectivity',lat:-12,doy:330,days:5,startHour:0,grace:14,budget:1300,seed:2.1,surf:5,jet:25,strat:8,stratDir:2.6,tropoDir:3,conv:.9,fronts:[[30,5]],
-  air:{x:192,y:165,name:'Port Ana Airstrip',icao:'XPAN'},obj:{type:'cover',cap:'comms'},stars:[.4,.55,.68],pre:2,
+  air:{x:192,y:165,name:'Port Ana Airstrip',icao:'XPAN'},obj:{type:'cover',cap:'comms'},stars:[.3,.45,.56],pre:4,
   brief:'Six islands, no fibre. Give as many people as possible a mobile signal. One platform can\'t reach every island — choose where it pays to sit.',
   lesson:'Coverage geometry: footprint radius ≈ altitude ÷ tan(minimum look angle).',
   blobs:[[200,150,30],[150,108,13],[255,115,15],[240,202,13],[145,192,11],[305,172,10]],
   terrain:function(x,y,n){let m=0;for(const[a,b,r]of this.blobs)m=Math.max(m,Math.exp(-((x-a)**2+(y-b)**2)/(r*r)));return{e:m-.42+.3*(n(x/25,y/25)-.5),f:n(x/15,y/15)}},
   targets:[{x:205,y:146,name:'Port Ana',pop:9000},{x:150,y:108,name:'Teva',pop:2500},{x:255,y:115,name:'Moku',pop:3200},{x:240,y:202,name:'Lani',pop:1800},{x:145,y:192,name:'Ravi',pop:1500},{x:305,y:172,name:'Outer Keys',pop:900}]},
  {id:'m3',name:'Wildfire Watch',kind:'Surveillance',lat:38,doy:210,days:4,startHour:0,grace:14,budget:1400,seed:3.7,surf:3.5,jet:32,strat:9,stratDir:2.9,tropoDir:.1,conv:1,fronts:[],
-  air:{x:50,y:255,name:'Valley Regional',icao:'XVAL'},obj:{type:'detect',what:'fire'},stars:[.25,.4,.55],pre:1,
+  air:{x:50,y:255,name:'Valley Regional',icao:'XVAL'},obj:{type:'detect',what:'fire'},stars:[.25,.38,.48],pre:1,
   brief:'Peak fire season. Spot ignitions early — thermal IR sees them day and night. Summer afternoons over the hills are violently convective: only dawn windows are safe for a wing.',
   lesson:'Persistent, quiet watch replaces fuel-burning patrol flights.',zones:[[130,100,45],[275,190,45]],
   terrain:(x,y,n)=>({e:.45+.55*n(x/60,y/60),f:n(x/22+3,y/22)}),pois:[]},
  {id:'m4',name:'Dark Fleet',kind:'Maritime',lat:6,doy:100,days:4,startHour:0,grace:14,budget:2600,seed:4.4,surf:5,jet:28,strat:9,stratDir:1.2,tropoDir:3.3,conv:.7,fronts:[[22,3.5]],
-  air:{x:55,y:150,name:'Coastguard Field',icao:'XCGF'},obj:{type:'detect',what:'ship'},stars:[.55,.72,.86],pre:3,
+  air:{x:55,y:150,name:'Coastguard Field',icao:'XCGF'},obj:{type:'detect',what:'ship'},stars:[.45,.65,.85],pre:5,
   brief:'Boats are fishing a marine reserve with their AIS transponders off. AIS finds honest ships; dark ones need radar, or cameras in daylight.',
   lesson:'Sensor fusion: cooperative (AIS) vs non-cooperative (radar/optical) detection.',
   lanes:[[[400,40],[100,175]],[[400,265],[110,115]],[[245,0],[330,300]]],reserve:{x:270,y:150,r:60},
   terrain:(x,y,n)=>({e:(95+25*Math.sin(y/50)-x)/30+.5*(n(x/30,y/30)-.5),f:n(x/20,y/20)}),pois:[]},
  {id:'m5',name:'Flood Response',kind:'Disaster',lat:23,doy:235,days:3,startHour:0,grace:12,budget:1500,seed:5.9,surf:5,jet:24,strat:7,stratDir:3.9,tropoDir:.4,conv:.9,fronts:[[8,5],[52,4]],
-  air:{x:40,y:262,name:'Highland Strip',icao:'XHLS'},obj:{type:'cover',cap:'comms'},stars:[.3,.45,.6],pre:0,
+  air:{x:40,y:262,name:'Highland Strip',icao:'XHLS'},obj:{type:'cover',cap:'comms'},stars:[.3,.45,.65],pre:4,
   brief:'Monsoon floods knocked out the towers 250 km from the only dry airfield. A rain band is over the field right now. Wait for it to pass, then get there fast.',
   lesson:'The cost of waiting for weather vs the risk of launching into it.',
   terrain:(x,y,n)=>{const r=Math.exp(-(((y-150-30*Math.sin(x/60))/14)**2)),f=Math.exp(-((x-285)**2+(y-145)**2)/1700);return{e:.4+.35*n(x/50,y/50)-.9*r-.9*f,f:n(x/20,y/20)}},
   targets:[{x:252,y:108,name:'Camp North',pop:6000},{x:305,y:182,name:'Camp East',pop:8000},{x:330,y:112,name:'Hill Camp',pop:4000},{x:258,y:190,name:'School shelter',pop:5000}]},
  {id:'m6',name:'Northern Winter',kind:'Challenge',lat:49,doy:345,days:4,startHour:0,grace:14,budget:3500,seed:6.6,surf:6,jet:42,strat:13,stratDir:.3,tropoDir:.05,conv:.1,fronts:[[18,7],[70,6]],
-  air:{x:120,y:210,name:'Nordfeld',icao:'XNRD'},obj:{type:'cover',cap:'comms'},stars:[.45,.62,.8],pre:2,
+  air:{x:120,y:210,name:'Nordfeld',icao:'XNRD'},obj:{type:'cover',cap:'comms'},stars:[.25,.4,.5],pre:4,
   brief:'Mid-December at 49°N: eight hours of low sun, a roaring winter jet stream and two storms in the forecast. Keep four valley towns connected.',
   lesson:'Seasonal limits: solar HAPS are mostly tropical/summer machines today.',
   terrain:(x,y,n)=>({e:.4+.6*n(x/45,y/45),f:n(x/18,y/18),snow:1}),
   targets:[{x:180,y:120,name:'Brenn',pop:7000},{x:245,y:150,name:'Kalt',pop:5000},{x:205,y:200,name:'Eisfeld',pop:4000},{x:280,y:95,name:'Hohe',pop:2500}]},
  {id:'m8',name:'Ridge Fire Rescue',kind:'Search & rescue',lat:36,doy:240,days:3,startHour:0,grace:4,budget:3400,seed:8.3,surf:3.5,jet:26,strat:7,stratDir:2.5,tropoDir:.3,conv:.75,fronts:[[44,3.5]],
-  air:{x:60,y:235,name:'Canyon Base',icao:'XCNB'},obj:{type:'multi'},stars:[.3,.5,.7],pre:8,
+  air:{x:60,y:235,name:'Canyon Base',icao:'XCNB'},obj:{type:'multi'},stars:[.3,.45,.65],pre:8,
   brief:'A wildfire has jumped the ridge. Hikers are missing in the burn area, new fires keep starting, and the regulator wants a map of the industrial valley\'s emissions. One platform, three jobs: you decide what to look at, and when.',
   lesson:'Multi-sensor tasking: thermal IR finds people and fires day or night; the emissions spectrometer needs sunlight and clear air; one platform cannot look everywhere at once.',
   zones:[[175,110,40]],search:{x:165,y:120,r:45,n:6},industry:{x:265,y:170,w:80,h:60},
@@ -774,7 +808,7 @@ const MISSIONS=[
    {k:'gas',n:'Map the industrial emissions',w:.3,hint:'Fly lanes across the grey valley in daylight with the emissions spectrometer. Each 5 km cell you pass over is mapped; scanning a factory\'s cell attributes its plume.'}],
   terrain:function(x,y,n){const I=this.industry,inI=x>I.x&&x<I.x+I.w&&y>I.y&&y<I.y+I.h,r=Math.exp(-(((y-165-25*Math.sin(x/50))/7)**2));return{e:.35+.55*n(x/50,y/50)-.8*r,f:inI?0:n(x/18,y/18)+.08,urb:inI&&r<.4?1:0}},pois:[]},
  {id:'m9',name:'Typhoon Aftermath',kind:'Incident response',lat:14,doy:290,days:3,startHour:0,grace:2,budget:3800,seed:9.1,surf:4.5,jet:22,strat:7,stratDir:1.8,tropoDir:4.2,conv:.8,fronts:[[30,3]],
-  air:{x:62,y:205,name:'Bayview Airstrip',icao:'XBAY'},obj:{type:'incidents'},stars:[.4,.6,.8],pre:9,
+  air:{x:62,y:205,name:'Bayview Airstrip',icao:'XBAY'},obj:{type:'incidents'},stars:[.4,.55,.85],pre:8,
   brief:'A typhoon has just crossed the coast. Nobody knows yet what will break next: calls for help will come in from towns, islands and the sea while you are up. Decide what matters most each time.',
   lesson:'Incident command: life-threatening calls (P1) first, but a slow platform that chases every alert achieves nothing. Weigh distance, deadline and which sensor each job needs.',
   pois:[{x:80,y:192,name:'Bayview'},{x:138,y:118,name:'Port Sela'},{x:96,y:252,name:'San Rio'},{x:250,y:88,name:'Isla Mara'},{x:302,y:222,name:'Isla Doce'}],
@@ -789,7 +823,7 @@ const MISSIONS=[
    {k:'search',n:'Coast road landslide',x:108,y:165,r:6,t:38,dl:10,pri:2,w:2,d:'A landslide buried part of the coast road. Drivers may be trapped in their cars.',ok:'Trapped drivers located.'},
    {k:'comms',n:'Bayview evacuation centre',x:80,y:192,t:46,dl:18,need:5,pri:2,w:2,d:'Thousands are sheltering in the sports hall with no signal. Five hours of coverage.',ok:'The evacuation centre is connected.'}]},
  {id:'m10',name:'Quake Relief',kind:'Incident response',lat:30,doy:110,days:3,startHour:0,grace:2,budget:3800,seed:10.4,surf:3.5,jet:30,strat:8,stratDir:2.6,tropoDir:1.2,conv:.7,fronts:[[40,3]],
-  air:{x:48,y:62,name:'Valley Strip',icao:'XVAL'},obj:{type:'incidents'},stars:[.4,.6,.8],pre:9,
+  air:{x:48,y:62,name:'Valley Strip',icao:'XVAL'},obj:{type:'incidents'},stars:[.4,.55,.85],pre:8,
   brief:'A magnitude 7.4 earthquake has hit the mountains. Roads are cut, towers are down and aftershocks keep coming. Reports will arrive from different valleys over three days.',
   lesson:'The first 72 hours: trapped people come first, then communications so rescuers can coordinate. Some jobs need daylight sensors, so plan the night around the ones that do not.',
   pois:[{x:150,y:110,name:'Kando'},{x:232,y:160,name:'Ribat'},{x:300,y:88,name:'Sumo'},{x:320,y:232,name:'Lekha'},{x:180,y:232,name:'Dhar'}],
@@ -976,20 +1010,20 @@ function renderSel(){const p=selPart&&byId(selPart);if(!p){$('#hgSel').style.dis
   $('#hgSel').style.display='block';$('#hgSel').innerHTML=`<b>${D.n}</b><div class="small mut">${D.d}</div><div class="small" style="margin:4px 0">${fmt(p.mass||D.m,1)} kg · node ${p.k||'root'}${p.s?' · mirrored pair':''}${kidsAt(p,'in').length?' · bay: '+kidsAt(p,'in').map(q=>DEF[q.t].n).join(', '):''}</div>
    <div style="display:flex;gap:6px"><button id="bDel">${p.p==null?'Delete whole vehicle':'Remove (with attached parts)'}</button><button id="bDesel">Close</button></div>`;
   $('#bDel').onclick=()=>delSel();$('#bDesel').onclick=()=>{selPart=null;rebuild()}}
-function delSel(){const p=byId(selPart);if(!p)return;snapshot();if(p.p==null)V.parts=[];else removePart(p.id);selPart=null;rebuild()}
+function delSel(){const p=byId(selPart);if(!p)return;snapshot();ui('unsnap');if(p.p==null)V.parts=[];else removePart(p.id);selPart=null;rebuild()}
 HG.hover=e=>{if(!placing)return;ray.setFromCamera(ndc(e),HG.camera);const h=ray.intersectObjects(HG.nodesG.children)[0],n=h?h.object:null;
   if(n===hoverNode)return;if(hoverNode)hoverNode.material.color.set(hoverNode.userData.nk==='in'?'#ffc24b':'#4fdc8f');if(ghost){HG.scene.remove(ghost);ghost=null}hoverNode=n;
   if(n){n.material.color.set('#ffffff');const par=byId(n.userData.pid),nd=nodesOf(par).find(x=>x.k===n.userData.nk),c=mkInst(placing,par,nd);
     ghost=partMesh(c);ghost.traverse(o=>{if(o.isMesh){o.castShadow=false;o.material=new THREE.MeshBasicMaterial({color:'#4fdc8f',transparent:true,opacity:.45,depthWrite:false})}});HG.scene.add(ghost)}};
 HG.click=e=>{ray.setFromCamera(ndc(e),HG.camera);
-  if(placing){const h=ray.intersectObjects(HG.nodesG.children)[0];if(!h)return;const par=byId(h.object.userData.pid),nd=nodesOf(par).find(x=>x.k===h.object.userData.nk);snapshot();attach(placing,par,nd,symOn);rebuild();return}
+  if(placing){const h=ray.intersectObjects(HG.nodesG.children)[0];if(!h)return;const par=byId(h.object.userData.pid),nd=nodesOf(par).find(x=>x.k===h.object.userData.nk);snapshot();attach(placing,par,nd,symOn);ui('snap');rebuild();return}
   const h=ray.intersectObjects(HG.vg.children,true)[0];selPart=h?h.object.userData.pid:null;rebuild()};
 addEventListener('keydown',e=>{if(view!=='hangar'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key==='Escape'){placing=null;selPart=null;rebuild()}
   if((e.key==='Delete'||e.key==='Backspace')&&selPart)delSel();
   if(e.key==='x'||e.key==='X'){symOn=!symOn;$('#bSym').classList.toggle('on',symOn);rebuild()}
   if(e.key==='z'&&(e.ctrlKey||e.metaKey))undo()});
-function undo(){const s=undoS.pop();if(s){deserial(JSON.parse(s));selPart=null;rebuild()}}
+function undo(){const s=undoS.pop();if(s){const t=V.tut;deserial(JSON.parse(s));if(t)V.tut=1;selPart=null;rebuild()}}
 $('#bSym').onclick=()=>{symOn=!symOn;$('#bSym').classList.toggle('on',symOn);rebuild()};
 $('#bMark').onclick=()=>{showMarks=!showMarks;$('#bMark').classList.toggle('on',showMarks);rebuild();if(showMarks)setHint('Gold = centre of mass · cyan = centre of lift/buoyancy · violet = neutral point (the CoM must sit ahead of it).')};
 $('#bUndo').onclick=undo;$('#bFrame').onclick=frameVessel;
@@ -1206,11 +1240,11 @@ function launchPhys(an){const now=performance.now(),dt=Math.min(.25,(now-(an.las
   // Balloons are buoyant from the moment they are filled: a restraint holds them while the team checks the free lift, then lets go.
   else if(t==='balloon'){const hold=id==='shield'?3:2.5;
     if(P.t<hold){P.y=0;$('#afBanner').innerHTML=`Inflation complete<small>${id==='spool'?'spool':'restraint'} holding back ${fmt(FLF*o.mass)} kg of free lift</small>`}
-    else{if(!P.rel){P.rel=1;P.relT=P.t}P.vy+=FLF*G/1.5*(1-(P.vy/ascRate(o,P.y))**2)*dt;P.y+=P.vy*dt}
+    else{if(!P.rel){P.rel=1;P.relT=P.t;wfx('release')}P.vy+=FLF*G/1.5*(1-(P.vy/ascRate(o,P.y))**2)*dt;P.y+=P.vy*dt}
     P.roll=.04*Math.sin(P.t*1.3);if(id==='spool'&&P.rel)AF.spool.children[1].rotation.y+=.3;if(P.y>=25)P.done=true}
   // Airships float too: the crew (or the mast) walks the hull out a couple of metres off the ground, nose first, then releases the lines.
   else{const H0=AF.hold;if(P.x<12&&!P.rel){P.gs=Math.min(1.2,P.gs+.6*dt);P.x+=P.gs*dt;P.y=H0+.12*Math.sin(P.t*1.4);if(id==='mast')AF.mast.position.x=AF.d*.55+P.x;if(id==='crew')AF.crew.children.forEach((c,i)=>{const a=i/8*Math.PI*2;c.position.set(Math.cos(a)*AF.d*.32+P.x,0,Math.sin(a)*AF.d*.2)})}
-    else{if(!P.rel){P.rel=1;P.relT=P.t}P.gs=Math.max(0,P.gs-.3*dt);P.vy+=.5*(1-(P.vy/2.5)**2)*dt;P.y+=P.vy*dt;P.x+=P.gs*dt;P.pitch=Math.min(.07,P.pitch+.02*dt)}
+    else{if(!P.rel){P.rel=1;P.relT=P.t;wfx('release')}P.gs=Math.max(0,P.gs-.3*dt);P.vy+=.5*(1-(P.vy/2.5)**2)*dt;P.y+=P.vy*dt;P.x+=P.gs*dt;P.pitch=Math.min(.07,P.pitch+.02*dt)}
     if(P.y>=20+H0)P.done=true}
   const y0=id==='drop'?AF.d*.45+1:0;AF.lp.position.set(P.x,y0+P.y,0);AF.lp.rotation.set(P.roll,0,P.pitch);if(t==='airship')updLines(P.x,P.y,P.rel);
   if(id==='winch'){const q=AF.cable.geometry.attributes.position;q.setXYZ(0,AF.winch.position.x-1.2,3.3,0);q.setXYZ(1,P.x+1,P.y+1,0);q.needsUpdate=true}
@@ -1298,7 +1332,7 @@ const LMSG={dolly:'Released from the launch dolly at flying speed. Now the slow 
  crew_a:'The ground crew walked the hull out nose-to-wind and let go of the lines. Buoyancy does the climbing.',
  mast:'The mobile mast towed the hull out nose-to-wind and the winches paid out the lines for a slow, controlled release.'};
 function startFlight(h,meth){if(terrainFor!==M.id)makeTerrain();const o=analyze(M);A=o;meth=meth||curMeth();
-  S={A:o,meth,t:h*3600,launchT:h*3600,x:M.air.x,y:M.air.y,alt:0,soc:o.wh,phase:'ascent',wpi:0,trail:[],hist:[],num:0,ev:makeEvents(),harv:0,used:0,hdg:-Math.PI/2,
+  S={A:o,meth,t:h*3600,launchT:h*3600,x:M.air.x,y:M.air.y,alt:0,soc:o.wh,phase:'ascent',wpi:0,trail:[],tail:[],hist:[],num:0,ev:makeEvents(),harv:0,used:0,hdg:-Math.PI/2,
     tgtAlt:o.type==='wing'?18000:o.cruise,lastPick:-1e9,shed:false,seen:new Set(),wind:{x:0,y:0},Ps:0,Pd:0,V:0,gs:0,active:{},ended:false,maxAlt:0,orbit:0,covered:{},
     rng:rng(Math.floor(h*977+M.seed*131)),nNow:1,nPeak:1,uNow:0,link:true,cmdH:-Math.PI/2,trk:0,xt:0,bank:0,nT:1,lR:0,lk:0,climb:0,gT:0,nextTrail:0,loiter:false,wpEff:1,visH:null};
   if(M.search){const r=rng(Math.floor(M.seed*777)),Q=M.search;S.sv=[];for(let i=0;i<Q.n;i++){let x,y,k=0;do{const a=r()*Math.PI*2,d=Math.sqrt(r())*Q.r;x=Q.x+Math.cos(a)*d;y=Q.y+Math.sin(a)*d;k++}while(k<30&&M.terrain.call(M,x,y,(a,b)=>fbm(a,b,M.seed*10)).e<0);S.sv.push({x,y,n:2+Math.floor(r()*4),name:'Group '+String.fromCharCode(65+i),dw:0,found:false})}}
@@ -1327,7 +1361,7 @@ function step(dt){const o=S.A,tH=S.t/3600,hr=hrL(tH),s=sun(M.lat,doyAt(tH),hr),d
   const plOn=S.alt>=15000&&!S.shed&&(day||AP.night),base=o.av+(plOn?o.pl:0);let Pp=0,pump=0,gx=0,gy=0,climb=0,V=0,lx=0,ly=0;const wasLo=S.loiter;S.loiter=false;
   const Ps=irr(s.sinEl,S.alt)*o.effA*.9,budget=(!AP.econ||day)?Infinity:Math.max(0,(S.soc-.1*o.wh)/Math.max(hToRise,.5))-base;
   if(o.type==='balloon'){const top=Math.min(o.float,ceil),lo=Math.min(top,Math.max(14000,o.float-5000,floor));
-    if(AP.mode==='rtb'){if(S.phase!=='rtb'){S.phase='rtb';logMsg('Flight terminated: the envelope is cut away and the payload comes down under its parachute at about 6 m/s, drifting with the wind. The recovery team follows the GNSS track.','al')}climb=-6}
+    if(AP.mode==='rtb'){if(S.phase!=='rtb'){S.phase='rtb';if(scr==='out')wfx('cut');logMsg('Flight terminated: the envelope is cut away and the payload comes down under its parachute at about 6 m/s, drifting with the wind. The recovery team follows the GNSS track.','al')}climb=-6}
     else if(S.phase==='ascent'){climb=ascRate(o,S.alt);if(S.alt+climb*dt>=o.float){S.alt=o.float;climb=0;S.phase='station';S.tgtAlt=o.float;once('strat',`Floating at ${fmt(o.float/1000,1)} km: buoyancy equals weight. Superpressure keeps the volume — and altitude — constant day and night.`)}}
     else if(o.hasPump){if(S.t-S.lastPick>900){S.lastPick=S.t;let best=S.alt,bs=1e9;
         for(let a=lo;a<=top;a+=250){const tr=Math.abs(a-S.alt)/2.5,wv=wind(a,tH+1.5,S.x,S.y),w0=wind((a+S.alt)/2,tH,S.x,S.y),px=S.x+(w0.x*tr+wv.x*Math.max(0,5400-tr))/1000,py=S.y+(w0.y*tr+wv.y*Math.max(0,5400-tr))/1000,sc=Math.hypot(px-tg.x,py-tg.y)+Math.abs(a-S.alt)/3000;if(sc<bs){bs=sc;best=a}}
@@ -1411,7 +1445,7 @@ function step(dt){const o=S.A,tH=S.t/3600,hr=hrL(tH),s=sun(M.lat,doyAt(tH),hr),d
   // A wing that sinks to the ground anywhere but on the runway has made a forced landing: it cannot keep "flying" at 0 m until sunrise.
   if(o.type==='wing'&&S.alt<=0&&['ascent','station','rtb','final'].includes(S.phase)){const dk=Math.hypot(S.x-M.air.x,S.y-M.air.y);
     return end('lost',`Forced landing ${fmt(dk)} km from ${M.air.icao}: with ${S.soc<=1?'the battery flat':'too little power'} the wing could not hold its height and glided down${day?'':' in the dark'}. Launch early enough to reach the stratosphere before dusk, or carry more battery.`)}
-  S.x+=(gx*dt+lx)/1000;S.y+=(gy*dt+ly)/1000;Object.assign(S,{Ps,Pd:D-short,V,gs:Math.hypot(gx,gy),day,sun:s,plOn,climb,trk:Math.atan2(gy,gx),xt:dist});
+  S.x+=(gx*dt+lx)/1000;S.y+=(gy*dt+ly)/1000;Object.assign(S,{Ps,Pp,Pd:D-short,V,gs:Math.hypot(gx,gy),day,sun:s,plOn,climb,trk:Math.atan2(gy,gx),xt:dist});
   if(S.loiter&&o.type==='wing'){const vx=V*Math.cos(S.hdg)+gx,vy=V*Math.sin(S.hdg)+gy;S.gs=Math.hypot(vx,vy);S.trk=Math.atan2(vy,vx);const Rr=Math.sign(S.bank||1)*S.lR/1000;S.cx=S.x-Rr*Math.sin(S.hdg);S.cy=S.y+Rr*Math.cos(S.hdg)}// circling: report the instantaneous ground velocity, not the circle's drift
   S.maxAlt=Math.max(S.maxAlt,S.alt);
   S.link=!!o.gnc.sat||Math.hypot(S.x-M.air.x,S.y-M.air.y)<Math.min(350,3.57*Math.sqrt(Math.max(S.alt,100))*.9);
@@ -1432,6 +1466,7 @@ act[c]=c==='ais'?Math.min(v.r,3.57*Math.sqrt(S.alt)):v.r*S.alt/20000}S.active=ac
     if(hit){e.det=true;if(M.obj.type==='multi')taskEvent('Fire detected',`New fire ${fmt(Math.hypot(p.x-M.air.x,p.y-M.air.y))} km from base, reported to the fire crews while it is still small.`,p.x,p.y);else if(M.obj.what==='fire')once('fire1','First fire detected! Early detection while it is small makes suppression cheap and safe.','gd');else if(e.dark)once('dark1','Dark vessel imaged with no AIS signal — a prime suspect for illegal fishing.','gd')}}
   S.t+=dt;
   if(S.t>=S.nextTrail){S.nextTrail=S.t+(S.alt<16000?120:600);S.trail.push([S.x,S.y,S.alt,S.t]);if(S.trail.length>2990)S.trail.shift();S.hist.push([S.alt,S.soc/o.wh])}
+  {const tl=S.tail,l=tl[tl.length-1];if(!l||Math.hypot((S.x-l[0])*1000,(S.y-l[1])*1000,S.alt-l[2])>40){tl.push([S.x,S.y,S.alt]);if(tl.length>400)tl.shift()}}
   if(S.phase==='rtb'&&o.type!=='wing'&&S.alt<=0){const dk=Math.hypot(S.x-M.air.x,S.y-M.air.y);S.landed=o.type==='balloon'?`Payload recovered by parachute ${fmt(dk)} km from ${M.air.icao}`:dk<5?`Airship landed at ${M.air.icao}`:`Airship landed in the open ${fmt(dk)} km from ${M.air.icao}, blown off during the descent; the ground crew walked it to a mast`;return end('landed')}
   if(S.phase==='station'&&o.type==='wing'&&S.alt<10000)return end('lost','The wing ran out of energy and descended below safe altitude. It glided to a recovery site.');
   if(S.x<-60||S.x>MAPW+60||S.y<-60||S.y>MAPH+60)return end('lost','The platform drifted out of the operating area and was brought down for recovery.');
@@ -1449,6 +1484,10 @@ function taskStep(dt,act,day,tH){
         taskEvent(`Emitter mapped: ${f.name}`,`Plume traced back to its stack: about ${fmt(e,1)} kt CO₂ a day (±20 %: the estimate depends on the wind speed used).`,f.x,f.y)})}}
   else if(Gs&&S.A.caps.gas&&!day&&Math.min(...[0,1].map(()=>Math.hypot(S.x-M.industry.x-M.industry.w/2,S.y-M.industry.y-M.industry.h/2)))<60)once('gasnight'+Math.floor(tH/24),'The emissions spectrometer measures sunlight absorbed by the gas: at night it cannot map anything. Use the dark hours for the search with thermal IR.')}
 // ---- incident response: calls for help arrive at set times after launch, each with a place, a priority and a deadline ----
+// trail display: the whole track, the last few hours fading out, or nothing
+let TRAIL=load('stratos_trail','fade');if(!['full','fade','off'].includes(TRAIL))TRAIL='fade';const TAILL=4000,MAPFADE=30,TRN={full:'Full',fade:'Fading',off:'Off'};
+function setTrail(m){TRAIL=m;save('stratos_trail',m);$$('.bTrail').forEach(b=>{b.firstChild.textContent='Trail: '+TRN[m]});if(S)drawMap()}
+const cycTrail=()=>setTrail({full:'fade',fade:'off',off:'full'}[TRAIL]);
 const PRIC={1:'#ff5f6d',2:'#ffc24b',3:'#6fe3ff'},INCS={comms:'mobile coverage (LTE/Wi-Fi)',search:'thermal IR or a camera',vessel:'radar, thermal IR or a camera',fire:'thermal IR or a camera',leak:'the emissions spectrometer (daylight)'};
 // where the thing really is (hidden until found) and where the operators are told to look
 function incTrue(c,tH){return c.k==='vessel'?{x:c.x+c.vx*(tH-c.ta),y:c.y+c.vy*(tH-c.ta)}:c.k==='search'?{x:c.hx,y:c.hy}:{x:c.x,y:c.y}}
@@ -1485,7 +1524,7 @@ function taskFrac(){const r={sv:0,fire:0,gas:0};if(!S)return r;if(S.sv)r.sv=S.sv
 function metric(){if(!S)return 0;const T=M.days*24-M.grace;if(S.inc){const W=S.inc.reduce((a,c)=>a+c.w,0);return S.inc.reduce((a,c)=>a+c.w*c.prog,0)/W}if(M.obj.type==='multi'){const f=taskFrac();return M.tasks.reduce((a,t)=>a+t.w*f[t.k],0)}
   if(M.obj.type==='detect'){const tH=S.t/3600,sp=S.ev.filter(e=>e.t<=tH&&(!e.a||e.t+e.len/(3.6*e.v)>=0));return sp.length?sp.filter(e=>e.det).length/sp.length:0}
   if(M.obj.type==='cover')return S.num/(M.targets.reduce((s,t)=>s+t.pop,0)*T*3600);return S.num/(T*3600)}
-function end(kind,why){sfx(kind==='lost'?'lose':'win');S.ended=true;$('#alertCard').hidden=true;running=false;document.body.classList.remove('flying');const m=metric(),st=M.stars.filter(x=>m>=x).length;if(st>(stars[M.id]||0)){stars[M.id]=st;save('stratos3_stars',stars)}
+function end(kind,why){sfx(kind==='lost'?'lose':'win');if(kind==='landed'&&scr==='out')wfx('thump');S.ended=true;$('#alertCard').hidden=true;running=false;document.body.classList.remove('flying');const m=metric(),st=M.stars.filter(x=>m>=x).length;if(st>(stars[M.id]||0)){stars[M.id]=st;save('stratos3_stars',stars)}
   const hrs=(S.t-S.launchT)/3600,lost=kind==='lost',k=M.obj.type==='incidents'?'of the incident value handled (priority-weighted)':M.obj.type==='multi'?'of the mission tasks done':M.obj.type==='cover'?'of person-hours connected':M.obj.type==='persist'?'of mission time on station':'of targets detected';
   $('#mbox').innerHTML=`<div class="stars" style="font-size:34px">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>${kind==='abort'?'Mission aborted':lost?'Vehicle lost':kind==='landed'?(st?'Landed · mission complete':'Landed · objective not met'):st?'Mission complete':'Objective not met'}</h2>${why?`<p class="bd">${why}</p>`:''}
    <p style="font-size:17px"><b>${fmt(m*100)} %</b> ${k} · ${fmt(M.stars[0]*100)} % needed for one star.</p>${kind==='landed'&&M.obj.type!=='detect'?`<p class="small mut">Scored over the whole ${M.days}-day mission window: time after landing counts as off station.</p>`:''}
@@ -1499,8 +1538,8 @@ function end(kind,why){sfx(kind==='lost'?'lose':'win');S.ended=true;$('#alertCar
    <div class="stat"><span>Light helicopter (~0.25 t CO₂/h)</span><span>${fmt(hrs*.25,1)} t CO₂</span></div><div class="stat"><span>Twin-turboprop patrol plane (~0.6 t CO₂/h)</span><span>${fmt(hrs*.6,1)} t CO₂</span></div>
    <p class="small mut">Rough, direct-fuel-only figures. HAPS still carry footprints from manufacturing, batteries, lifting gas and launch/recovery.</p>
    <p class="issue ok"><b>Lesson:</b> ${M.lesson}</p>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pri" id="mAir">Back to the airfield</button><button id="mHg">Back to hangar</button><button id="mBoard">Mission board</button></div>`;
-  $('#modal').classList.add('act');$('#mAir').onclick=()=>{closeModal();show('airfield')};$('#mHg').onclick=()=>{closeModal();show('hangar')};$('#mBoard').onclick=()=>{closeModal();show('missions')}}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pri" id="mBoard">Back to missions</button><button id="mAir">Fly it again</button><button id="mHg">Change the design</button></div>`;
+  $('#modal').classList.add('act');$('#mAir').onclick=()=>{closeModal();show('airfield')};$('#mHg').onclick=()=>{closeModal();show('hangar')};$('#mBoard').onclick=()=>{const id=M.id;closeModal();show('missions');mapPick(id)}}
 function closeModal(){$('#mbox').classList.remove('wide');$('#modal').classList.remove('act');delete $('#modal').dataset.menu}
 function toast(t){const d=document.createElement('div');d.textContent=t;Object.assign(d.style,{position:'fixed',left:'50%',bottom:'24px',transform:'translateX(-50%)',background:'#ffc24b',color:'#1a1200',padding:'8px 14px',borderRadius:'99px',zIndex:30,font:'600 13px Inter'});document.body.append(d);setTimeout(()=>d.remove(),1800)}
 
@@ -1516,7 +1555,7 @@ const FL=mkView('flight',$('#flStage'),55);FL.minD=5;FL.maxD=150000;FL.minPitch=
   const cg=new THREE.SphereGeometry(1,10,7),cm=mat('#ffffff',{transparent:true,opacity:.85,roughness:1});FL.cloudG=new THREE.InstancedMesh(cg,cm,140);FL.cloudG.frustumCulled=false;FL.world.add(FL.cloudG);
   {const d=new THREE.Object3D();for(let k=0;k<140;k++){d.scale.set(1500+hash(k,3,4)*3500,400+hash(k,4,4)*900,1500+hash(k,5,4)*3500);d.position.set((hash(k,1,4)*1.4-.2)*MAPW*1000,1500+hash(k,2,4)*7000,(hash(k,6,4)*1.4-.2)*MAPH*1000);d.updateMatrix();FL.cloudG.setMatrixAt(k,d.matrix)}}// one draw call instead of 140
   FL.rings=new THREE.Group();FL.world.add(FL.rings);FL.wpG=new THREE.Group();FL.world.add(FL.wpG);
-  FL.trailG=new THREE.BufferGeometry();FL.trailG.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3000*3),3));FL.trail=new THREE.Line(FL.trailG,new THREE.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:.7}));FL.trail.frustumCulled=false;FL.world.add(FL.trail);
+  FL.trailG=new THREE.BufferGeometry();FL.trailG.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3000*3),3));FL.trailG.setAttribute('color',new THREE.BufferAttribute(new Float32Array(3000*3),3));FL.trail=new THREE.Line(FL.trailG,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));FL.trail.frustumCulled=false;FL.world.add(FL.trail);
   FL.evPts=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({size:7,sizeAttenuation:false,vertexColors:true,fog:false,depthTest:false}));FL.evPts.frustumCulled=false;FL.world.add(FL.evPts);
   FL.cable=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(1,1,1)]),new THREE.LineBasicMaterial({color:'#ffe27a'}));FL.cable.frustumCulled=false;FL.cable.visible=false;s.add(FL.cable);
   FL.vh=new THREE.Group();s.add(FL.vh);FL.carrier=new THREE.Group();{const e=new THREE.Mesh(new THREE.SphereGeometry(12,28,18),MT.env);e.scale.y=1.25;e.position.y=60;FL.carrier.add(e);const l=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,40,4),MT.gray);l.position.y=28;FL.carrier.add(l)}FL.carrier.visible=false;s.add(FL.carrier)}
@@ -1534,7 +1573,7 @@ function flight3dReset(){if(FL.ground)FL.world.remove(FL.ground);
   FL.rings.clear();FL.ringM={};for(const c of Object.keys(S.A.caps)){const r=new THREE.Mesh(new THREE.RingGeometry(.985,1,128),new THREE.MeshBasicMaterial({color:CAPC[c],transparent:true,opacity:.9,side:THREE.DoubleSide,fog:false,depthTest:false}));r.rotation.x=-Math.PI/2;r.renderOrder=3;
     const dk=new THREE.Mesh(new THREE.CircleGeometry(1,96),new THREE.MeshBasicMaterial({color:CAPC[c],transparent:true,opacity:.1,side:THREE.DoubleSide,fog:false,depthTest:false}));dk.rotation.x=-Math.PI/2;dk.renderOrder=2;FL.rings.add(r,dk);FL.ringM[c]=[r,dk]}
   if(FL.gasP){FL.world.remove(FL.gasP);FL.gasP=null}if(M.industry){const I=M.industry,cv=document.createElement('canvas');cv.width=S.gas.nx;cv.height=S.gas.ny;const t=new THREE.CanvasTexture(cv);FL.gasP=new THREE.Mesh(new THREE.PlaneGeometry(I.w*1000,I.h*1000),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12}));FL.gasP.rotation.x=-Math.PI/2;FL.gasP.position.set((I.x+I.w/2)*1000,30,(I.y+I.h/2)*1000);FL.gasP.renderOrder=1;FL.world.add(FL.gasP)}
-  FL.envK=null;syncPodBtn();rebuildWP3d()}
+  FL.envK=null;syncPodBtn();cmdUI();rebuildWP3d();if(innerWidth<=900&&!$('#feedOv').classList.contains('min'))$('#feedMin').click()}
 // Wing flex: every vertex outboard of the root rises with the square of its span station, scaled by the load factor — long HAPS wings visibly bow upward in flight.
 function setupFlex(g,cx,half){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),v=new THREE.Vector3(),rig=new Set();
   FL.flexR=[];for(const pr of g.userData.props||[]){pr.traverse(o=>rig.add(o));v.setFromMatrixPosition(pr.matrixWorld).applyMatrix4(inv);FL.flexR.push({o:pr,y0:pr.position.y,s:(v.x-cx)/half})}
@@ -1576,7 +1615,14 @@ function updateFlight3d(dtR){if(!S)return;const tH=S.t/3600,s=S.sun||sun(M.lat,d
   FL.px=px;FL.py=py;if(camMode==='pod')podCam(tH);
   else{FL.orb.tgt.set(0,0,0);applyOrbit(FL);const nr=clamp(FL.orb.dist*.02,.05,150);if(Math.abs(FL.camera.near-nr)>nr*.25){FL.camera.near=nr;FL.camera.updateProjectionMatrix()}}
   for(const[c,[r,dk]]of Object.entries(FL.ringM||{})){const on=S.active[c],rr=(on||S.A.caps[c].r*Math.max(S.alt,1)/20000)*1000;r.visible=dk.visible=S.alt>1000&&!(c==='ais'&&rr>200000);r.scale.set(rr,rr,1);dk.scale.set(rr,rr,1);r.position.set(S.x*1000,60,S.y*1000);dk.position.copy(r.position);r.material.opacity=on?.9:.3;dk.material.opacity=on?.1:0}
-  const tp=FL.trailG.attributes.position;S.trail.forEach((p,i)=>tp.setXYZ(i,p[0]*1000,p[2],p[1]*1000));tp.setXYZ(S.trail.length,S.x*1000,S.alt,S.y*1000);tp.needsUpdate=true;FL.trailG.setDrawRange(0,S.trail.length+1);
+  // trail: additive blending, so fading a vertex colour to black fades that part of the line out
+  {const tp=FL.trailG.attributes.position,tc=FL.trailG.attributes.color;let n=0;
+   if(TRAIL==='full'){for(const p of S.trail){tp.setXYZ(n,p[0]*1000,p[2],p[1]*1000);tc.setXYZ(n,1,1,1);n++}tp.setXYZ(n,S.x*1000,S.alt,S.y*1000);tc.setXYZ(n,1,1,1);n++}
+   else if(TRAIL==='fade'){// walk back from the vehicle along the dense tail until TAILL metres are used up
+     const pts=[[S.x*1000,S.alt,S.y*1000,1]];let d=0;for(let i=S.tail.length-1;i>=0;i--){const q=S.tail[i],r=pts[pts.length-1],x=q[0]*1000,y=q[2],z=q[1]*1000,seg=Math.hypot(x-r[0],y-r[1],z-r[2]);
+       if(d+seg>=TAILL){const f=(TAILL-d)/seg;pts.push([r[0]+(x-r[0])*f,r[1]+(y-r[1])*f,r[2]+(z-r[2])*f,0]);break}d+=seg;pts.push([x,y,z,1-d/TAILL])}
+     for(let i=pts.length-1;i>=0;i--){const q=pts[i],a=q[3]*q[3];tp.setXYZ(n,q[0],q[1],q[2]);tc.setXYZ(n,a,a,a);n++}}
+   tp.needsUpdate=tc.needsUpdate=true;FL.trailG.setDrawRange(0,n);FL.trail.visible=n>1}
   const pod=camMode==='pod',pm=FL.podMode,irV=pod&&pm==='ir';
   const pts=[],cl=[];for(const e of S.ev){const p=evPos(e,tH);if(!p)continue;pts.push(p.x*1000,80,p.y*1000);_c.set(irV&&!e.a?'#ffffff':e.a?(e.det?(e.dark?'#ff5f6d':'#49d3f2'):'#dfe6ff'):(e.det?'#ff7a59':'#ffb08a'));cl.push(_c.r,_c.g,_c.b)}
   // hikers: shown once found, or in the payload camera when its sensor can actually see them (body heat in IR, people in daylight EO)
@@ -1630,7 +1676,7 @@ function syncPodBtn(){const ok=!!S&&podModes().length>0;$$('[data-cam="pod"]').f
 function setCam(m){if(m==='pod'&&(!S||!podModes().length)){toast('No camera or imaging payload on this vehicle');return}const was=camMode;camMode=m;if(was==='pod'&&m!=='pod')podOff();if(m==='pod'){$('#podHud').hidden=false;$('#vtag').textContent='Payload video';podOn()}if(m==='chase'){FL.orb.dist=FL.vsize*1.8;FL.orb.pitch=.2;FL.camOff=0}else if(m==='high'){FL.highD=60000}else FL.orb.dist=Math.max(Math.min(FL.orb.dist,FL.vsize*6),FL.vsize*2);$$('[data-cam]').forEach(b=>b.classList.toggle('on',b.dataset.cam===m))}
 // Two separate worlds: the OUTSIDE VIEW is a simulation camera nobody has in real life; the GROUND STATION shows only what the radio link delivers.
 let scr='out';
-function setScr(m){scr=m;document.body.dataset.scr=m;$('#gcs').hidden=m!=='gcs';if(m==='gcs'&&S){gcsT=0;syncCmd();syncPlanUI();updateHUD();drawMap()}}
+function setScr(m){scr=m;document.body.dataset.scr=m;$('#gcs').hidden=m!=='gcs';{const tb=$('#timeBar');if(!tb.home)tb.home=tb.parentNode;const to=m==='gcs'?$('#gTime'):tb.home;if(tb.parentNode!==to)to.appendChild(tb)}if(m==='gcs'&&S){gcsT=0;syncCmd();syncPlanUI();updateHUD();drawMap()}}
 function setWarp(i){warpI=clamp(i,0,WARPS.length-1);updateHUD()}
 function togglePause(){if(!S||S.ended)return;running=!running;$('#bPause').textContent=running?'Pause':'Resume'}
 $$('[data-cam]').forEach(b=>b.onclick=()=>{setScr('out');setCam(b.dataset.cam)});$$('[data-scr]').forEach(b=>b.onclick=()=>setScr(b.dataset.scr));
@@ -1640,7 +1686,8 @@ $('#bPause').onclick=togglePause;$('#bMenu').onclick=()=>openMenu();$('#wUp').on
 addEventListener('keydown',e=>{if(view!=='flight'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('#modal').classList.contains('act'))return;const k=e.key.toLowerCase();
   if(k==='1'||k==='2'||k==='3'||k==='4'){setScr('out');setCam(['chase','high','free','pod'][+k-1])}else if(k==='g'||k==='m')setScr(scr==='gcs'?'out':'gcs');else if(k==='v')setScr('out');else if(k==='escape')openMenu();
   else if(k===' '){e.preventDefault();togglePause()}else if(k===']'||k==='.')setWarp(warpI+1);else if(k==='['||k===',')setWarp(warpI-1);
-  else if((e.ctrlKey||e.metaKey)&&k==='z'&&scr==='gcs'){e.preventDefault();undoDraft()}});
+  else if(k==='t'){cycTrail();ui('click')}else if((e.ctrlKey||e.metaKey)&&k==='z'&&scr==='gcs'){e.preventDefault();undoDraft()}});
+$$('.bTrail').forEach(b=>b.onclick=cycTrail);setTrail(TRAIL);
 
 let menuWas=null;
 function openMenu(){if(!live())return;menuWas=running;running=false;$('#bPause').textContent='Resume';
@@ -1695,7 +1742,11 @@ function drawMap0(){if(!M||!terrainCv)return;const c=mc,L=live();if(L&&(!TM||TM.
   c.fillStyle='#fff';c.fillRect(M.air.x*PX-10,M.air.y*PX-2,20,4);label(M.air.x,M.air.y+6,M.air.icao);
   if(T){// wind arrows: model winds at the vehicle's altitude, refreshed each half hour of sim time so they do not flicker
     c.drawImage(windLayer(Math.max(T.alt,500),Math.floor(tH*2)/2),0,0);
-    c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=1.5;c.beginPath();let tn=0;for(const p of S.trail){if(p[3]>T.t)break;tn++?c.lineTo(p[0]*PX,p[1]*PX):c.moveTo(p[0]*PX,p[1]*PX)}if(tn)c.lineTo(T.x*PX,T.y*PX);c.stroke();
+    c.lineWidth=1.5;if(TRAIL==='full'){c.strokeStyle='rgba(255,255,255,.65)';c.beginPath();let tn=0;for(const p of S.trail){if(p[3]>T.t)break;tn++?c.lineTo(p[0]*PX,p[1]*PX):c.moveTo(p[0]*PX,p[1]*PX)}if(tn)c.lineTo(T.x*PX,T.y*PX);c.stroke()}
+    else if(TRAIL==='fade'){// on the map the tail is longer (MAPFADE km) so it is still visible at map scale
+      let k=0;while(k<S.trail.length&&S.trail[k][3]<=T.t)k++;let px=T.x,py=T.y,d=0;
+      for(let i=k-1;i>=0&&d<MAPFADE;i--){const q=S.trail[i],seg=Math.hypot(q[0]-px,q[1]-py),a0=1-d/MAPFADE,d1=Math.min(MAPFADE,d+seg),qx=seg?px+(q[0]-px)*(d1-d)/seg:q[0],qy=seg?py+(q[1]-py)*(d1-d)/seg:q[1];
+        c.strokeStyle=`rgba(255,255,255,${(.65*a0).toFixed(3)})`;c.beginPath();c.moveTo(px*PX,py*PX);c.lineTo(qx*PX,qy*PX);c.stroke();d=d1;px=qx;py=qy}}
     for(const[cap,r]of Object.entries(S.A.caps)){const on=S.link&&S.active[cap],rr=on||r.r*Math.max(T.alt,1)/20000;if(cap==='ais'&&rr>150)continue;c.beginPath();c.arc(T.x*PX,T.y*PX,rr*PX,0,Math.PI*2);c.strokeStyle=CAPC[cap];c.globalAlpha=on?.9:.3;c.setLineDash(on?[]:[4,6]);c.lineWidth=2;c.stroke();c.globalAlpha=1;c.setLineDash([])}}
   const poly=(pts,col,w,dash)=>{if(pts.length<2)return;c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x*PX,p.y*PX):c.moveTo(p.x*PX,p.y*PX));c.stroke();c.setLineDash([])};
   const mark=(w,i,fill,stroke,txt,al)=>{c.globalAlpha=al;c.beginPath();c.arc(w.x*PX,w.y*PX,11,0,Math.PI*2);c.fillStyle=fill;c.fill();c.lineWidth=2;c.strokeStyle=stroke;c.stroke();c.fillStyle=txt;c.font='700 12px Inter';c.textAlign='center';c.fillText(i+1,w.x*PX,w.y*PX+4);c.textAlign='left';c.globalAlpha=1};
@@ -1746,6 +1797,10 @@ function syncCmd(){$$('[data-ap]').forEach(b=>{b.classList.toggle('on',b.dataset
   const pd=planDirty(),n=pendDiff().length+(pd?1:0);$('#pendN').textContent=n?`· ${n} change${n>1?'s':''} staged`:'· in sync with the vehicle';$('#bUplink').disabled=!n||upBusy;$('#bRevert').disabled=!n||upBusy;
   $('#pendList').innerHTML=(pd?`<div>• Mission plan: ${route.length} → <b>${DR.pts.length} WP</b>${DR.loop!==loop?`, loop ${DR.loop?'on':'off'}`:''}</div>`:'')+pendDiff().map(k=>`<div>• ${CMDN[k]}: ${fmtCmd(k,AP[k])} → <b>${fmtCmd(k,PEND[k])}</b></div>`).join('')+(live()?planWarn():[]).map(w=>`<div class="wn">⚠ ${w}</div>`).join('')}
 $$('[data-ap]').forEach(b=>b.onclick=()=>{PEND.mode=b.dataset.ap;syncCmd()});
+// Commands that make sense depend on the vehicle: a free balloon steers only by choosing which wind layer to ride
+function cmdUI(){const bl=S&&S.A.type==='balloon',q=k=>$(`[data-ap="${k}"]`);q('route').textContent=bl?'Drift to route':'Fly route';q('hold').textContent=bl?'Station-keep':'Hold here';q('orbit').style.display=bl?'none':'';
+  q('rtb').textContent=bl?'⤓ Cut down: payload lands by parachute':'⤓ Return to base & land';for(const e of[$('#apSpd'),$('#apOrb'),$('#apSpdV').parentNode,$('#apOrbV').parentNode])e.style.display=bl?'none':'';
+  $('#apNote').hidden=!bl}
 ['#apFloor','#apCeil','#apSpd','#apOrb'].forEach(q=>$(q).oninput=()=>{PEND.floor=+$('#apFloor').value;PEND.ceil=Math.max(+$('#apCeil').value,PEND.floor+500);PEND.spd=$('#apSpd').value/100;PEND.orbR=+$('#apOrb').value;syncCmd()});
 $('#apNight').onclick=()=>{PEND.night=!PEND.night;syncCmd()};$('#apEcon').onclick=()=>{PEND.econ=!PEND.econ;syncCmd()};
 $('#bRevert').onclick=()=>{PEND={...AP};resetDraft();syncCmd();drawMap()};
@@ -1794,8 +1849,9 @@ function casList(){const o=S.A,T=TM,L=[],add=(k,l,t,p)=>L.push({k,l,t,p});if(S.e
 
 // ================= sound: ground-station tones, synthesised with Web Audio (no files to load) =================
 // Only the control room makes sound: a stratospheric platform 20 km up is silent to its operators, who hear their consoles.
-const SND={on:localStorage.getItem('stratos_snd')!=='0',ctx:null,last:{}};
-function sndCtx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SND.ctx=new C();SND.bus=SND.ctx.createGain();SND.bus.gain.value=.35;SND.bus.connect(SND.ctx.destination)}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+const SND=Object.assign({on:localStorage.getItem('stratos_snd')!=='0',ui:true,alert:true,world:true,vol:.7},load('stratos_snd2',{}),{ctx:null,last:{}});
+const sndSave=()=>save('stratos_snd2',{on:SND.on,ui:SND.ui,alert:SND.alert,world:SND.world,vol:SND.vol});
+function sndCtx(){if(!SND.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SND.ctx=new C();SND.bus=SND.ctx.createGain();SND.bus.gain.value=.5*SND.vol;SND.bus.connect(SND.ctx.destination)}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
 addEventListener('pointerdown',()=>{if(SND.on)sndCtx()},{once:true});addEventListener('keydown',()=>{if(SND.on)sndCtx()},{once:true});
 function tone(f,t0,d,type='sine',g=.5,f2){const c=SND.ctx,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
   a.gain.setValueAtTime(0,t0);a.gain.linearRampToValueAtTime(g,t0+.008);a.gain.setValueAtTime(g,t0+Math.max(.01,d-.04));a.gain.exponentialRampToValueAtTime(.0005,t0+d);o.connect(a);a.connect(SND.bus);o.start(t0);o.stop(t0+d+.02)}
@@ -1809,9 +1865,50 @@ const SFX={
   mcack:t=>{tone(1400,t,.03,'square',.12);tone(1000,t+.06,.05,'square',.12)},// operator acknowledged the caution lights
   win:t=>{[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.13,.3,'triangle',.4))},
   lose:t=>{[392,330,262].forEach((f,i)=>tone(f,t+i*.2,.38,'triangle',.4))}};
-function sfx(k){if(!SND.on||!S)return;const now=performance.now(),gap=k==='warn'||k==='caution'?1500:250;if(now-(SND.last[k]||0)<gap)return;SND.last[k]=now;const c=sndCtx();if(!c||c.state!=='running')return;SFX[k](c.currentTime+.02)}
-function syncSnd(){const b=$('#bSnd');b.textContent=SND.on?'🔊 Sound':'🔇 Muted';b.classList.toggle('off',!SND.on);b.setAttribute('aria-pressed',SND.on)}
-$('#bSnd').onclick=()=>{SND.on=!SND.on;localStorage.setItem('stratos_snd',SND.on?'1':'0');syncSnd();if(SND.on){sndCtx();const c=SND.ctx;if(c)setTimeout(()=>SFX.ack(c.currentTime+.02),60)}};syncSnd();
+function sfx(k){if(!SND.on||!SND.alert||!S)return;const now=performance.now(),gap=k==='warn'||k==='caution'?1500:250;if(now-(SND.last[k]||0)<gap)return;SND.last[k]=now;const c=sndCtx();if(!c||c.state!=='running')return;SFX[k](c.currentTime+.02)}
+function syncSnd(){const b=$('#bSnd');b.innerHTML=SND.on?'🔊<span class="hl"> Sound</span>':'🔇<span class="hl"> Muted</span>';b.classList.toggle('off',!SND.on);b.setAttribute('aria-pressed',SND.on)}
+$('#bSnd').onclick=e=>{e.stopPropagation();const m=$('#sndMenu');m.hidden=!m.hidden;if(!m.hidden){$('#sOn').checked=SND.on;$('#sVol').value=Math.round(SND.vol*100);$('#sUi').checked=SND.ui;$('#sAl').checked=SND.alert;$('#sWo').checked=SND.world}};
+addEventListener('click',e=>{const m=$('#sndMenu');if(!m.hidden&&!m.contains(e.target)&&e.target!==$('#bSnd'))m.hidden=true});
+$('#sOn').onchange=()=>{SND.on=$('#sOn').checked;localStorage.setItem('stratos_snd',SND.on?'1':'0');sndSave();syncSnd();if(SND.on)sndCtx()};
+$('#sVol').oninput=()=>{SND.vol=$('#sVol').value/100;sndSave();if(SND.bus)SND.bus.gain.setTargetAtTime(.5*SND.vol,SND.ctx.currentTime,.05)};
+$('#sUi').onchange=()=>{SND.ui=$('#sUi').checked;sndSave()};$('#sAl').onchange=()=>{SND.alert=$('#sAl').checked;sndSave()};$('#sWo').onchange=()=>{SND.world=$('#sWo').checked;sndSave()};syncSnd();
+
+// ---- interface sounds: short, quiet console clicks ----
+const UIFX={click:t=>{tone(2300,t,.016,'square',.05);tone(1150,t+.004,.03,'sine',.07)},
+  pri:t=>{tone(660,t,.05,'triangle',.16);tone(990,t+.045,.08,'triangle',.13)},
+  nav:t=>{tone(520,t,.07,'sine',.13,780)},tick:t=>{tone(3200,t,.007,'square',.025)},
+  up:t=>{tone(700,t,.05,'sine',.11,1050)},down:t=>{tone(1050,t,.05,'sine',.11,700)},
+  snap:t=>{tone(150,t,.1,'sine',.32,70);tone(1900,t,.018,'square',.05)},unsnap:t=>{tone(320,t,.09,'triangle',.18,120)},
+  hover:t=>{tone(1900,t,.022,'sine',.035)},open:t=>{tone(392,t,.12,'triangle',.16);tone(587,t+.08,.2,'triangle',.14)}};
+function ui(k){if(!SND.on||!SND.ui)return;const now=performance.now();if(now-(SND.last['ui'+k]||0)<(k==='tick'?55:k==='hover'?90:35))return;SND.last['ui'+k]=now;const c=sndCtx();if(!c||c.state!=='running')return;UIFX[k](c.currentTime+.005)}
+document.addEventListener('click',e=>{const b=e.target.closest('button,.mcard,[role=button],summary,input[type=checkbox],input[type=radio]');if(!b||b.disabled)return;
+  if(b.id==='wUp')ui('up');else if(b.id==='wDn')ui('down');else if(b.closest('nav'))ui('nav');else if(b.classList.contains('pri'))ui('pri');else ui('click')},true);
+document.addEventListener('input',e=>{if(e.target.type==='range')ui('tick')},true);
+
+// ---- world (diegetic) sounds: what a microphone on the outside camera would hear ----
+function wInit(){const c=sndCtx();if(!c||SND.w)return;const N=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const W={N},bus=c.createGain();bus.connect(SND.bus);const src=r=>{const b=c.createBufferSource();b.buffer=N;b.loop=true;b.playbackRate.value=r;b.start();return b},g=()=>{const x=c.createGain();x.gain.value=0;x.connect(bus);return x};
+  W.g1=g();W.bp=c.createBiquadFilter();W.bp.type='bandpass';W.bp.Q.value=.6;W.bp.frequency.value=500;src(1).connect(W.bp);W.bp.connect(W.g1);// rushing air
+  W.g2=g();const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=110;src(.5).connect(lp);lp.connect(W.g2);// buffeting / rumble
+  W.g3=g();const lp3=c.createBiquadFilter();lp3.type='lowpass';lp3.frequency.value=320;src(.8).connect(lp3);lp3.connect(W.g3);// room tone: control room fans, hangar
+  W.g4=g();const lp4=c.createBiquadFilter();lp4.type='lowpass';lp4.frequency.value=900;lp4.connect(W.g4);W.o1=c.createOscillator();W.o1.type='sawtooth';W.o1.frequency.value=60;W.o1.connect(lp4);W.o1.start();
+  W.o2=c.createOscillator();W.o2.type='square';W.o2.frequency.value=121;const g2=c.createGain();g2.gain.value=.25;W.o2.connect(g2);g2.connect(lp4);W.o2.start();// propeller blade-pass hum
+  SND.w=W}
+const wSet=(a,v,tc=.35)=>a.setTargetAtTime(v,SND.ctx.currentTime,tc);let wT=0;
+function worldAudio(now){if(now-wT<100)return;wT=now;const c=SND.ctx;if(!c||c.state!=='running')return;const on=SND.on&&SND.world&&document.visibilityState==='visible';if(!SND.w){if(!on)return;wInit()}
+  const W=SND.w;let wind=0,rum=0,room=0,prop=0,pf=60,bpF=500;
+  if(on){if(view==='flight'&&S&&!S.ended){if(scr==='gcs')room=.06;else if(camMode!=='pod'){const o=S.A,rr=Math.sqrt(isa(S.alt).rho/1.225),near=camMode==='chase'?1:camMode==='high'?.03:clamp(FL.vsize*2/Math.max(1,FL.orb.dist),.03,1),wf=(S.wpEff||WARPS[warpI])>100||!running?.35:1;
+      // a balloon drifts with the air around it, so there is almost no airflow to hear; wings and airships push through it
+      const V=o.type==='balloon'?(S.phase==='rtb'?6:Math.abs(S.climb||0)):(S.V||0);
+      wind=wf*near*(rr*clamp(V/22,0,1.2)*.35+.035*rr);bpF=280+V*22;rum=wf*near*(rr*clamp((S.nNow||1)-1,0,1)*.7+(S.alt<2500?.07:0));
+      if(o.type!=='balloon'&&o.pmax&&S.phase!=='carried'){const f=clamp((S.Pp||0)/o.pmax,0,1);prop=wf*near*rr*(.04+.26*f);pf=38+95*f}}}
+    else if(view==='airfield'&&A&&M){const sw=(wxAt(launchH)||{}).surf||2;wind=.05+clamp(sw/10,0,1)*.18;bpF=240+sw*30;const P=AF.anim&&AF.anim.p;if(P&&A.pmax&&A.type!=='balloon'){prop=.22;pf=70+(P.as||P.gs||0)*4}}
+}
+  wSet(W.g1.gain,wind);wSet(W.bp.frequency,bpF,.5);wSet(W.g2.gain,rum);wSet(W.g3.gain,room);wSet(W.g4.gain,prop);wSet(W.o1.frequency,pf,.4);wSet(W.o2.frequency,pf*2.03,.4)}
+// one-off world sounds: release of the launch restraint, the cut-down squib, touchdown
+function wfx(k){if(!SND.on||!SND.world)return;const c=sndCtx();if(!c||c.state!=='running')return;if(!SND.w)wInit();const t=c.currentTime+.02;
+  const burst=(f0,f1,d,g,type='highpass')=>{const b=c.createBufferSource();b.buffer=SND.w.N;const f=c.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);const a=c.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.03);a.gain.exponentialRampToValueAtTime(.0005,t+d);b.connect(f);f.connect(a);a.connect(SND.bus);b.start(t);b.stop(t+d+.05)};
+  if(k==='release'){burst(2400,300,1.1,.35);tone(180,t,.12,'sine',.25,90)}else if(k==='cut'){tone(1700,t,.03,'square',.2);burst(3000,500,.7,.3)}else if(k==='thump'){tone(95,t,.3,'sine',.5,40);burst(800,120,.4,.25,'lowpass')}}
 
 // ================= event board: every caution, warning and task event, kept with its time so it can be handled later =================
 let evFilter='all';
@@ -1989,6 +2086,7 @@ function frame(now){const dtR=tick();
   const fdt=now-(frLast||now);frLast=now;if(fdt>0&&fdt<100&&document.visibilityState==='visible'&&VW[view])frEMA=lerp(frEMA,fdt,.05);
   if(now-frChk>2000){frChk=now;if(frEMA>30&&Rn.getPixelRatio()>1){Rn.setPixelRatio(Math.max(1,Rn.getPixelRatio()-.25));resize();frEMA=16}}
   if(view!==frView){frView=view;shadowDirty()}if(view==='airfield'&&AF.anim)shadowDirty();
+  try{worldAudio(now)}catch(err){}
   try{if(view==='hangar'){applyOrbit(HG);Rn.render(HG.scene,HG.camera)}
   else if(view==='airfield'){if(AF.anim)launchFrame(true);if(SONDE.anim)sondeFrame();applyOrbit(AF);Rn.render(AF.scene,AF.camera);if(AF.anim&&AF.anim.ready)finishLaunch(true)}
   else if(view==='flight'&&S){if(scr==='out'){updateFlight3d(dtR);Rn.render(FL.scene,FL.camera)}if(now-lastUi>150){lastUi=now;updateHUD();drawMap()}}}catch(err){console.error(err)}
@@ -2042,7 +2140,7 @@ $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));$('#modal').onclic
 function renderMissions(){$('#mgrid').innerHTML=MISSIONS.map(m=>{const st=stars[m.id]||0;return`<div class="mcard" data-m="${m.id}" tabindex="0" role="button"><canvas class="mprev" width="400" height="300" aria-label="Mission map preview"></canvas><div class="tags"><span class="tag">${m.kind}</span><span class="tag">${Math.abs(m.lat)}°${m.lat>=0?'N':'S'} · day ${m.doy}</span><span class="tag">${m.days} days</span>${m.sandbox?'':`<span class="tag">$${fmt(m.budget)}k</span>`}</div><h3>${m.name}</h3><div class="small mut">${m.brief}</div><div class="stars" aria-label="${st} of 3 stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div></div>`}).join('');
   // draw previews one per tick so the menu appears instantly
   const cards=[...$$('.mcard')];let pi=0;const nx=()=>{if(pi>=cards.length)return;const cd=cards[pi++];drawPreview(MISSIONS.find(m=>m.id===cd.dataset.m),cd.querySelector('.mprev'));setTimeout(nx,0)};setTimeout(nx,0);
-  $$('.mcard').forEach(c=>{const go=()=>selectMission(c.dataset.m);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});$('#galN').textContent=`${MISSIONS.length} missions · swipe, drag or use the arrows`;galSync()}
+  $$('.mcard').forEach(c=>{const go=()=>selectMission(c.dataset.m);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter')go()}});galSync();renderPins()}
 // mission gallery: touch swipes natively; mouse drags, the wheel and the arrows scroll it too, and it snaps card by card
 {const g=$('#mgrid');let d=null;
   g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,l:g.scrollLeft,m:false}});
@@ -2051,10 +2149,13 @@ function renderMissions(){$('#mgrid').innerHTML=MISSIONS.map(m=>{const st=stars[
   g.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();g.scrollBy({left:e.deltaY>0?g.clientWidth*.5:-g.clientWidth*.5,behavior:'smooth'})}},{passive:false});
   $('#galL').onclick=()=>g.scrollBy({left:-g.clientWidth*.8,behavior:'smooth'});$('#galR').onclick=()=>g.scrollBy({left:g.clientWidth*.8,behavior:'smooth'});g.addEventListener('scroll',()=>galSync(),{passive:true})}
 function galSync(){const g=$('#mgrid');$('#galL').disabled=g.scrollLeft<4;$('#galR').disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
-function selectMission(id){M=MISSIONS.find(m=>m.id===id);S=null;running=false;route=[];loop=false;launchH=6;terrainFor=null;endTut();
+// each mission keeps its own design: the first visit opens the recommended vehicle, later visits reopen what you built there
+const MDES=load('stratos_mdes',{});
+addEventListener('pagehide',()=>{if(M&&!M.tut&&V.parts.length&&!V.tut){MDES[M.id]=serial();save('stratos_mdes',MDES)}});
+function selectMission(id){if(M&&!M.tut&&V.parts.length&&!V.tut){MDES[M.id]=serial();save('stratos_mdes',MDES)}M=MISSIONS.find(m=>m.id===id);S=null;running=false;route=[];loop=false;launchH=6;terrainFor=null;endTut();
   DR={pts:[],loop:false};planUndo=[];palCat='struct';TM=null;syncPlanUI();makeTerrain();
-  if(M.tut){deserial(JSON.parse(JSON.stringify(TRAINER)));$('#dname').value=V.name;HG.framed=0;launchM.wing='dolly';show('hangar');startTut();return}
-  if(!V.parts.length){deserial(JSON.parse(JSON.stringify(PREMADE[M.pre])));$('#dname').value=V.name;HG.framed=0;toast(`Loaded “${V.name}” as a starting point`)}
+  if(M.tut){deserial(JSON.parse(JSON.stringify(TRAINER)));V.tut=1;$('#dname').value=V.name;HG.framed=0;launchM.wing='dolly';show('hangar');startTut();return}
+  {const mine=MDES[M.id];deserial(JSON.parse(JSON.stringify(mine||PREMADE[M.pre??0])));$('#dname').value=V.name;HG.framed=0;if(!mine)toast(`Loaded “${V.name}”, the recommended starting point`)}
   show('hangar')}
 
 // ================= academy & hero =================
@@ -2072,13 +2173,49 @@ const ACAD=[
  ['Privacy and ethics','Persistent wide-area surveillance is powerful. Responsible programmes limit resolution over homes, define what is monitored and why, control data access and retention, and accept public oversight.'],
  ['Real programmes','Airbus Zephyr (25 m, ~75 kg; ~64-day flight in 2022), BAE/Prismatic PHASA-35, AeroVironment/SoftBank Sunglider, Thales Alenia Stratobus and Sceye airships, and Loon balloons. The ITU identified radio bands for HAPS base stations at WRC-19 and WRC-23.']];
 $('#acad').innerHTML=ACAD.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
-(function hero(){const cv=$('#heroCv');cv.width=1600;cv.height=880;const c=cv.getContext('2d');c.scale(1600/720,880/400);const W=720,H=400,g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070c24');g.addColorStop(.55,'#1d2a6b');g.addColorStop(.82,'#6b4a86');g.addColorStop(1,'#ffb36b');c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<90;i++)c.fillRect(hash(i,3,1)*W,hash(i,4,1)*H*.5,1.4,1.4);
-  c.fillStyle='#141c40';c.beginPath();c.ellipse(W/2,H+900,W*1.5,960,0,0,Math.PI*2);c.fill();c.strokeStyle='rgba(120,200,255,.5)';c.lineWidth=3;c.beginPath();c.ellipse(W/2,H+900,W*1.5,960,0,Math.PI*1.2,Math.PI*1.8);c.stroke();
-  c.strokeStyle='rgba(255,255,255,.15)';c.setLineDash([4,8]);c.lineWidth=1;c.beginPath();c.moveTo(0,H*.62);c.lineTo(W,H*.62);c.stroke();c.setLineDash([]);c.fillStyle='rgba(255,255,255,.55)';c.font='13px Inter';c.fillText('20 km — HAPS layer',14,H*.62-8);
-  c.save();c.translate(250,36);c.scale(.66,.66);let x=150,y=150;const bg=c.createRadialGradient(x-20,y-25,5,x,y,55);bg.addColorStop(0,'#fff');bg.addColorStop(1,'#9c90d8');c.fillStyle=bg;c.beginPath();c.ellipse(x,y,55,50,0,0,Math.PI*2);c.fill();c.strokeStyle='#cfd8f5';c.beginPath();c.moveTo(x-15,y+48);c.lineTo(x,y+90);c.lineTo(x+15,y+48);c.stroke();c.fillStyle='#ffc24b';c.fillRect(x-6,y+90,12,10);
-  x=380;y=110;c.fillStyle='#8a9ad0';c.beginPath();c.moveTo(x+70,y);c.lineTo(x+105,y-28);c.lineTo(x+98,y);c.lineTo(x+105,y+28);c.fill();const ag=c.createLinearGradient(0,y-30,0,y+30);ag.addColorStop(0,'#fff');ag.addColorStop(1,'#8c98c8');c.fillStyle=ag;c.beginPath();c.ellipse(x,y,100,30,0,0,Math.PI*2);c.fill();
-  x=560;y=225;c.save();c.translate(x,y);c.rotate(-.08);c.fillStyle='#d9def0';c.fillRect(-120,-5,240,10);c.fillStyle='#13407a';for(let k=-110;k<105;k+=22)c.fillRect(k,-3,18,6);c.fillStyle='#d9def0';c.fillRect(-3,-5,6,50);c.fillRect(-20,40,40,4);c.restore();c.restore()})();
+// ================= world map of missions =================
+// Hand-simplified coastlines (lon, lat). Low detail on purpose: a game map, not a chart.
+const LANDS=[
+ [[-168,66],[-162,70],[-156,71],[-140,70],[-128,70],[-115,68],[-100,68],[-95,72],[-85,70],[-82,66],[-90,63],[-94,58],[-88,56],[-80,52],[-79,58],[-72,61],[-65,60],[-60,55],[-56,52],[-60,47],[-66,44],[-70,42],[-74,40],[-76,35],[-81,31],[-80,26],[-82,25],[-83,29],[-89,30],[-95,29],[-97,26],[-97,21],[-94,18],[-90,21],[-87,21],[-88,16],[-84,15],[-83,10],[-79,9],[-77,8],[-81,7],[-86,12],[-92,15],[-96,16],[-105,20],[-108,25],[-112,30],[-114,31],[-112,27],[-110,23],[-112,25],[-115,28],[-117,32],[-121,35],[-124,40],[-124,46],[-123,49],[-128,51],[-133,56],[-137,59],[-142,60],[-150,61],[-153,58],[-158,57],[-162,55],[-165,60],[-166,64]],
+ [[-73,78],[-60,82],[-35,83],[-20,80],[-20,72],[-24,69],[-35,65],[-43,60],[-50,64],[-54,68],[-58,75],[-68,77]],
+ [[-78,63],[-64,63],[-62,67],[-72,71],[-82,73],[-90,72],[-85,68]],
+ [[-80,9],[-75,11],[-72,12],[-64,10],[-60,8],[-55,6],[-51,4],[-50,0],[-44,-2],[-38,-4],[-35,-7],[-35,-10],[-39,-14],[-39,-19],[-41,-22],[-45,-24],[-48,-27],[-49,-29],[-53,-33],[-56,-35],[-58,-38],[-62,-39],[-65,-42],[-66,-46],[-68,-50],[-69,-53],[-68,-55],[-72,-54],[-74,-50],[-75,-45],[-73,-40],[-73,-35],[-71,-30],[-71,-23],[-70,-18],[-76,-14],[-80,-7],[-81,-4],[-80,0],[-78,2],[-77,5],[-78,8]],
+ [[-9,37],[-9,43],[-2,44],[-1,46],[-5,48],[-2,49],[2,51],[5,53],[8,54],[8,57],[10,58],[6,59],[5,62],[10,64],[14,67],[18,70],[25,71],[30,70],[33,69],[41,67],[44,68],[50,68],[55,69],[60,69],[68,72],[72,72],[80,73],[90,76],[100,77],[105,78],[112,74],[120,73],[130,71],[140,72],[150,71],[160,70],[170,70],[180,68],[180,65],[178,63],[173,61],[164,60],[162,57],[156,51],[156,57],[160,61],[154,59],[143,59],[137,54],[141,52],[140,48],[136,44],[131,43],[129,41],[127,39],[129,35],[126,35],[126,37],[124,39],[121,40],[118,39],[121,37],[119,35],[121,32],[122,30],[120,26],[117,23],[113,22],[110,21],[108,21],[106,18],[109,13],[109,11],[105,9],[105,10],[101,13],[100,8],[103,4],[104,1],[101,3],[98,8],[98,13],[97,17],[94,16],[94,19],[92,21],[90,22],[87,21],[86,20],[80,15],[80,11],[78,8],[77,8],[73,16],[73,21],[70,21],[68,24],[66,25],[62,25],[57,25],[56,27],[52,28],[50,30],[48,30],[50,26],[52,24],[56,24],[56,26],[59,23],[58,21],[55,17],[52,16],[45,13],[43,13],[39,21],[35,28],[34,28],[33,31],[35,33],[36,36],[30,36],[27,37],[26,40],[29,41],[28,42],[28,44],[30,45],[33,45],[36,47],[38,45],[41,42],[36,42],[31,41],[26,41],[23,40],[22,37],[20,40],[19,42],[16,43],[13,45],[12,44],[14,42],[16,40],[16,38],[15,40],[12,42],[10,44],[7,44],[3,43],[3,42],[0,39],[-2,37],[-5,36]],
+ [[-17,21],[-16,24],[-13,28],[-9,32],[-6,36],[0,36],[10,37],[11,33],[20,31],[25,32],[32,31],[34,28],[37,22],[39,17],[43,12],[51,12],[51,10],[48,5],[42,-1],[40,-5],[39,-8],[40,-11],[40,-15],[35,-20],[35,-24],[33,-26],[32,-29],[28,-33],[22,-34],[18,-34],[18,-30],[15,-26],[12,-18],[12,-12],[13,-7],[12,-5],[9,-1],[9,4],[5,6],[2,6],[-4,5],[-8,4],[-12,7],[-15,11],[-17,15]],
+ [[44,-25],[47,-25],[50,-15],[49,-12],[44,-16]],[[-5,50],[1,51],[2,53],[-2,56],[-2,58],[-5,58],[-6,56],[-5,54],[-3,53],[-5,52]],[[-10,52],[-6,52],[-6,55],[-8,55],[-10,54]],[[-24,64],[-14,64],[-14,66],[-22,66]],
+ [[130,31],[132,34],[135,34],[140,35],[141,38],[142,41],[140,41],[139,38],[136,37],[133,36],[130,34]],[[140,42],[145,43],[143,45],[141,45]],[[120,22],[122,25],[121,25]],
+ [[120,18],[122,18],[124,13],[126,9],[126,6],[122,7],[123,10],[120,14]],[[109,1],[110,-3],[116,-4],[118,1],[119,5],[116,7],[113,3]],[[95,5],[98,4],[104,-2],[106,-6],[104,-5],[100,-1],[96,3]],[[105,-6],[114,-7],[114,-8],[106,-7]],
+ [[119,-5],[121,-1],[125,1],[121,0],[123,-5]],[[131,-1],[138,-2],[146,-5],[150,-10],[143,-9],[138,-8],[132,-4]],
+ [[114,-22],[114,-26],[115,-34],[118,-35],[124,-34],[129,-31],[135,-35],[138,-35],[140,-38],[146,-39],[150,-37],[153,-32],[153,-25],[150,-22],[146,-19],[145,-15],[142,-11],[141,-17],[136,-15],[137,-12],[132,-11],[130,-15],[126,-14],[122,-18],[121,-19]],
+ [[145,-41],[148,-41],[147,-43]],[[172,-34],[175,-37],[178,-38],[176,-40],[175,-42],[172,-41]],[[172,-41],[174,-42],[171,-45],[167,-46],[168,-45]],
+ [[-85,22],[-80,23],[-74,20],[-78,20]],[[-74,18],[-69,19],[-68,18],[-72,18]],[[80,6],[82,7],[80,10]],[[-156,19],[-155,20],[-156,21],[-157,20]],[[166,-15],[168,-16],[167,-13]],[[159,-8],[162,-10],[160,-10]]];
+// longitude of each mission (the simulations use latitude only; the maps are fictional places in real regions)
+const WLON={m0:29.5,m1:38.5,m2:166,m3:-121,m4:2,m5:90,m6:9,m8:-4.5,m9:124,m10:81,m7:-101};
+const KCOL=k=>/Tutorial|Starter/.test(k)?'#4fdc8f':/Connect/.test(k)?'#49d3f2':/Surveil|Maritime/.test(k)?'#c99bff':/Disaster|Incident|rescue/.test(k)?'#ff7a59':/Challenge/.test(k)?'#ffc24b':'#cfd8f5';
+const WLAT=[78,-58];let WP=null,mapSel=null;
+function wProj(){const el=$('#wmap'),W=el.clientWidth,H=el.clientHeight,sc=Math.min(W/360,H/(WLAT[0]-WLAT[1])),w=360*sc,h=(WLAT[0]-WLAT[1])*sc;return{W,H,sc,ox:(W-w)/2,oy:(H-h)/2}}
+const wXY=(lon,lat)=>[WP.ox+(lon+180)*WP.sc,WP.oy+(WLAT[0]-lat)*WP.sc];
+function drawWorld(){const el=$('#wmap');if(!el||!el.clientWidth)return;WP=wProj();const cv=$('#worldCv'),dp=Math.min(2,devicePixelRatio||1);cv.width=WP.W*dp;cv.height=WP.H*dp;const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,WP.W,WP.H);
+  const [x0,y0]=wXY(-180,WLAT[0]),[x1,y1]=wXY(180,WLAT[1]);c.fillStyle='rgba(20,40,90,.35)';c.fillRect(x0,y0,x1-x0,y1-y0);
+  c.strokeStyle='rgba(120,160,255,.1)';c.lineWidth=1;for(let lo=-180;lo<=180;lo+=30){const[x]=wXY(lo,0);c.beginPath();c.moveTo(x,y0);c.lineTo(x,y1);c.stroke()}for(let la=-60;la<=75;la+=15){const[,y]=wXY(0,la);c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke()}
+  // the latitude band where most HAPS projects plan to operate: winter nights limit solar platforms beyond about ±40°
+  {const[,ya]=wXY(0,40),[,yb]=wXY(0,-40);c.fillStyle='rgba(255,194,75,.045)';c.fillRect(x0,ya,x1-x0,yb-ya)}
+  c.setLineDash([6,6]);c.strokeStyle='rgba(255,194,75,.35)';{const[,y]=wXY(0,0);c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke()}c.setLineDash([]);
+  c.shadowColor='rgba(80,140,255,.55)';c.shadowBlur=8;for(const poly of LANDS){c.beginPath();poly.forEach(([lo,la],i)=>{const[x,y]=wXY(lo,la);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fillStyle='#1c2d5c';c.fill()}
+  c.shadowBlur=0;c.strokeStyle='rgba(140,180,255,.55)';c.lineWidth=1;for(const poly of LANDS){c.beginPath();poly.forEach(([lo,la],i)=>{const[x,y]=wXY(lo,la);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.stroke()}
+  c.fillStyle='rgba(255,194,75,.6)';c.font='11px Inter';{const[,y]=wXY(0,0);c.fillText('Equator',x0+6,y-5)}c.fillStyle='rgba(255,194,75,.35)';{const[,y]=wXY(0,40);c.fillText('40°N',x0+6,y-5)}
+  const P=$$('.wpin').map(b=>{const m=MISSIONS.find(q=>q.id===b.dataset.m),[x,y]=wXY(WLON[m.id]??0,m.lat);return{b,x,y}});
+  // pins closer than 24 px are nudged apart so every one stays clickable (matters on small screens)
+  for(let it=0;it<20;it++){let moved=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],c=P[j],dx=c.x-a.x,dy=c.y-a.y,d=Math.hypot(dx,dy);if(d<24){const k=(24-d)/2,ux=d?dx/d:1,uy=d?dy/d:0;a.x-=ux*k;a.y-=uy*k;c.x+=ux*k;c.y+=uy*k;moved=1}}if(!moved)break}
+  for(const{b,x,y}of P){b.style.left=x+'px';b.style.top=y+'px';b.classList.toggle('lft',x<110);b.classList.toggle('rgt',x>WP.W-110)}}
+function renderPins(){$('#wpins').innerHTML=MISSIONS.map(m=>{const st=stars[m.id]||0;return`<button class="wpin${st?' done':''}${m.id===mapSel?' sel':''}" data-m="${m.id}" style="--pc:${KCOL(m.kind)}" aria-label="${esc(m.name)}"><span>${esc(m.name)}<small>${m.kind} · ${'★'.repeat(st)}${'☆'.repeat(3-st)}</small></span></button>`}).join('');
+  const ks=[...new Set(MISSIONS.map(m=>KCOL(m.kind)))],nm={'#4fdc8f':'Training','#49d3f2':'Connectivity','#c99bff':'Surveillance','#ff7a59':'Disaster & rescue','#ffc24b':'Challenge','#cfd8f5':'Sandbox'};
+  $('#wleg').innerHTML=ks.map(k=>`<span><i style="background:${k}"></i>${nm[k]}</span>`).join('');
+  $$('.wpin').forEach(b=>{b.onclick=()=>{if(mapSel===b.dataset.m)selectMission(b.dataset.m);else mapPick(b.dataset.m)};b.onmouseenter=()=>{ui('hover');const cd=$(`.mcard[data-m="${b.dataset.m}"]`);if(cd)cd.classList.add('sel')};b.onmouseleave=()=>{const cd=$(`.mcard[data-m="${b.dataset.m}"]`);if(cd&&b.dataset.m!==mapSel)cd.classList.remove('sel')}});
+  $$('.mcard').forEach(cd=>{cd.onmouseenter=()=>{const b=$(`.wpin[data-m="${cd.dataset.m}"]`);if(b)b.classList.add('hot')};cd.onmouseleave=()=>{const b=$(`.wpin[data-m="${cd.dataset.m}"]`);if(b)b.classList.remove('hot')}});
+  requestAnimationFrame(drawWorld)}
+function mapPick(id){mapSel=id;$$('.wpin').forEach(b=>b.classList.toggle('sel',b.dataset.m===id));$$('.mcard').forEach(c=>c.classList.toggle('sel',c.dataset.m===id));const cd=$(`.mcard[data-m="${id}"]`);if(cd)cd.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+new ResizeObserver(()=>drawWorld()).observe($('#wmap'));
 makeThumbs();renderMissions();
 }
 </script>
